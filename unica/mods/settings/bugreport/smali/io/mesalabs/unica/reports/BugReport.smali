@@ -21,7 +21,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 16
+    .registers 29
 
     .line 70
     const-string v0, "events"
@@ -71,7 +71,33 @@
 
     const-string v15, "persist.sys.locale"
 
-    filled-new-array/range {v1 .. v15}, [Ljava/lang/String;
+    const-string v16, "persist.sys.omc_root"
+
+    const-string v17, "persist.sys.omc_path"
+
+    const-string v18, "persist.sys.omc_support"
+
+    const-string v19, "persist.sys.omcnw_path"
+
+    const-string v20, "mdc.scs.running_state"
+
+    const-string v21, "mdc.singlesku"
+
+    const-string v22, "mdc.singlesku.activated"
+
+    const-string v23, "mdc.unified"
+
+    const-string v24, "mdc.system.path"
+
+    const-string v25, "mdc.vendor.path"
+
+    const-string v26, "ro.csc.omcnw_code"
+
+    const-string v27, "persist.sys.matched_code"
+
+    const-string v28, "ril.simoperator"
+
+    filled-new-array/range {v1 .. v28}, [Ljava/lang/String;
 
     move-result-object v0
 
