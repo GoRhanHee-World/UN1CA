@@ -1,0 +1,2 @@
+;; UN1CA face unlock: BioFaceService registers "samsung.face"
+(allow system_app faced_service (service_manager (add find)))

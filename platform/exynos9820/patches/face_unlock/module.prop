@@ -1,0 +1,4 @@
+id=face_unlock
+name=S10 face unlock
+author=aaronthetechie1, GoRhanHee
+description=Runs the stock S10 face recognition (faced and BioFaceService) behind the One UI 9 face service, with the stock security level. Taken from DaDevMikey/OneROM.
