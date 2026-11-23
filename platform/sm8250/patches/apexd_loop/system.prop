@@ -1,0 +1,2 @@
+# From MinsOS f34fc6176 (I-170)
+apexd.config.use_fiemap=false
