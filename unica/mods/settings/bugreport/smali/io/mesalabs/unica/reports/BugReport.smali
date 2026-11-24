@@ -12,6 +12,12 @@
 
 .field private static final DROPBOX_WINDOW:J = 0x5265c00L
 
+.field private static final LOCK_DIR:Ljava/lang/String; = "/data/log/locksettings"
+
+.field private static final LOCK_LOGS:[Ljava/lang/String;
+
+.field private static final LOCK_MAX_BYTES:I = 0x4000
+
 .field private static final PROPS:[Ljava/lang/String;
 
 .field private static final TAG:Ljava/lang/String; = "BugReport"
@@ -40,7 +46,22 @@
 
     sput-object v0, Lio/mesalabs/unica/reports/BugReport;->BUFFERS:[Ljava/lang/String;
 
-    .line 74
+    .line 76
+    const-string v0, "Events"
+
+    const-string v1, "Summary"
+
+    const-string v2, "KeystoreErr"
+
+    const-string v3, "Verify"
+
+    filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lio/mesalabs/unica/reports/BugReport;->LOCK_LOGS:[Ljava/lang/String;
+
+    .line 78
     const-string v1, "ro.unica.version"
 
     const-string v2, "ro.unica.timestamp"
@@ -1509,6 +1530,333 @@
     return-wide v0
 .end method
 
+.method private static lockSettings(Ljava/util/zip/ZipOutputStream;Lio/mesalabs/unica/reports/Scrub;)Z
+    .registers 15
+
+    .line 516
+    nop
+
+    .line 518
+    const/4 v0, 0x0
+
+    :try_start_2
+    new-instance v1, Ljava/util/zip/ZipEntry;
+
+    const-string v2, "locksettings.txt"
+
+    invoke-direct {v1, v2}, Ljava/util/zip/ZipEntry;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0, v1}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
+
+    .line 519
+    sget-object v1, Lio/mesalabs/unica/reports/BugReport;->LOCK_LOGS:[Ljava/lang/String;
+
+    array-length v2, v1
+    :try_end_f
+    .catchall {:try_start_2 .. :try_end_f} :catchall_ec
+
+    move v3, v0
+
+    move v4, v3
+
+    :goto_11
+    if-ge v3, v2, :cond_e5
+
+    :try_start_13
+    aget-object v5, v1, v3
+
+    .line 520
+    new-instance v6, Ljava/io/File;
+
+    const-string v7, "/data/log/locksettings"
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "LockSettingsLog_"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v8, ".log"
+
+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-direct {v6, v7, v5}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 521
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v7, "===== "
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v6}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v7, " =====\n"
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    sget-object v7, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {v5, v7}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object v5
+
+    invoke-virtual {p0, v5}, Ljava/util/zip/ZipOutputStream;->write([B)V
+
+    .line 522
+    invoke-virtual {v6}, Ljava/io/File;->length()J
+
+    move-result-wide v7
+
+    .line 523
+    invoke-virtual {v6}, Ljava/io/File;->canRead()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_d5
+
+    const-wide/16 v9, 0x0
+
+    cmp-long v5, v7, v9
+
+    if-gtz v5, :cond_6c
+
+    goto :goto_d5
+
+    .line 527
+    :cond_6c
+    const-wide/16 v11, 0x4000
+
+    sub-long v11, v7, v11
+
+    invoke-static {v9, v10, v11, v12}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v11
+
+    .line 528
+    sub-long/2addr v7, v11
+
+    long-to-int v5, v7
+
+    new-array v5, v5, [B
+
+    .line 529
+    new-instance v7, Ljava/io/RandomAccessFile;
+
+    const-string v8, "r"
+
+    invoke-direct {v7, v6, v8}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    :try_end_7f
+    .catchall {:try_start_13 .. :try_end_7f} :catchall_e9
+
+    .line 530
+    :try_start_7f
+    invoke-virtual {v7, v11, v12}, Ljava/io/RandomAccessFile;->seek(J)V
+
+    .line 531
+    invoke-virtual {v7, v5}, Ljava/io/RandomAccessFile;->readFully([B)V
+    :try_end_85
+    .catchall {:try_start_7f .. :try_end_85} :catchall_cb
+
+    .line 532
+    :try_start_85
+    invoke-virtual {v7}, Ljava/io/RandomAccessFile;->close()V
+
+    .line 533
+    new-instance v6, Ljava/lang/String;
+
+    sget-object v7, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-direct {v6, v5, v7}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+
+    .line 534
+    cmp-long v5, v11, v9
+
+    const/16 v7, 0xa
+
+    if-lez v5, :cond_a5
+
+    .line 535
+    invoke-virtual {v6, v7}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v5
+
+    .line 536
+    if-gez v5, :cond_9e
+
+    const-string v5, ""
+
+    goto :goto_a4
+
+    :cond_9e
+    add-int/lit8 v5, v5, 0x1
+
+    invoke-virtual {v6, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    :goto_a4
+    move-object v6, v5
+
+    .line 538
+    :cond_a5
+    const-string v5, "\n"
+
+    const/4 v8, -0x1
+
+    invoke-virtual {v6, v5, v8}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
+
+    move-result-object v5
+
+    array-length v6, v5
+
+    move v8, v0
+
+    :goto_ae
+    if-ge v8, v6, :cond_c9
+
+    aget-object v9, v5, v8
+
+    .line 539
+    invoke-static {v9}, Lio/mesalabs/unica/reports/Scrub;->dropCredentialBytes(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {p1, v9}, Lio/mesalabs/unica/reports/Scrub;->scrub(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    sget-object v10, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {v9, v10}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object v9
+
+    invoke-virtual {p0, v9}, Ljava/util/zip/ZipOutputStream;->write([B)V
+
+    .line 540
+    invoke-virtual {p0, v7}, Ljava/util/zip/ZipOutputStream;->write(I)V
+    :try_end_c6
+    .catchall {:try_start_85 .. :try_end_c6} :catchall_e9
+
+    .line 538
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_ae
+
+    .line 542
+    :cond_c9
+    const/4 v4, 0x1
+
+    goto :goto_e1
+
+    .line 529
+    :catchall_cb
+    move-exception p0
+
+    :try_start_cc
+    invoke-virtual {v7}, Ljava/io/RandomAccessFile;->close()V
+    :try_end_cf
+    .catchall {:try_start_cc .. :try_end_cf} :catchall_d0
+
+    goto :goto_d4
+
+    :catchall_d0
+    move-exception p1
+
+    :try_start_d1
+    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_d4
+    throw p0
+
+    .line 524
+    :cond_d5
+    :goto_d5
+    const-string v5, "(not readable or empty)\n"
+
+    sget-object v6, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object v5
+
+    invoke-virtual {p0, v5}, Ljava/util/zip/ZipOutputStream;->write([B)V
+
+    .line 525
+    nop
+
+    .line 519
+    :goto_e1
+    add-int/lit8 v3, v3, 0x1
+
+    goto/16 :goto_11
+
+    .line 544
+    :cond_e5
+    invoke-virtual {p0}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
+    :try_end_e8
+    .catchall {:try_start_d1 .. :try_end_e8} :catchall_e9
+
+    .line 547
+    goto :goto_f5
+
+    .line 545
+    :catchall_e9
+    move-exception p0
+
+    move v0, v4
+
+    goto :goto_ed
+
+    :catchall_ec
+    move-exception p0
+
+    .line 546
+    :goto_ed
+    const-string p1, "BugReport"
+
+    const-string v1, "could not read /data/log/locksettings"
+
+    invoke-static {p1, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    move v4, v0
+
+    .line 548
+    :goto_f5
+    return v4
+.end method
+
 .method private static pleaseWait(Landroid/app/Activity;)Landroid/app/AlertDialog;
     .registers 6
 
@@ -2519,6 +2867,17 @@
 
     .line 326
     :cond_15c
+    invoke-static {v7, v1}, Lio/mesalabs/unica/reports/BugReport;->lockSettings(Ljava/util/zip/ZipOutputStream;Lio/mesalabs/unica/reports/Scrub;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_locksettings
+
+    const-string v0, "/data/log/locksettings"
+
+    invoke-interface {v4, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_locksettings
     const/4 v0, 0x2
 
     new-array v8, v0, [Ljava/lang/String;
