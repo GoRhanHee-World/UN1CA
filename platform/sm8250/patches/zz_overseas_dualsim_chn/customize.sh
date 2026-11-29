@@ -66,12 +66,20 @@ for _F in bin/hw/rild lib64/libsec-ril.so lib64/libril_sem.so; do
     [ -f "$_H/$_F" ] || { ABORT "Missing g9860tgy vendor/$_F; run Update prebuilt blobs and merge the bot PR"; return 1; }
     cp -a "$_H/$_F" "$_T/vendor/minsos/ril_ds/${_F##*/}" || return 1
 done
-# vendor_file_contexts has no catch-all, so the new folders need their own labels.
-ADD_TO_WORK_DIR "$_T" "vendor" "minsos" 0 2000 755 "u:object_r:vendor_file:s0" || return 1
-ADD_TO_WORK_DIR "$_T" "vendor" "minsos/ril_ds" 0 2000 755 "u:object_r:vendor_file:s0" || return 1
+# vendor_file_contexts has no catch-all, so every new entry needs its own label. ADD_TO_WORK_DIR also
+# lists the parent folders of what it adds, and their default label comes out empty here ("line is
+# missing fields" in mkfs.erofs), so the two folders are listed first.
+for _E in vendor/minsos vendor/minsos/ril_ds; do
+    grep -q -F "$_E " "$WORK_DIR/configs/fs_config-vendor" \
+        || echo "$_E 0 2000 755 capabilities=0x0" >> "$WORK_DIR/configs/fs_config-vendor"
+    grep -q -F "/$_E " "$WORK_DIR/configs/file_context-vendor" \
+        || echo "/$_E u:object_r:vendor_file:s0" >> "$WORK_DIR/configs/file_context-vendor"
+done
 ADD_TO_WORK_DIR "$_T" "vendor" "minsos/ril_ds/rild" 0 2000 755 "u:object_r:rild_exec:s0" || return 1
 ADD_TO_WORK_DIR "$_T" "vendor" "minsos/ril_ds/libsec-ril.so" 0 0 644 "u:object_r:vendor_file:s0" || return 1
 ADD_TO_WORK_DIR "$_T" "vendor" "minsos/ril_ds/libril_sem.so" 0 0 644 "u:object_r:vendor_file:s0" || return 1
+grep -qE '^/vendor/minsos[^ ]* *$' "$WORK_DIR/configs/file_context-vendor" \
+    && { ABORT "[$TARGET_CODENAME] a /vendor/minsos entry has no label in file_context-vendor"; return 1; }
 rm -rf "$_T"
 
 # init may mount on vendor directories only; the three binds are on files.
@@ -81,5 +89,5 @@ _C="$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 LOG "- Patching /vendor/etc/selinux/vendor_sepolicy.cil"
 printf '%s\n' "(allow init_30_0 rild_exec (file (mounton)))" \
     "(allow init_30_0 vendor_file_30_0 (file (mounton)))" >> "$_C" || return 1
-unset _H _T _R _M _F _C
+unset _H _T _R _M _F _C _E
 LOG_STEP_OUT
