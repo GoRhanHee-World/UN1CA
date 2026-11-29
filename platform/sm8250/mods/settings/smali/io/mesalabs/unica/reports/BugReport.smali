@@ -2106,7 +2106,7 @@
 .end method
 
 .method static write(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
-    .registers 20
+    .registers 21
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -2275,6 +2275,12 @@
 
     .line 307
     :try_start_9f
+    invoke-static {}, Lio/mesalabs/unica/reports/BugReport;->askRoot()Ljava/lang/String;
+
+    move-result-object v8
+
+    move-object/from16 v18, v8
+
     const-string v8, "device.txt"
 
     invoke-static/range {p1 .. p1}, Lio/mesalabs/unica/reports/BugReport;->deviceInfo(Ljava/lang/String;)Ljava/lang/String;
@@ -2469,9 +2475,9 @@
     :cond_14c
     invoke-static {v7, v1, v4}, Lio/mesalabs/unica/reports/BugReport;->connectionDiagnostics(Ljava/util/zip/ZipOutputStream;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
 
-    const-string v8, "kernel log (no permission)"
+    move-object/from16 v8, v18
 
-    invoke-interface {v4, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-static {v7, v1, v4, v8}, Lio/mesalabs/unica/reports/BugReport;->rootReport(Ljava/util/zip/ZipOutputStream;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;Ljava/lang/String;)V
 
     .line 323
     invoke-static {v0, v7, v1}, Lio/mesalabs/unica/reports/BugReport;->dropbox(Landroid/content/Context;Ljava/util/zip/ZipOutputStream;Lio/mesalabs/unica/reports/Scrub;)Z
@@ -2639,6 +2645,238 @@
     throw v1
 .end method
 
+
+# MinsOS b7c793d8: the root half of the report. Settings runs as system_app, which may not read the kernel
+# log, /data/adb or other apps' folders; minsos_reportlog (platform/sm8250/patches/problem_report_root)
+# writes them to /data/misc/minsos_report when sys.minsos.report changes. Returns the token its now/done
+# must carry, or null if the property could not be set.
+.method private static askRoot()Ljava/lang/String;
+    .registers 8
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    :try_start_ask
+    const-string v1, "android.os.SystemProperties"
+
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "set"
+
+    const/4 v3, 0x2
+
+    new-array v4, v3, [Ljava/lang/Class;
+
+    const-class v5, Ljava/lang/String;
+
+    const/4 v6, 0x0
+
+    aput-object v5, v4, v6
+
+    const/4 v7, 0x1
+
+    aput-object v5, v4, v7
+
+    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v1
+
+    new-array v2, v3, [Ljava/lang/Object;
+
+    const-string v3, "sys.minsos.report"
+
+    aput-object v3, v2, v6
+
+    aput-object v0, v2, v7
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_ask
+    .catchall {:try_start_ask .. :try_end_ask} :catchall_ask
+
+    return-object v0
+
+    :catchall_ask
+    move-exception v1
+
+    const-string v2, "BugReport"
+
+    const-string v3, "could not ask the root helper"
+
+    invoke-static {v2, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+# Waits up to 30 s for now/done to hold this request's token (an older now/ never counts), adds the
+# helper's files, then the first ten minutes of this boot and the previous one, saved at boot.
+.method private static rootReport(Ljava/util/zip/ZipOutputStream;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;Ljava/lang/String;)V
+    .registers 12
+
+    if-eqz p3, :cond_no_answer
+
+    new-instance v0, Ljava/io/File;
+
+    const-string v1, "/data/misc/minsos_report/now/done"
+
+    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v1
+
+    const-wide/16 v3, 0x7530
+
+    add-long/2addr v1, v3
+
+    :goto_wait
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v3
+
+    cmp-long v5, v3, v1
+
+    if-gez v5, :cond_no_answer
+
+    invoke-static {v0}, Lio/mesalabs/unica/reports/BugReport;->firstLine(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {p3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_answered
+
+    const-wide/16 v3, 0x1f4
+
+    invoke-static {v3, v4}, Landroid/os/SystemClock;->sleep(J)V
+
+    goto :goto_wait
+
+    :cond_answered
+    const-string v0, "now/kernel.txt"
+
+    const-string v1, "kernel.txt"
+
+    invoke-static {p0, v0, v1, p1, p2}, Lio/mesalabs/unica/reports/BugReport;->rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+
+    const-string v0, "now/root.txt"
+
+    const-string v1, "root_folder.txt"
+
+    invoke-static {p0, v0, v1, p1, p2}, Lio/mesalabs/unica/reports/BugReport;->rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+
+    const-string v0, "now/mounts.txt"
+
+    const-string v1, "mounts.txt"
+
+    invoke-static {p0, v0, v1, p1, p2}, Lio/mesalabs/unica/reports/BugReport;->rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+
+    const-string v0, "now/storage.txt"
+
+    const-string v1, "storage_owners.txt"
+
+    invoke-static {p0, v0, v1, p1, p2}, Lio/mesalabs/unica/reports/BugReport;->rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+
+    goto :goto_boot
+
+    :cond_no_answer
+    const-string v0, "root helper (no answer in 30 s): kernel log, root folder, mounts, storage owners"
+
+    invoke-interface {p2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :goto_boot
+    const-string v0, "boot_logcat.txt"
+
+    invoke-static {p0, v0, v0, p1, p2}, Lio/mesalabs/unica/reports/BugReport;->rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+
+    const-string v0, "boot_kernel.txt"
+
+    invoke-static {p0, v0, v0, p1, p2}, Lio/mesalabs/unica/reports/BugReport;->rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+
+    const-string v0, "prev_boot_logcat.txt"
+
+    invoke-static {p0, v0, v0, p1, p2}, Lio/mesalabs/unica/reports/BugReport;->rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+
+    const-string v0, "prev_boot_kernel.txt"
+
+    invoke-static {p0, v0, v0, p1, p2}, Lio/mesalabs/unica/reports/BugReport;->rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+
+    return-void
+.end method
+
+# <file under /data/misc/minsos_report> as <name> in the zip; <name> goes to missing when it is absent,
+# unreadable or empty.
+.method private static rootFile(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/reports/Scrub;Ljava/util/List;)V
+    .registers 11
+
+    new-instance v0, Ljava/io/File;
+
+    const-string v1, "/data/misc/minsos_report"
+
+    invoke-direct {v0, v1, p1}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->canRead()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_missing
+
+    :try_start_open
+    new-instance v1, Ljava/io/FileInputStream;
+
+    invoke-direct {v1, v0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    :try_end_open
+    .catchall {:try_start_open .. :try_end_open} :cond_missing
+
+    :try_start_read
+    invoke-static {p0, p2, v1, p3}, Lio/mesalabs/unica/reports/BugReport;->lines(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/io/InputStream;Lio/mesalabs/unica/reports/Scrub;)J
+
+    move-result-wide v2
+    :try_end_read
+    .catchall {:try_start_read .. :try_end_read} :catchall_read
+
+    :try_start_close
+    invoke-virtual {v1}, Ljava/io/InputStream;->close()V
+    :try_end_close
+    .catchall {:try_start_close .. :try_end_close} :goto_closed
+
+    :goto_closed
+    const-wide/16 v4, 0x0
+
+    cmp-long v0, v2, v4
+
+    if-gtz v0, :cond_ok
+
+    goto :cond_missing
+
+    :catchall_read
+    :try_start_drop
+    invoke-virtual {v1}, Ljava/io/InputStream;->close()V
+    :try_end_drop
+    .catchall {:try_start_drop .. :try_end_drop} :cond_missing
+
+    :cond_missing
+    invoke-interface {p4, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_ok
+    return-void
+.end method
 
 # virtual methods
 .method protected onCreate(Landroid/os/Bundle;)V
