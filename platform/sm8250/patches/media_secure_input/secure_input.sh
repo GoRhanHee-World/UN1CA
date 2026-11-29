@@ -44,12 +44,15 @@ ANCHORS
 # AArch64 code in existing executable padding before __cfi_check:
 # queue=0xbaee0 (resume 0xfced8), submit=0xbaf80 (resume 0xcc714).
 # SecureBuffer vtable=0x283850, mPointer=+0x28, mHandle=+0x30.
+# queue: x20 is the ACodecBufferChannel BufferInfo iterator, so the
+# SecureBuffer is it->mCodecBuffer at +0x8 (see 0xfcdd8). Reading +0x30 hit
+# unrelated fields and crashed on secure CSD input (de.toggo).
 # queue: require secure=true and mCrypto!=NULL; sum two uint32_t fields using
 # 64-bit arithmetic, reject overflow, and store only a uint32_t-sized result.
 # submit: consume the saved size once, never enlarge the existing OMX range.
 # x0..x7, x15..x30 and sp are preserved; displaced x8 loads are replayed.
 PAYLOAD="$(tr -d '\n' <<'HEX'
-970300368a1a40f94a0300b44b0140f94c0e00b08c4121917f010ceba1020054
+970300368a0640f94a0300b44b0140f94c0e00b08c4121917f010ceba1020054
 4b1940f96b0200b45f1500f9ab4240f90b0200b4f60100b4d80100b4e9031faa
 eb031faa0c0f0b8b8d394029ad010e8b29010dabe20000546b0500917f0116eb
 23ffff542dfd60d34d0000b5491500f908008092e10701140000000000000000
