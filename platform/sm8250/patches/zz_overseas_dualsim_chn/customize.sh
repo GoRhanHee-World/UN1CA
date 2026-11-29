@@ -53,5 +53,33 @@ ADD_TO_WORK_DIR "$MODPATH/files" "vendor" "etc/init/minsos_dualsim.rc" 0 0 644 "
 # The shared UN1CA vendor already declares the second radio slot.
 bash "$SRC_DIR/platform/sm8250/overseas/vendor_manifest.sh" radio \
     "$WORK_DIR/vendor/etc/vintf/manifest.xml" || return 1
-unset _H _T _R _M
+
+# MinsOS b53dcce2 (I-173): the Korean libsec-ril.so has no second SIM. On an SM-G9880 it started a second
+# instance with empty settings and rild died every 5 s (no IMEI, no SIM). The stock TGY rild, libsec-ril.so
+# and libril_sem.so, bound over the Korean ones, kept rild up for 20 min, brought the IMEI back and
+# registered SIM 1 on LTE. Ship them under /vendor/minsos/ril_ds; minsos_dualsim.rc binds them on the
+# dual-SIM models only. Only the G9880 has run the TGY trio; G9810 and G9860 get it on the same reasoning.
+# A bind mount shows the source inode, so rild keeps rild_exec for init's switch into the rild domain.
+_T=$(mktemp -d)
+mkdir -p "$_T/vendor/minsos/ril_ds"
+for _F in bin/hw/rild lib64/libsec-ril.so lib64/libril_sem.so; do
+    [ -f "$_H/$_F" ] || { ABORT "Missing g9860tgy vendor/$_F; run Update prebuilt blobs and merge the bot PR"; return 1; }
+    cp -a "$_H/$_F" "$_T/vendor/minsos/ril_ds/${_F##*/}" || return 1
+done
+# vendor_file_contexts has no catch-all, so the new folders need their own labels.
+ADD_TO_WORK_DIR "$_T" "vendor" "minsos" 0 2000 755 "u:object_r:vendor_file:s0" || return 1
+ADD_TO_WORK_DIR "$_T" "vendor" "minsos/ril_ds" 0 2000 755 "u:object_r:vendor_file:s0" || return 1
+ADD_TO_WORK_DIR "$_T" "vendor" "minsos/ril_ds/rild" 0 2000 755 "u:object_r:rild_exec:s0" || return 1
+ADD_TO_WORK_DIR "$_T" "vendor" "minsos/ril_ds/libsec-ril.so" 0 0 644 "u:object_r:vendor_file:s0" || return 1
+ADD_TO_WORK_DIR "$_T" "vendor" "minsos/ril_ds/libril_sem.so" 0 0 644 "u:object_r:vendor_file:s0" || return 1
+rm -rf "$_T"
+
+# init may mount on vendor directories only; the three binds are on files.
+_C="$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+[ "$(grep -c '^(allow init_30_0 rild_exec (file (read getattr map execute open)))$' "$_C")" = 1 ] \
+    || { ABORT "[$TARGET_CODENAME] vendor_sepolicy.cil no longer has init's rild_exec rule; re-check the names"; return 1; }
+LOG "- Patching /vendor/etc/selinux/vendor_sepolicy.cil"
+printf '%s\n' "(allow init_30_0 rild_exec (file (mounton)))" \
+    "(allow init_30_0 vendor_file_30_0 (file (mounton)))" >> "$_C" || return 1
+unset _H _T _R _M _F _C
 LOG_STEP_OUT

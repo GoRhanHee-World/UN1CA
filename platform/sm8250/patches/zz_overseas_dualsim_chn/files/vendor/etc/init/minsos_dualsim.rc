@@ -28,3 +28,12 @@ on fs && property:vendor.minsos.sim_config=ss
 
 on fs && property:vendor.minsos.sim_config=ds
     exec_start sim_config_ds
+
+# MinsOS b53dcce2 (I-173): the Korean RIL has no second SIM; on an SM-G9880 rild died every 5 s until the
+# stock SM-G9860 rild, libsec-ril.so and libril_sem.so replaced it. post-fs-data runs after init.rc's
+# enter_default_mount_ns, so the binds are in the namespace the radio services start in, and before
+# class main starts ril-daemon.
+on post-fs-data && property:vendor.minsos.sim_config=ds
+    mount none /vendor/minsos/ril_ds/rild /vendor/bin/hw/rild bind
+    mount none /vendor/minsos/ril_ds/libsec-ril.so /vendor/lib64/libsec-ril.so bind
+    mount none /vendor/minsos/ril_ds/libril_sem.so /vendor/lib64/libril_sem.so bind
