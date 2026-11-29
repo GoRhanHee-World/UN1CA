@@ -221,14 +221,13 @@ jobs:
           compression-level: 0
           retention-days: 7
 
+      # Upload steps never fail the build: the ROM is already kept as an artifact above, and one
+      # mirror being down must not skip the other (y2q, run 46274975268: GoFile answered with a
+      # non-JSON error and the SourceForge upload never ran).
       - name: Upload to GoFile
+        continue-on-error: true
         run: |
           ZIP_FILE=$(find out -maxdepth 1 -type f -name "*.zip" | head -n 1)
-
-          RESPONSE=$(curl -s -F "file=@$ZIP_FILE" -F "token=${{ secrets.GOFILE_TOKEN }}" -F "folderId=${{ secrets.GOFILE_FOLDER_ID }}" "https://upload-eu-par.gofile.io/uploadFile")
-
-          echo "Uploaded successfully! Download link:"
-          echo "$RESPONSE" | jq -r '.data.downloadPage'
 
           echo "MD5:"
           md5sum "$ZIP_FILE"
@@ -236,10 +235,24 @@ jobs:
           echo "SHA256:"
           sha256sum "$ZIP_FILE"
 
+          RESPONSE=$(curl -s -w '\n%{http_code}' -F "file=@$ZIP_FILE" -F "token=${{ secrets.GOFILE_TOKEN }}" -F "folderId=${{ secrets.GOFILE_FOLDER_ID }}" "https://upload-eu-par.gofile.io/uploadFile")
+          HTTP_CODE=$(tail -n 1 <<< "$RESPONSE")
+          RESPONSE=$(sed '$d' <<< "$RESPONSE")
+
+          if LINK=$(jq -er '.data.downloadPage' <<< "$RESPONSE" 2> /dev/null); then
+            echo "Uploaded successfully! Download link:"
+            echo "$LINK"
+          else
+            echo "::warning::GoFile upload failed (HTTP $HTTP_CODE)"
+            head -c 2000 <<< "$RESPONSE"
+            exit 1
+          fi
+
       # Needs the SF_USER (SourceForge user name) and SF_SSH_KEY (private key whose public half is
       # in SourceForge > Account Settings > SSH Settings) repository secrets.
       - name: Upload to SourceForge
         if: inputs.publish
+        continue-on-error: true
         env:
           SF_USER: ${{ secrets.SF_USER }}
           SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
