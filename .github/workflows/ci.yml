@@ -13,6 +13,11 @@ on:
           - x1q
           - y2q
           - z3q
+      publish:
+        description: Upload the ROM to SourceForge (un1ca/files/sm8250)
+        required: false
+        default: false
+        type: boolean
   pull_request:
   push:
     branches:
@@ -230,6 +235,36 @@ jobs:
 
           echo "SHA256:"
           sha256sum "$ZIP_FILE"
+
+      # Needs the SF_USER (SourceForge user name) and SF_SSH_KEY (private key whose public half is
+      # in SourceForge > Account Settings > SSH Settings) repository secrets.
+      - name: Upload to SourceForge
+        if: inputs.publish
+        env:
+          SF_USER: ${{ secrets.SF_USER }}
+          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+          SF_DEST: /home/frs/project/un1ca/sm8250
+        run: |
+          if [ -z "$SF_USER" ] || [ -z "$SF_SSH_KEY" ]; then
+            echo "::error::SF_USER and SF_SSH_KEY secrets are required to publish"
+            exit 1
+          fi
+          ZIP_FILE=$(find "$OUT_DIR" -maxdepth 1 -type f -name "UN1CA_*.zip" | head -n 1)
+          [ -f "$ZIP_FILE" ] || { echo "::error::No UN1CA_*.zip in $OUT_DIR"; exit 1; }
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf_un1ca
+          chmod 600 ~/.ssh/sf_un1ca
+          ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2> /dev/null
+
+          (cd "$(dirname "$ZIP_FILE")" && sha256sum "$(basename "$ZIP_FILE")") > "$ZIP_FILE.sha256"
+          SSH="ssh -i $HOME/.ssh/sf_un1ca -o BatchMode=yes"
+          rsync -e "$SSH" --partial --progress "$ZIP_FILE" "$ZIP_FILE.sha256" \
+            "$SF_USER@frs.sourceforge.net:$SF_DEST/"
+          rm -f ~/.ssh/sf_un1ca
+
+          echo "Uploaded: https://sourceforge.net/projects/un1ca/files/sm8250/$(basename "$ZIP_FILE")/download"
 
       - name: Upload patch diagnostics
         if: failure()
