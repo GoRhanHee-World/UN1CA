@@ -49,7 +49,13 @@ UPDATE_BLOBS()
         fi
         FILE_PATH="$PREBUILTS_DIR/${i//system\/system\//system/}"
 
+        # A blob the new firmware dropped stays at its current copy, so the others still update
+        # (a73xqxx no longer ships libSwIsp_core.camera.samsung.so, which sm8250 stock_blobs uses).
         if [ ! -f "$FW_DIR/${MODEL}_${CSC}/$i" ]; then
+            if [ -e "$FILE_PATH" ] || [ -e "$FILE_PATH.00" ]; then
+                LOGW "Not in ${MODEL}_${CSC} any more, keeping the current prebuilts/samsung/$DEVICE/$i"
+                continue
+            fi
             LOGE "File not found: ${FW_DIR//$SRC_DIR\//}/${MODEL}_${CSC}/$i"
             exit 1
         fi
