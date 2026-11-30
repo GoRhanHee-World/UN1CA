@@ -1,0 +1,39 @@
+Subject: [PATCH] Hide the country code from Samsung Keyboard
+---
+diff --git a/smali_classes3/android/os/SemSystemProperties.smali b/smali_classes3/android/os/SemSystemProperties.smali
+index d40468a..8633c8c 100644
+--- a/smali_classes3/android/os/SemSystemProperties.smali
++++ b/smali_classes3/android/os/SemSystemProperties.smali
+@@ -23,8 +23,31 @@
+ .end method
+ 
+ .method public static whitelist get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-    .locals 0
++    .locals 2
++
++    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "com.samsung.android.honeyboard"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :minsos_i208_pass
++
++    const-string v0, "country_code"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :minsos_i208_pass
++
++    return-object p1
+ 
++    :minsos_i208_pass
+     invoke-static {p0, p1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p0

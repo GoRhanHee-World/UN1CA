@@ -1,0 +1,6 @@
+id=fw_honeyboard_country
+name=Samsung Keyboard sees no China/HK/TW country code
+version=v1
+versionCode=1
+author=MinsOS
+description=The donor keyboard has no Sogou engine but picks it for Simplified Chinese on China, Hong Kong and Taiwan firmware, and crashes with NotImplementedError. Hide the country code from the keyboard process only, so it uses XT9 (I-208).
