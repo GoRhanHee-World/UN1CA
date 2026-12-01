@@ -1,0 +1,6 @@
+id=fw_location_china_gms
+name=Network location on China CSCs uses the GMS provider
+version=v1
+versionCode=1
+author=MinsOS
+description=On China firmware LocationManagerService binds network location and the geocoder to Baidu, which the donor does not carry, so apps such as Samsung Weather cannot find the position. Always take the GMS branch (I-206).

@@ -1,0 +1,19 @@
+Subject: [PATCH] Use the GMS location provider on China CSCs
+---
+diff --git a/smali_classes2/com/android/server/location/LocationManagerService.smali b/smali_classes2/com/android/server/location/LocationManagerService.smali
+--- a/smali_classes2/com/android/server/location/LocationManagerService.smali
++++ b/smali_classes2/com/android/server/location/LocationManagerService.smali
+@@ -4619,11 +4619,8 @@
+ .method public final onSystemThirdPartyAppsCanStart()V
+     .locals 15
+ 
+-    iget-object v0, p0, Lcom/android/server/location/LocationManagerService;->mCarrierConfig:Lcom/android/server/location/gnss/sec/CarrierConfig;
+-
+-    invoke-virtual {v0}, Lcom/android/server/location/gnss/sec/CarrierConfig;->isChinaCarrier()Z
+-
+-    move-result v0
++    # MinsOS I-206: always the GMS network-location/geocoder branch (no Baidu NLP in our system)
++    const/4 v0, 0x0
+ 
+     iget-object v1, p0, Lcom/android/server/location/LocationManagerService;->mContext:Landroid/content/Context;
+ 
