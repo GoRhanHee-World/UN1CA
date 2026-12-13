@@ -740,9 +740,18 @@
 
     move-result v6
 
+    if-nez v6, :cond_ec
+
+    const-string v6, "ec"
+
+    invoke-virtual {v6, v5}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v6
+
     if-eqz v6, :cond_3
 
-    move-object v10, v5
+    :cond_ec
+    move-object v10, v13
 
     move/from16 v13, v21
 
@@ -903,32 +912,41 @@
 
     move/from16 v21, v13
 
-    if-ne v11, v5, :cond_f
+    if-ne v11, v5, :cond_10
 
-    if-eqz v20, :cond_f
+    const/4 v5, 0x0
 
-    if-eqz v21, :cond_f
+    if-eqz v20, :cond_ec_done
 
-    if-eqz v14, :cond_f
+    if-eqz v21, :cond_10
 
-    if-nez v15, :cond_b
-
-    goto :goto_7
-
-    :cond_b
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
-    move-result v5
+    move-result v6
 
-    if-nez v5, :cond_e
+    if-nez v6, :cond_10
+
+    const/4 v5, 0x1
+
+    :cond_ec_done
+    const/4 v6, 0x0
+
+    if-eqz v14, :cond_rsa_done
+
+    if-eqz v15, :cond_10
 
     invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
 
-    move-result v5
+    move-result v7
 
-    if-eqz v5, :cond_c
+    if-nez v7, :cond_10
 
-    goto :goto_6
+    const/4 v6, 0x1
+
+    :cond_rsa_done
+    if-nez v5, :cond_c
+
+    if-eqz v6, :cond_10
 
     :cond_c
     const-string v5, "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAr7bHgiuxpwHsK7Qui8xUFmOr75gvMsd/dTEDDJdSSxtf6An7xyqpRR90PL2abxM1dEqlXnf2tqw1Ne4Xwl5jlRfdnJLmN0pTy/4lj4/7tv0Sk3iiKkypnEUtR6WfMgH0QZfKHM1+di+y9TFRtv6y//0rb+T+W8a9nsNL/ggjnar86461qO0rOs2cXjp3kOG1FEJ5MVmFmBGtnrKpa73XpXyTqRxB/M0n1n/W9nGqC4FSYa04T6N5RIZGBN2z2MT5IKGbFlbC8UrW0DxW7AYImQQcHtGl/m00QLVWutHQoVJYnFPlXTcHYvASLu+RhhsbDmxMgJJ0mcDpvsC4PjvB+TxywElgS70vE0XmLD+OJtvsBslHZvPBKCOdT0MS+tgSOIfga+z1Z1g7+DVagf7quvmag8jfPioyKvxnK/EgsTUVi2ghzq8wm27ud/mIM7AY2qEORR8Go3TVB4HzWQgpZrt3i5MIlCaY504LzSRiigHCzAPlHws+W0rB5N+er5/2pJKnfBSDiCiFAVtCLOZ7gLiMm0jhO2B6tUXHI/+MRPjy02i59lINMRRev56GKtcd9qO/0kUJWdZTdA2XoS82ixPvZtXQpUpuL12ab+9EaDK8Z4RHJYYfCT3Q5vNAXaiWQ+8PTWm2QgBR/bkwSWc+NpUFgNPN9PvQi8WEg5UmAGMCAwEAAQ=="
@@ -945,7 +963,15 @@
 
     move-result-object v7
 
+    const/4 v8, 0x0
+
     :try_start_5
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :cond_check_rsa
+
     invoke-virtual {v0}, Ljava/util/ArrayList;->getLast()Ljava/lang/Object;
 
     move-result-object v0
@@ -963,6 +989,28 @@
     invoke-interface {v0}, Ljava/security/PublicKey;->getEncoded()[B
 
     move-result-object v0
+
+    invoke-static {v0, v5}, Ljava/util/Arrays;->equals([B[B)Z
+
+    move-result v6
+
+    if-nez v6, :cond_ec_trusted
+
+    invoke-static {v0, v7}, Ljava/util/Arrays;->equals([B[B)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_check_rsa
+
+    :cond_ec_trusted
+    const/4 v8, 0x1
+
+    :cond_check_rsa
+    invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_check_trusted
 
     invoke-virtual {v4}, Ljava/util/ArrayList;->getLast()Ljava/lang/Object;
 
@@ -982,29 +1030,23 @@
 
     move-result-object v4
 
-    invoke-static {v0, v5}, Ljava/util/Arrays;->equals([B[B)Z
-
-    move-result v6
-
-    if-nez v6, :cond_d
-
-    invoke-static {v0, v7}, Ljava/util/Arrays;->equals([B[B)Z
-
-    move-result v0
-
-    if-nez v0, :cond_d
-
     invoke-static {v4, v5}, Ljava/util/Arrays;->equals([B[B)Z
 
     move-result v0
 
-    if-nez v0, :cond_d
+    if-nez v0, :cond_rsa_trusted
 
     invoke-static {v4, v7}, Ljava/util/Arrays;->equals([B[B)Z
 
     move-result v0
 
-    if-nez v0, :cond_d
+    if-eqz v0, :cond_check_trusted
+
+    :cond_rsa_trusted
+    const/4 v8, 0x1
+
+    :cond_check_trusted
+    if-nez v8, :cond_d
 
     const/4 v6, 0x4
 
@@ -1031,21 +1073,12 @@
 
     invoke-static {v1, v5}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
 
-    :goto_5
+    :goto_6
     const/16 v16, 0x0
 
     return v16
 
-    :cond_e
-    :goto_6
-    const/4 v5, 0x3
-
-    invoke-static {v1, v5}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
-
-    return v16
-
-    :cond_f
-    :goto_7
+    :cond_10
     const/4 v5, 0x3
 
     invoke-static {v1, v5}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
@@ -1061,9 +1094,7 @@
 
     invoke-static {v1, v2}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
 
-    goto :goto_5
-
-    nop
+    goto :goto_6
 
     :sswitch_data_0
     .sparse-switch
