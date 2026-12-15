@@ -4,3 +4,9 @@
 # A13 TelephonyUI read. Copy it across so the network mode list is the one stock A13 showed.
 on property:ro.telephony.default_network=*
     setprop persist.radio.def_network ${ro.telephony.default_network}
+
+# I-258: on a dual-SIM model the One UI 9 TelephonyUI reads entry N of the list for SIM N+1 and takes 22 (no 5G)
+# when it is missing. The Hong Kong CSC gives one number ("26") and stock A13 read entry 0 for both SIMs, so
+# SIM 2 lost its 5G mode. Write the value once per slot; the rule above runs first, this one replaces it.
+on property:ro.telephony.default_network=* && property:ro.multisim.simslotcount=2
+    setprop persist.radio.def_network ${ro.telephony.default_network},${ro.telephony.default_network}
