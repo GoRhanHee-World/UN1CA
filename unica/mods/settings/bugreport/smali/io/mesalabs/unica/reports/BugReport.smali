@@ -919,7 +919,7 @@
 .method private static dropbox(Landroid/content/Context;Ljava/util/zip/ZipOutputStream;Lio/mesalabs/unica/reports/Scrub;)Z
     .registers 15
 
-    .line 500
+    .line 633
     const/4 v0, 0x0
 
     :try_start_1
@@ -931,13 +931,13 @@
 
     check-cast p0, Landroid/os/DropBoxManager;
 
-    .line 501
+    .line 634
     if-nez p0, :cond_c
 
-    .line 502
+    .line 635
     return v0
 
-    .line 504
+    .line 637
     :cond_c
     new-instance v1, Ljava/util/zip/ZipEntry;
 
@@ -947,7 +947,7 @@
 
     invoke-virtual {p1, v1}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
 
-    .line 505
+    .line 638
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
@@ -956,15 +956,15 @@
 
     sub-long/2addr v1, v3
 
-    .line 506
+    .line 639
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 507
+    .line 640
     move-wide v4, v1
 
-    .line 508
+    .line 641
     :goto_24
     const/4 v6, 0x0
 
@@ -972,17 +972,17 @@
 
     move-result-object v4
     :try_end_29
-    .catchall {:try_start_1 .. :try_end_29} :catchall_fd
+    .catchall {:try_start_1 .. :try_end_29} :catchall_100
 
     if-eqz v4, :cond_40
 
-    .line 510
+    .line 643
     :try_start_2b
     invoke-virtual {v4}, Landroid/os/DropBoxManager$Entry;->getTimeMillis()J
 
     move-result-wide v5
 
-    .line 511
+    .line 644
     invoke-static {v5, v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v7
@@ -991,25 +991,25 @@
     :try_end_36
     .catchall {:try_start_2b .. :try_end_36} :catchall_3b
 
-    .line 513
+    .line 646
     :try_start_36
     invoke-virtual {v4}, Landroid/os/DropBoxManager$Entry;->close()V
 
-    .line 514
+    .line 647
     move-wide v4, v5
 
     goto :goto_24
 
-    .line 513
+    .line 646
     :catchall_3b
     move-exception p0
 
     invoke-virtual {v4}, Landroid/os/DropBoxManager$Entry;->close()V
 
-    .line 514
+    .line 647
     throw p0
 
-    .line 516
+    .line 649
     :cond_40
     invoke-interface {v3}, Ljava/util/List;->size()I
 
@@ -1019,7 +1019,7 @@
 
     if-le v4, v5, :cond_5b
 
-    .line 517
+    .line 650
     invoke-interface {v3}, Ljava/util/List;->size()I
 
     move-result v1
@@ -1042,36 +1042,36 @@
 
     goto :goto_5c
 
-    .line 518
+    .line 651
     :cond_5b
     nop
 
-    .line 519
+    .line 652
     :goto_5c
     move v3, v0
 
-    .line 520
+    .line 653
     :goto_5d
-    if-ge v3, v5, :cond_f6
+    if-ge v3, v5, :cond_f9
 
     invoke-virtual {p0, v6, v1, v2}, Landroid/os/DropBoxManager;->getNextEntry(Ljava/lang/String;J)Landroid/os/DropBoxManager$Entry;
 
     move-result-object v1
     :try_end_63
-    .catchall {:try_start_36 .. :try_end_63} :catchall_fd
+    .catchall {:try_start_36 .. :try_end_63} :catchall_100
 
-    if-eqz v1, :cond_f6
+    if-eqz v1, :cond_f9
 
-    .line 522
+    .line 655
     :try_start_65
     invoke-virtual {v1}, Landroid/os/DropBoxManager$Entry;->getTimeMillis()J
 
     move-result-wide v7
 
-    .line 523
+    .line 656
     add-int/lit8 v3, v3, 0x1
 
-    .line 524
+    .line 657
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1106,7 +1106,7 @@
 
     new-instance v9, Ljava/util/Date;
 
-    .line 525
+    .line 658
     invoke-virtual {v1}, Landroid/os/DropBoxManager$Entry;->getTimeMillis()J
 
     move-result-wide v10
@@ -1131,7 +1131,7 @@
 
     move-result-object v2
 
-    .line 526
+    .line 659
     sget-object v4, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
@@ -1140,17 +1140,17 @@
 
     invoke-virtual {p1, v2}, Ljava/util/zip/ZipOutputStream;->write([B)V
 
-    .line 527
+    .line 660
     const/high16 v2, 0x40000
 
     invoke-virtual {v1, v2}, Landroid/os/DropBoxManager$Entry;->getText(I)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 528
+    .line 661
     if-nez v2, :cond_c8
 
-    .line 529
+    .line 662
     const-string v2, "(binary entry, not included)\n"
 
     sget-object v4, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
@@ -1161,18 +1161,18 @@
 
     invoke-virtual {p1, v2}, Ljava/util/zip/ZipOutputStream;->write([B)V
     :try_end_c4
-    .catchall {:try_start_65 .. :try_end_c4} :catchall_f1
+    .catchall {:try_start_65 .. :try_end_c4} :catchall_f4
 
-    .line 537
+    .line 671
     :try_start_c4
     invoke-virtual {v1}, Landroid/os/DropBoxManager$Entry;->close()V
     :try_end_c7
-    .catchall {:try_start_c4 .. :try_end_c7} :catchall_fd
+    .catchall {:try_start_c4 .. :try_end_c7} :catchall_100
 
-    .line 530
-    goto :goto_ee
+    .line 663
+    goto :goto_f1
 
-    .line 532
+    .line 665
     :cond_c8
     :try_start_c8
     const-string v4, "\n"
@@ -1192,7 +1192,7 @@
 
     aget-object v10, v2, v9
 
-    .line 533
+    .line 666
     invoke-virtual {p2, v10}, Lio/mesalabs/unica/reports/Scrub;->scrub(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v10
@@ -1205,67 +1205,70 @@
 
     invoke-virtual {p1, v10}, Ljava/util/zip/ZipOutputStream;->write([B)V
 
-    .line 534
+    .line 667
     const/16 v10, 0xa
 
     invoke-virtual {p1, v10}, Ljava/util/zip/ZipOutputStream;->write(I)V
-    :try_end_e7
-    .catchall {:try_start_c8 .. :try_end_e7} :catchall_f1
 
-    .line 532
+    .line 665
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_d1
 
-    .line 537
+    .line 669
     :cond_ea
-    :try_start_ea
+    invoke-virtual {p2}, Lio/mesalabs/unica/reports/Scrub;->resetBlock()V
+    :try_end_ed
+    .catchall {:try_start_c8 .. :try_end_ed} :catchall_f4
+
+    .line 671
+    :try_start_ed
     invoke-virtual {v1}, Landroid/os/DropBoxManager$Entry;->close()V
 
-    .line 538
+    .line 672
     nop
 
-    .line 520
-    :goto_ee
+    .line 653
+    :goto_f1
     move-wide v1, v7
 
     goto/16 :goto_5d
 
-    .line 537
-    :catchall_f1
+    .line 671
+    :catchall_f4
     move-exception p0
 
     invoke-virtual {v1}, Landroid/os/DropBoxManager$Entry;->close()V
 
-    .line 538
+    .line 672
     throw p0
 
-    .line 540
-    :cond_f6
+    .line 674
+    :cond_f9
     invoke-virtual {p1}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
-    :try_end_f9
-    .catchall {:try_start_ea .. :try_end_f9} :catchall_fd
+    :try_end_fc
+    .catchall {:try_start_ed .. :try_end_fc} :catchall_100
 
-    .line 541
-    if-lez v3, :cond_fc
+    .line 675
+    if-lez v3, :cond_ff
 
     const/4 v0, 0x1
 
-    :cond_fc
+    :cond_ff
     return v0
 
-    .line 542
-    :catchall_fd
+    .line 676
+    :catchall_100
     move-exception p0
 
-    .line 543
+    .line 677
     const-string p1, "BugReport"
 
     const-string p2, "could not read dropbox"
 
     invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 544
+    .line 678
     return v0
 .end method
 
@@ -1465,17 +1468,17 @@
         }
     .end annotation
 
-    .line 484
+    .line 575
     new-instance v0, Ljava/util/zip/ZipEntry;
 
     invoke-direct {v0, p1}, Ljava/util/zip/ZipEntry;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p0, v0}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
 
-    .line 485
+    .line 576
     nop
 
-    .line 486
+    .line 577
     new-instance p1, Ljava/io/BufferedReader;
 
     new-instance v0, Ljava/io/InputStreamReader;
@@ -1486,10 +1489,10 @@
 
     invoke-direct {p1, v0}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 487
+    .line 578
     const-wide/16 v0, 0x0
 
-    .line 488
+    .line 579
     :goto_17
     invoke-virtual {p1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
@@ -1497,7 +1500,7 @@
 
     if-eqz p2, :cond_33
 
-    .line 489
+    .line 580
     invoke-virtual {p3, p2}, Lio/mesalabs/unica/reports/Scrub;->scrub(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
@@ -1510,33 +1513,36 @@
 
     invoke-virtual {p0, p2}, Ljava/io/OutputStream;->write([B)V
 
-    .line 490
+    .line 581
     const/16 p2, 0xa
 
     invoke-virtual {p0, p2}, Ljava/io/OutputStream;->write(I)V
 
-    .line 491
+    .line 582
     const-wide/16 v2, 0x1
 
     add-long/2addr v0, v2
 
     goto :goto_17
 
-    .line 493
+    .line 584
     :cond_33
+    invoke-virtual {p3}, Lio/mesalabs/unica/reports/Scrub;->resetBlock()V
+
+    .line 585
     invoke-virtual {p0}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
 
-    .line 494
+    .line 586
     return-wide v0
 .end method
 
 .method private static lockSettings(Ljava/util/zip/ZipOutputStream;Lio/mesalabs/unica/reports/Scrub;)Z
     .registers 15
 
-    .line 516
+    .line 594
     nop
 
-    .line 518
+    .line 596
     const/4 v0, 0x0
 
     :try_start_2
@@ -1548,24 +1554,24 @@
 
     invoke-virtual {p0, v1}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
 
-    .line 519
+    .line 597
     sget-object v1, Lio/mesalabs/unica/reports/BugReport;->LOCK_LOGS:[Ljava/lang/String;
 
     array-length v2, v1
     :try_end_f
-    .catchall {:try_start_2 .. :try_end_f} :catchall_ec
+    .catchall {:try_start_2 .. :try_end_f} :catchall_ef
 
     move v3, v0
 
     move v4, v3
 
     :goto_11
-    if-ge v3, v2, :cond_e5
+    if-ge v3, v2, :cond_e8
 
     :try_start_13
     aget-object v5, v1, v3
 
-    .line 520
+    .line 598
     new-instance v6, Ljava/io/File;
 
     const-string v7, "/data/log/locksettings"
@@ -1596,7 +1602,7 @@
 
     invoke-direct {v6, v7, v5}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 521
+    .line 599
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -1633,17 +1639,17 @@
 
     invoke-virtual {p0, v5}, Ljava/util/zip/ZipOutputStream;->write([B)V
 
-    .line 522
+    .line 600
     invoke-virtual {v6}, Ljava/io/File;->length()J
 
     move-result-wide v7
 
-    .line 523
+    .line 601
     invoke-virtual {v6}, Ljava/io/File;->canRead()Z
 
     move-result v5
 
-    if-eqz v5, :cond_d5
+    if-eqz v5, :cond_d8
 
     const-wide/16 v9, 0x0
 
@@ -1651,9 +1657,9 @@
 
     if-gtz v5, :cond_6c
 
-    goto :goto_d5
+    goto :goto_d8
 
-    .line 527
+    .line 605
     :cond_6c
     const-wide/16 v11, 0x4000
 
@@ -1663,55 +1669,55 @@
 
     move-result-wide v11
 
-    .line 528
+    .line 606
     sub-long/2addr v7, v11
 
     long-to-int v5, v7
 
     new-array v5, v5, [B
 
-    .line 529
+    .line 607
     new-instance v7, Ljava/io/RandomAccessFile;
 
     const-string v8, "r"
 
     invoke-direct {v7, v6, v8}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_7f
-    .catchall {:try_start_13 .. :try_end_7f} :catchall_e9
+    .catchall {:try_start_13 .. :try_end_7f} :catchall_ec
 
-    .line 530
+    .line 608
     :try_start_7f
     invoke-virtual {v7, v11, v12}, Ljava/io/RandomAccessFile;->seek(J)V
 
-    .line 531
+    .line 609
     invoke-virtual {v7, v5}, Ljava/io/RandomAccessFile;->readFully([B)V
     :try_end_85
-    .catchall {:try_start_7f .. :try_end_85} :catchall_cb
+    .catchall {:try_start_7f .. :try_end_85} :catchall_ce
 
-    .line 532
+    .line 610
     :try_start_85
     invoke-virtual {v7}, Ljava/io/RandomAccessFile;->close()V
 
-    .line 533
+    .line 611
     new-instance v6, Ljava/lang/String;
 
     sget-object v7, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
     invoke-direct {v6, v5, v7}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
 
-    .line 534
+    .line 612
     cmp-long v5, v11, v9
 
     const/16 v7, 0xa
 
     if-lez v5, :cond_a5
 
-    .line 535
+    .line 613
     invoke-virtual {v6, v7}, Ljava/lang/String;->indexOf(I)I
 
     move-result v5
 
-    .line 536
+    .line 614
     if-gez v5, :cond_9e
 
     const-string v5, ""
@@ -1728,7 +1734,7 @@
     :goto_a4
     move-object v6, v5
 
-    .line 538
+    .line 616
     :cond_a5
     const-string v5, "\n"
 
@@ -1747,7 +1753,7 @@
 
     aget-object v9, v5, v8
 
-    .line 539
+    .line 617
     invoke-static {v9}, Lio/mesalabs/unica/reports/Scrub;->dropCredentialBytes(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
@@ -1764,45 +1770,48 @@
 
     invoke-virtual {p0, v9}, Ljava/util/zip/ZipOutputStream;->write([B)V
 
-    .line 540
+    .line 618
     invoke-virtual {p0, v7}, Ljava/util/zip/ZipOutputStream;->write(I)V
-    :try_end_c6
-    .catchall {:try_start_85 .. :try_end_c6} :catchall_e9
 
-    .line 538
+    .line 616
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_ae
 
-    .line 542
+    .line 620
     :cond_c9
+    invoke-virtual {p1}, Lio/mesalabs/unica/reports/Scrub;->resetBlock()V
+    :try_end_cc
+    .catchall {:try_start_85 .. :try_end_cc} :catchall_ec
+
+    .line 621
     const/4 v4, 0x1
 
-    goto :goto_e1
+    goto :goto_e4
 
-    .line 529
-    :catchall_cb
+    .line 607
+    :catchall_ce
     move-exception p0
 
-    :try_start_cc
+    :try_start_cf
     invoke-virtual {v7}, Ljava/io/RandomAccessFile;->close()V
-    :try_end_cf
-    .catchall {:try_start_cc .. :try_end_cf} :catchall_d0
+    :try_end_d2
+    .catchall {:try_start_cf .. :try_end_d2} :catchall_d3
 
-    goto :goto_d4
+    goto :goto_d7
 
-    :catchall_d0
+    :catchall_d3
     move-exception p1
 
-    :try_start_d1
+    :try_start_d4
     invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_d4
+    :goto_d7
     throw p0
 
-    .line 524
-    :cond_d5
-    :goto_d5
+    .line 602
+    :cond_d8
+    :goto_d8
     const-string v5, "(not readable or empty)\n"
 
     sget-object v6, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
@@ -1813,37 +1822,37 @@
 
     invoke-virtual {p0, v5}, Ljava/util/zip/ZipOutputStream;->write([B)V
 
-    .line 525
+    .line 603
     nop
 
-    .line 519
-    :goto_e1
+    .line 597
+    :goto_e4
     add-int/lit8 v3, v3, 0x1
 
     goto/16 :goto_11
 
-    .line 544
-    :cond_e5
+    .line 623
+    :cond_e8
     invoke-virtual {p0}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
-    :try_end_e8
-    .catchall {:try_start_d1 .. :try_end_e8} :catchall_e9
+    :try_end_eb
+    .catchall {:try_start_d4 .. :try_end_eb} :catchall_ec
 
-    .line 547
-    goto :goto_f5
+    .line 626
+    goto :goto_f8
 
-    .line 545
-    :catchall_e9
+    .line 624
+    :catchall_ec
     move-exception p0
 
     move v0, v4
 
-    goto :goto_ed
+    goto :goto_f0
 
-    :catchall_ec
+    :catchall_ef
     move-exception p0
 
-    .line 546
-    :goto_ed
+    .line 625
+    :goto_f0
     const-string p1, "BugReport"
 
     const-string v1, "could not read /data/log/locksettings"
@@ -1852,8 +1861,8 @@
 
     move v4, v0
 
-    .line 548
-    :goto_f5
+    .line 627
+    :goto_f8
     return v4
 .end method
 
@@ -2344,14 +2353,14 @@
         }
     .end annotation
 
-    .line 439
+    .line 491
     new-instance v0, Ljava/util/zip/ZipEntry;
 
     invoke-direct {v0, p1}, Ljava/util/zip/ZipEntry;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p0, v0}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
 
-    .line 440
+    .line 492
     const-string p1, "\n"
 
     const/4 v0, -0x1
@@ -2360,12 +2369,12 @@
 
     move-result-object p1
 
-    .line 441
+    .line 493
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 442
+    .line 494
     array-length v0, p1
 
     const/4 v1, 0x0
@@ -2375,7 +2384,7 @@
 
     aget-object v2, p1, v1
 
-    .line 443
+    .line 495
     if-nez p3, :cond_1d
 
     goto :goto_21
@@ -2394,13 +2403,20 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 442
+    .line 494
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_16
 
-    .line 445
+    .line 497
     :cond_2d
+    if-eqz p3, :cond_32
+
+    .line 498
+    invoke-virtual {p3}, Lio/mesalabs/unica/reports/Scrub;->resetBlock()V
+
+    .line 500
+    :cond_32
     invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
@@ -2413,10 +2429,10 @@
 
     invoke-virtual {p0, p1}, Ljava/util/zip/ZipOutputStream;->write([B)V
 
-    .line 446
+    .line 501
     invoke-virtual {p0}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
 
-    .line 447
+    .line 502
     return-void
 .end method
 
