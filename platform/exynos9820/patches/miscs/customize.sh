@@ -96,3 +96,8 @@ fi
 # Android 16 bionic/scudo requires mremap in media seccomp policies
 sed -i 's/^mremap: arg3 == 3$/mremap: 1/' "$WORK_DIR/vendor/etc/seccomp_policy/samsung.software.media.c2-base-policy"
 grep -q "^mremap:" "$WORK_DIR/vendor/etc/seccomp_policy/mediacodec.policy" || printf "\nmremap: 1\n" >> "$WORK_DIR/vendor/etc/seccomp_policy/mediacodec.policy"
+
+# Exynos 9820/9825 uses Keymaster 4.0 (no IRemotelyProvisionedComponent / RKPD).
+# Disable RKP-only mode from One UI 8.5 product/etc/build.prop so keystore2
+# falls back to Keymaster 4.0 attestation instead of failing with HARDWARE_TYPE_UNAVAILABLE.
+SET_PROP "product" "remote_provisioning.tee.rkp_only" "0"
