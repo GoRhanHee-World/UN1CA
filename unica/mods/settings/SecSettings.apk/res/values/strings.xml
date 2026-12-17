@@ -37,6 +37,7 @@
     <string name="unica_menu_item_reboot_fastboot_title">Reboot to Fastboot</string>
     <string name="unica_menu_item_reboot_recovery_title">Reboot to Recovery</string>
     <string name="unica_menu_item_reboot_title">Reboot</string>
+    <string name="unica_menu_item_restart_systemui_title">Restart System UI</string>
     <string name="unica_menu_reboot_title">Reboot options</string>
     <string name="unica_native_blur_title">Enable live blur effect</string>
     <string name="unica_pif_custom_title">Import custom PIF props from file</string>

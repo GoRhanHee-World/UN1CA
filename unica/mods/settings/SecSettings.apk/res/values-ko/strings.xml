@@ -35,6 +35,7 @@
     <string name="unica_menu_item_reboot_fastboot_title">Fastboot로 재부팅</string>
     <string name="unica_menu_item_reboot_recovery_title">Recovery로 재부팅</string>
     <string name="unica_menu_item_reboot_title">재부팅</string>
+    <string name="unica_menu_item_restart_systemui_title">시스템 UI 다시 시작</string>
     <string name="unica_menu_reboot_title">재부팅 메뉴</string>
     <string name="unica_native_blur_title">라이브 블러 효과 활성화</string>
     <string name="unica_pif_custom_title">파일에서 사용자 지정 PIF 속성 가져오기</string>
