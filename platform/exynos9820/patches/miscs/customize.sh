@@ -101,3 +101,10 @@ grep -q "^mremap:" "$WORK_DIR/vendor/etc/seccomp_policy/mediacodec.policy" || pr
 # Disable RKP-only mode from One UI 8.5 product/etc/build.prop so keystore2
 # falls back to Keymaster 4.0 attestation instead of failing with HARDWARE_TYPE_UNAVAILABLE.
 SET_PROP "product" "remote_provisioning.tee.rkp_only" "0"
+
+# Fix ACodec::reconfigEncoder4OtherApps FORTIFY crash (fread 512 into 255-byte buffer)
+# The register depends on the build: x21 on the S24 Ultra One UI 9, x20 on the S25 FE
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+    "02408052e30315aae41f8052" "c21f8052e30315aae41f8052" || \
+    HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+        "02408052e30314aae41f8052" "c21f8052e30314aae41f8052"
