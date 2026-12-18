@@ -47,6 +47,10 @@ on post-fs-data
     chown vendor_spay system /dev/mst_ctrl
     chmod 0660 /dev/mst_ctrl
 
+    # Permission for UWB driver
+    chmod 0660 /dev/sr100
+    chown uwb uwb /dev/sr100
+    
 # Cirrus Amp Calibration
     chown system audio /sys/class/cirrus/cirrus_cal/status
     chown system audio /sys/class/cirrus/cirrus_cal/rdc
@@ -105,6 +109,7 @@ on property:ro.boot.carrierid=TMK
 on property:ro.boot.carrierid=VZW
     setprop ssu.support 1
 
+
 on init
 # setup cgroup freezer for freecess
     mkdir /dev/freezer
@@ -144,6 +149,40 @@ on init
     chmod 0644 /dev/freezer/abnormal/freezer.state
 
 on boot
+# For Range Sensor
+    chmod 0660 /dev/range_sensor
+    chown system system /dev/range_sensor
+    chown system system /efs/FactoryApp/range_sensor/generic_xtalk_shape.bin
+    chmod 0660 /efs/FactoryApp/range_sensor/generic_xtalk_shape.bin
+    chown system system /efs/FactoryApp/range_sensor/cal_data.bin
+    chmod 0660 /efs/FactoryApp/range_sensor/cal_data.bin
+
+# Range Sensor
+    chown system radio /sys/class/sensors/range_sensor/ambient
+    chown system radio /sys/class/sensors/range_sensor/cal01
+    chown system radio /sys/class/sensors/range_sensor/cal02
+    chown system radio /sys/class/sensors/range_sensor/cal_uid
+    chown system radio /sys/class/sensors/range_sensor/calibration
+    chown system radio /sys/class/sensors/range_sensor/enable
+    chown system radio /sys/class/sensors/range_sensor/frame_rate
+    chown system radio /sys/class/sensors/range_sensor/fw_version
+    chown system radio /sys/class/sensors/range_sensor/mode
+    chown system radio /sys/class/sensors/range_sensor/name
+    chown system radio /sys/class/sensors/range_sensor/range_sigma
+    chown system radio /sys/class/sensors/range_sensor/status
+    chown system radio /sys/class/sensors/range_sensor/target_status
+    chown system radio /sys/class/sensors/range_sensor/temp
+    chown system radio /sys/class/sensors/range_sensor/test01
+    chown system radio /sys/class/sensors/range_sensor/test02
+    chown system radio /sys/class/sensors/range_sensor/test03
+    chown system radio /sys/class/sensors/range_sensor/test_mode
+    chown system radio /sys/class/sensors/range_sensor/uid
+    chown system radio /sys/class/sensors/range_sensor/vendor
+    chown system radio /sys/class/sensors/range_sensor/zone
+    chown system radio /sys/class/sensors/range_sensor/file_cal
+    chown system radio /sys/class/sensors/range_sensor/file_p2p
+    chown system radio /sys/class/sensors/range_sensor/file_shape
+
 # SSWAP
     write /proc/sys/vm/swappiness 130
 
@@ -179,6 +218,9 @@ service pageboostd /system/bin/pageboostd
     socket pageboostd seqpacket 0660 system system
     disabled
 
+on property:sys.boot_completed=1
+    write /sys/class/sensors/range_sensor/calibration 0
+
 # HEIMDALL
 on early-init
     chmod 0777 /dev/memcg
@@ -209,11 +251,11 @@ on post-fs-data && property:ro.csc.sales_code=TMB
 # DCK properties based on target
 # DigitalKey (Supported Country) : KR,US,GB,DE,FR,IT,ES,AE,CH,KZ,SE,VN,ZA,AU,BR,CA,HK,IN,MY,SG,TW
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=KR
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=US
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=GB
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=GB && property:ro.oem.key2=MET
     setprop ro.gms.dck.eligible_wcc 0
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=GB && property:ro.oem.key2=VDI
@@ -223,46 +265,46 @@ on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=GB && proper
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=GB && property:ro.oem.key2=3IE
     setprop ro.gms.dck.eligible_wcc 0
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=DE
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=FR
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=IT
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=ES
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=AE
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=AE && property:ro.oem.key2=AFR
     setprop ro.gms.dck.eligible_wcc 0
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=CH
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=KZ
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=SE
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=SE && property:ro.oem.key2=TEN
     setprop ro.gms.dck.eligible_wcc 0
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=VN
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=VN && property:ro.oem.key2=XEV
     setprop ro.gms.dck.eligible_wcc 0
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=ZA
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=ZA && property:ro.oem.key2=XFE
     setprop ro.gms.dck.eligible_wcc 0
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=AU
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=BR
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=CA
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=HK
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=IN
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=MY
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=SG
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
 on property:sys.boot_completed=1 && property:ro.csc.countryiso_code=TW
-    setprop ro.gms.dck.eligible_wcc 1
+    setprop ro.gms.dck.eligible_wcc 3
