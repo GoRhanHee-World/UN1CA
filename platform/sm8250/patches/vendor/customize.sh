@@ -66,8 +66,18 @@ LOG_STEP_IN "- Setting Adaptive HFR flags"
     SET_PROP "vendor" "ro.surface_flinger.enable_frame_rate_override" "true"
 LOG_STEP_OUT
 
-LOG_STEP_IN "- Enabling Vulkan"
-SET_PROP "vendor" "ro.hwui.use_vulkan" "true"
+# One UI 9's HWUI ignores ro.hwui.use_vulkan and picks Skia Vulkan on this
+# Adreno 650 vendor. Under Skia Vulkan, videos that apps decode themselves
+# (Instagram/Facebook AV1 reels, X) come out with green dashes and faded colour;
+# debug.hwui.renderer=skiagl cleared it (MinsOS f023ace95, I-130). Stock One UI 5
+# drew with Skia GL too. Leave ro.hwui.use_vulkan unset so the UN1CA Vulkan
+# toggle shows (ssch71 cd18f4535); turning it on sets skiavk via vulkan.rc.
+LOG_STEP_IN "- Drawing HWUI with Skia GL by default"
+for PARTITION in vendor system product; do
+    SET_PROP "$PARTITION" "ro.hwui.use_vulkan" -d
+done
+unset PARTITION
+SET_PROP "system" "debug.hwui.renderer" "skiagl"
 LOG_STEP_OUT
 
 LOG_STEP_IN "- wifi+security Prop"
