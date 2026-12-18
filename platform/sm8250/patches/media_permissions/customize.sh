@@ -7,7 +7,7 @@
 SKIPUNZIP=1
 
 case "$TARGET_CODENAME" in
-    y2q|x1q|z3q) ;;
+    y2q|x1q|z3q|c1q|c2q) ;;
     *) return 0 ;;
 esac
 

@@ -13,6 +13,8 @@ on:
           - x1q
           - y2q
           - z3q
+          - c1q
+          - c2q
       publish:
         description: Upload the ROM to SourceForge (un1ca/files/sm8250)
         required: false
