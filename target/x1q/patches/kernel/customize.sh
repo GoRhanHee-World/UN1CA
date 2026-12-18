@@ -1,17 +1,19 @@
-KERNEL_BASE_TAG="boot-x1q-20261101-211838"
-KERNEL_TAG="x1q-20261126"
-KERNEL_ZIP="not-ksu-20261126-daa30f81-x1q.zip"
+KERNEL_TAG="x1q-20261218"
+KERNEL_ZIP="not-stock-20261218-0bb25182-x1q.zip"
 
 LOG_STEP_IN "- Repacking not_kernel ($KERNEL_TAG)"
 mkdir -p "$TMP_DIR" "$WORK_DIR/kernel"
 KERNEL_TMP="$(mktemp -d "$TMP_DIR/kernel-x1q.XXXXXX")"
 
-# Preserve the boot header and ramdisk already used by this ROM.
-DOWNLOAD_FILE "https://github.com/ssch71/not_samsung.sm8250-4.19/releases/download/$KERNEL_BASE_TAG/boot.img" "$KERNEL_TMP/boot.img"
+# The target firmware boot.img is already in the work dir (COPY_TARGET_KERNEL):
+# keep its header and ramdisk, replace only the kernel and DTB.
+if [ ! -s "$WORK_DIR/kernel/boot.img" ]; then
+    ABORT "Target firmware boot.img not found in $WORK_DIR/kernel"
+fi
 source "$SRC_DIR/platform/sm8250/overseas/kernel_payload.sh" || return 1
 
 LOG "- Extracting the boot image"
-EVAL "unpack_bootimg --boot_img \"$KERNEL_TMP/boot.img\" --out \"$KERNEL_TMP/out\" --format mkbootimg -0 > \"$KERNEL_TMP/mkbootimg.args\"" || return 1
+EVAL "unpack_bootimg --boot_img \"$WORK_DIR/kernel/boot.img\" --out \"$KERNEL_TMP/out\" --format mkbootimg -0 > \"$KERNEL_TMP/mkbootimg.args\"" || return 1
 KERNEL_ARGS=()
 while IFS= read -r -d '' KERNEL_ARG; do
     KERNEL_ARGS+=("$KERNEL_ARG")
@@ -44,6 +46,6 @@ EVAL "mv -f \"$KERNEL_TMP/new-boot.img\" \"$WORK_DIR/kernel/boot.img\"" || retur
 EVAL "mv -f \"$KERNEL_TMP/dtbo.img\" \"$WORK_DIR/kernel/dtbo.img\"" || return 1
 EVAL "rm -rf \"$KERNEL_TMP\""
 
-unset KERNEL_BASE_TAG KERNEL_TAG KERNEL_ZIP KERNEL_TMP
+unset KERNEL_TAG KERNEL_ZIP KERNEL_TMP
 unset KERNEL_ARGS KERNEL_ARG KERNEL_COMMAND IMG
 LOG_STEP_OUT

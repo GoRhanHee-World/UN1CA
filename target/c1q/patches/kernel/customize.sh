@@ -1,0 +1,51 @@
+KERNEL_TAG="c1q-20261218"
+KERNEL_ZIP="not-stock-20261218-0bb25182-c1q.zip"
+
+LOG_STEP_IN "- Repacking not_kernel ($KERNEL_TAG)"
+mkdir -p "$TMP_DIR" "$WORK_DIR/kernel"
+KERNEL_TMP="$(mktemp -d "$TMP_DIR/kernel-c1q.XXXXXX")"
+
+# The target firmware boot.img is already in the work dir (COPY_TARGET_KERNEL):
+# keep its header and ramdisk, replace only the kernel and DTB.
+if [ ! -s "$WORK_DIR/kernel/boot.img" ]; then
+    ABORT "Target firmware boot.img not found in $WORK_DIR/kernel"
+fi
+source "$SRC_DIR/platform/sm8250/overseas/kernel_payload.sh" || return 1
+
+LOG "- Extracting the boot image"
+EVAL "unpack_bootimg --boot_img \"$WORK_DIR/kernel/boot.img\" --out \"$KERNEL_TMP/out\" --format mkbootimg -0 > \"$KERNEL_TMP/mkbootimg.args\"" || return 1
+KERNEL_ARGS=()
+while IFS= read -r -d '' KERNEL_ARG; do
+    KERNEL_ARGS+=("$KERNEL_ARG")
+done < "$KERNEL_TMP/mkbootimg.args"
+if [ ! -s "$KERNEL_TMP/out/kernel" ] || [ ! -s "$KERNEL_TMP/out/dtb" ]; then
+    ABORT "Failed to extract the kernel and DTB from boot.img"
+fi
+
+LOG "- Replacing the kernel, DTB and DTBO from $KERNEL_ZIP"
+EVAL "unzip -p \"$KERNEL_TMP/kernel.zip\" Image > \"$KERNEL_TMP/out/kernel\"" || return 1
+EVAL "unzip -p \"$KERNEL_TMP/kernel.zip\" dtb > \"$KERNEL_TMP/out/dtb\"" || return 1
+EVAL "unzip -p \"$KERNEL_TMP/kernel.zip\" dtbo.img > \"$KERNEL_TMP/dtbo.img\"" || return 1
+for IMG in out/kernel out/dtb dtbo.img; do
+    if [ ! -s "$KERNEL_TMP/$IMG" ]; then
+        ABORT "Missing or empty kernel payload: $IMG"
+    fi
+done
+
+LOG "- Repacking boot.img"
+printf -v KERNEL_COMMAND '%q ' mkbootimg "${KERNEL_ARGS[@]}" -o "$KERNEL_TMP/new-boot.img"
+EVAL "$KERNEL_COMMAND" || return 1
+echo -n "SEANDROIDENFORCE" >> "$KERNEL_TMP/new-boot.img"
+if [ "$(wc -c < "$KERNEL_TMP/new-boot.img")" -gt "$TARGET_BOOT_PARTITION_SIZE" ]; then
+    ABORT "boot.img exceeds the target boot partition size"
+fi
+if [ "$(wc -c < "$KERNEL_TMP/dtbo.img")" -gt "$TARGET_DTBO_PARTITION_SIZE" ]; then
+    ABORT "dtbo.img exceeds the target DTBO partition size"
+fi
+EVAL "mv -f \"$KERNEL_TMP/new-boot.img\" \"$WORK_DIR/kernel/boot.img\"" || return 1
+EVAL "mv -f \"$KERNEL_TMP/dtbo.img\" \"$WORK_DIR/kernel/dtbo.img\"" || return 1
+EVAL "rm -rf \"$KERNEL_TMP\""
+
+unset KERNEL_TAG KERNEL_ZIP KERNEL_TMP
+unset KERNEL_ARGS KERNEL_ARG KERNEL_COMMAND IMG
+LOG_STEP_OUT
