@@ -1,0 +1,4 @@
+id=spen_sticky_fw
+name=Note20 S Pen is not a STICKY pen
+author=MinsOS
+description=The One UI 9 donor AirCommand drops any built-in pen at firmware 48 (0x30) or lower as a STICKY pen with NOT_SUPPORTED and retries until it gives up. The Note20 pen reports exactly 48, so Air actions and the pen button never connected. The threshold becomes -1.

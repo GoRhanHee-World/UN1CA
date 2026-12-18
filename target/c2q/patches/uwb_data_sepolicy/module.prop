@@ -1,0 +1,4 @@
+id=uwb_data_sepolicy
+name=UWB data folder for system_server
+author=MinsOS
+description=The One UI 9 UWB service runs inside system_server, but the Note20 Ultra vendor policy only lets the old UWB app use /data/uwb. system_server then crashed as soon as airplane mode turned the UWB chip off. The donor's two rules for system_server are added to the vendor policy.

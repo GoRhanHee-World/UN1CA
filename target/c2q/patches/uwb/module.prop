@@ -1,0 +1,4 @@
+id=uwb
+name=UWB HAL
+author=ssch71,MinsOS
+description=Use the p3q UWB HAL, which answers the One UI 9 country code command, so UWB can be turned on.

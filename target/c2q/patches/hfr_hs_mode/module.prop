@@ -1,0 +1,4 @@
+id=hfr_hs_mode
+name=Seamless 120 to 60 Hz on the Note20 Ultra
+author=MinsOS
+description=The One UI 9 surfaceflinger no longer sets persist.sys.sf.hs_mode, so the stock composer drops from 120 Hz to the normal-speed 60 Hz mode with a full mode set (stutter and flicker). Set it to 1 in the vendor build.prop.
