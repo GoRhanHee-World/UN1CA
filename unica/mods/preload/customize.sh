@@ -1,10 +1,10 @@
-KERNELSU_MANAGER_APK="https://github.com/GoRhanHee-World/android_samsung_kernel_sm8250/releases/download/ksu_32737/KernelSU_v3.3.1-57-geeb3bbf8_32737-release.apk"
+BAKASU_MANAGER_APK="https://github.com/GoRhanHee-World/android_samsung_kernel_sm8250/releases/download/ksu_35309/BakaSU_v4.2.0-rc3_35309-arm64-v8a-release.apk"
 # https://github.com/tiann/KernelSU/issues/886
-APK_PATH="system/preload/KernelSU/me.weishu.kernelsu-mesa==/base.apk"
+APK_PATH="system/preload/BakaSU/com.resukisu.resukisu-mesa==/base.apk"
 
-LOG "- Adding KernelSU Manager v3.3.1-57-geeb3bbf8 (32737) to preload apps"
+LOG "- Adding BakaSU Manager v4.2.0-rc3 (35309) to preload apps"
 mkdir -p "$WORK_DIR/system/$(dirname "$APK_PATH")"
-DOWNLOAD_FILE "$KERNELSU_MANAGER_APK" "$WORK_DIR/system/$APK_PATH" || return 1
+DOWNLOAD_FILE "$BAKASU_MANAGER_APK" "$WORK_DIR/system/$APK_PATH" || return 1
 
 # Samsung Internet Browser
 # https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser
@@ -29,4 +29,4 @@ while IFS= read -r i; do
     fi
 done <<< "$(find "$WORK_DIR/system/system/preload")"
 
-unset KERNELSU_MANAGER_APK APK_PATH PRELOAD_APK_LIST
+unset BAKASU_MANAGER_APK APK_PATH PRELOAD_APK_LIST
