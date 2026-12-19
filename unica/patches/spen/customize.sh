@@ -1,7 +1,27 @@
 MODEL=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 1)
 REGION=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 2)
 
-if [ -d "$FW_DIR/${MODEL}_${REGION}/system/system/media/audio/pensounds" ]; then
+if [ ! -d "$FW_DIR/${MODEL}_${REGION}/system/system/media/audio/pensounds" ]; then
+    LOG "- SPen support not detected in target device. Ignoring."
+elif [ -f "$WORK_DIR/system/system/priv-app/AirCommand/AirCommand.apk" ]; then
+    # The donor ships its own S Pen apps, and the target modules have already
+    # patched them: keep them. The sm8250 debloat list only drops their
+    # permission files and pen sounds, so put those back from the same firmware.
+    # Without the privapp allowlists the system may fail to boot.
+    LOG_STEP_IN "- Keeping the source firmware SPen stack"
+    BLOBS_LIST="
+    system/etc/default-permissions/default-permissions-com.samsung.android.service.aircommand.xml
+    system/etc/permissions/privapp-permissions-com.samsung.android.app.readingglass.xml
+    system/etc/permissions/privapp-permissions-com.samsung.android.service.aircommand.xml
+    system/etc/permissions/privapp-permissions-com.samsung.android.service.airviewdictionary.xml
+    system/etc/sysconfig/airviewdictionaryservice.xml
+    system/media/audio/pensounds
+    "
+    for blob in $BLOBS_LIST; do
+        ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "$blob"
+    done
+    LOG_STEP_OUT
+else
     LOG_STEP_IN "- Adding SPen stack"
 
     # Platform/device modules are applied before ROM-wide modules. Locate a
@@ -35,8 +55,6 @@ if [ -d "$FW_DIR/${MODEL}_${REGION}/system/system/media/audio/pensounds" ]; then
     ADD_TO_WORK_DIR "dm3qxxx" "system" "system/priv-app/AirReadingGlass"
     ADD_TO_WORK_DIR "dm3qxxx" "system" "system/priv-app/SmartEye"
     LOG_STEP_OUT
-else
-    LOG "- SPen support not detected in target device. Ignoring."
 fi
 
-unset MODEL REGION AIRCOMMAND_OVERRIDE AIRCOMMAND_OVERRIDE_ROOT
+unset MODEL REGION AIRCOMMAND_OVERRIDE AIRCOMMAND_OVERRIDE_ROOT BLOBS_LIST blob
