@@ -77,5 +77,11 @@
     "device": "s9480tgy",
     "firmware": "SM-S9480/TGY/354992400538062",
     "group": "overseas"
+  },
+  {
+    "module": "Galaxy Note20 Ultra TGY (dual SIM)",
+    "device": "n9860tgy",
+    "firmware": "SM-N9860/TGY/35585811",
+    "group": "overseas"
   }
 ]
