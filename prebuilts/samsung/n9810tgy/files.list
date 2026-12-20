@@ -1,0 +1,5 @@
+# SM-N9810 dual-SIM radio files; populated by Update prebuilt blobs.
+vendor/bin/hw/rild
+vendor/bin/secril_config_svc
+vendor/lib64/libril_sem.so
+vendor/lib64/libsec-ril.so
