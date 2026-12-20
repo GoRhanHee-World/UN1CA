@@ -18,7 +18,7 @@ LOG_STEP_IN "- Second SIM on the SM-N9860"
 
 _H="$SRC_DIR/prebuilts/samsung/n9860tgy/vendor"
 for _F in bin/secril_config_svc bin/hw/rild lib64/libsec-ril.so lib64/libril_sem.so; do
-    [ -f "$_H/$_F" ] || { ABORT "Missing n9860tgy vendor/$_F; run Update prebuilt blobs and merge the bot PR"; return 1; }
+    [ -f "$_H/$_F" ] || { ABORT "Missing prebuilts/samsung/n9860tgy/vendor/$_F"; return 1; }
 done
 # The root cause: the library we ship must have the two-slot Region table.
 _Z="$(readelf -Ws --wide "$_H/lib64/libsec-ril.so" | awk '$8 == "_ZN6Region9mInstanceE" { print $3; exit }')"
