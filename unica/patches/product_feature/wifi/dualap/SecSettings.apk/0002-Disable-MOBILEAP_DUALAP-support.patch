@@ -1,0 +1,27 @@
+From: Ianro <ianro@EternityROM>
+Subject: [PATCH] Disable MOBILEAP_DUALAP support
+
+Taken from ByteKnight-glitch/EternalOne
+---
+--- a/smali/com/android/settings/Utils.smali	2026-12-08 07:36:22.457762696 -0300
++++ b/smali/com/android/settings/Utils.smali	2026-12-08 07:36:22.457978896 -0300
+@@ -111,7 +111,7 @@
+ 
+     sput-boolean v2, Lcom/android/settings/Utils;->SPF_SupportMobileApEnhanced:Z
+ 
+-    sput-boolean v2, Lcom/android/settings/Utils;->SPF_SupportMobileApDualAp:Z
++    sput-boolean v1, Lcom/android/settings/Utils;->SPF_SupportMobileApDualAp:Z
+ 
+     sput-boolean v2, Lcom/android/settings/Utils;->SPF_SupportInstantHotspot:Z
+ 
+--- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali	2026-12-08 07:36:22.458504096 -0300
++++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali	2026-12-08 07:36:22.458555296 -0300
+@@ -641,7 +641,7 @@
+ 
+     move-result v0
+ 
+-    const/4 v1, 0x2
++    const/4 v1, 0x1
+ 
+     const/4 v2, 0x1
+ 
