@@ -115,3 +115,7 @@ LOG "- Patching libui.so to allow Gralloc2Mapper on API 37"
 HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac030054" "1f8c00711f2003d5"
 HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac050054" "1f8c00711f2003d5"
 HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c00716c000054" "1f8c00711f2003d5"
+
+# Android 17 SkiaRenderEngine: use skiaglthreaded on Mali-G76 and skip hole-punch shader priming
+SET_PROP "system" "debug.renderengine.backend" "skiaglthreaded"
+SET_PROP "system" "service.sf.prime_shader_cache" "0"
