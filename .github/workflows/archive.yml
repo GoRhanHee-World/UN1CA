@@ -89,8 +89,40 @@ jobs:
           echo "size=$SIZE"
           unzip -p "$ZIP_FILE" build_info.txt
 
+          # curl's own meter does not survive the log, so read how far it is into the file.
+          SHOW_PROGRESS()
+          {
+            local START=$SECONDS LAST=0 LAST_TIME=$SECONDS NEXT=$((SECONDS + ${INTERVAL:-30})) FD POS SPEED
+            while kill -0 "$1" 2> /dev/null; do
+              sleep 2
+              [ "$SECONDS" -ge "$NEXT" ] || continue
+              POS=""
+              for FD in "/proc/$1/fd/"*; do
+                [ "$(readlink "$FD")" = "$(realpath "$ZIP_FILE")" ] || continue
+                POS="$(awk '/^pos:/ { print $2 }' "/proc/$1/fdinfo/${FD##*/}" 2> /dev/null)" || true
+              done
+              if [ -n "$POS" ]; then
+                [ "$POS" -ge "$LAST" ] || LAST=0
+                SPEED=$(((POS - LAST) / (SECONDS - LAST_TIME)))
+                printf '%s: %d%% (%d of %d MB), %d.%d MB/s, %d min elapsed' "$TARGET" "$((POS * 100 / SIZE))" \
+                  "$((POS / 1000000))" "$((SIZE / 1000000))" "$((SPEED / 1000000))" "$((SPEED / 100000 % 10))" \
+                  "$(((SECONDS - START) / 60))"
+                if [ "$POS" -ge "$SIZE" ]; then
+                  echo ", waiting for archive.org to answer"
+                elif [ "$SPEED" -gt 0 ]; then
+                  echo ", about $(((SIZE - POS) / SPEED / 60 + 1)) min left"
+                else
+                  echo ", stalled"
+                fi
+                LAST=$POS
+                LAST_TIME=$SECONDS
+              fi
+              NEXT=$((SECONDS + ${INTERVAL:-30}))
+            done
+          }
+
           for i in {1..5}; do
-            CODE="$(curl -sS --location-trusted --proto-redir =https -K ~/.ia_auth \
+            curl -sS --location-trusted --proto-redir =https -K ~/.ia_auth \
               --connect-timeout 60 --speed-limit 1000 --speed-time 600 \
               -H "Content-MD5: $MD5" \
               -H "x-archive-auto-make-bucket: 1" \
@@ -101,7 +133,10 @@ jobs:
               -H "x-archive-meta-title: $ITEM" \
               -H "x-archive-meta-subject: UN1CA" \
               -o response.xml -w '%{http_code}' \
-              --upload-file "$ZIP_FILE" "https://s3.us.archive.org/$ITEM/$NAME")" || true
+              --upload-file "$ZIP_FILE" "https://s3.us.archive.org/$ITEM/$NAME" > code.txt &
+            SHOW_PROGRESS "$!"
+            wait "$!" || true
+            CODE="$(cat code.txt)"
             [ "$CODE" = "200" ] && break
             echo "Attempt $i/5 failed: HTTP $CODE $(grep -oE '<(Code|Message)>[^<]*' response.xml 2> /dev/null | tr '\n' ' ')"
             [ "$i" = "5" ] && { echo "::error::Could not upload $NAME"; exit 1; }
