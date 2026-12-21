@@ -273,9 +273,8 @@ jobs:
           chmod 600 ~/.ssh/sf_un1ca
           ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2> /dev/null
 
-          (cd "$(dirname "$ZIP_FILE")" && sha256sum "$(basename "$ZIP_FILE")") > "$ZIP_FILE.sha256"
           SSH="ssh -i $HOME/.ssh/sf_un1ca -o BatchMode=yes"
-          rsync -e "$SSH" --partial --progress "$ZIP_FILE" "$ZIP_FILE.sha256" \
+          rsync -e "$SSH" --partial --progress "$ZIP_FILE" \
             "$SF_USER@frs.sourceforge.net:$SF_DEST/"
           rm -f ~/.ssh/sf_un1ca
 
