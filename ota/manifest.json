@@ -5,47 +5,75 @@
     "supported_devices": [
       "x1q",
       "y2q",
-      "z3q"
+      "z3q",
+      "c1q",
+      "c2q"
     ]
   },
   "response": [
     {
-      "datetime": 1795968850,
+      "datetime": 1797849367,
       "device": "x1q",
-      "filename": "UN1CA_3.2.1-7d3a5c0_20261129_x1q-sign.zip",
-      "id": "12e64095f13b1059515a6433ecea237de053bbc6854a04f3d0efbb7f9b360eaa",
-      "patch": "2026-11-05",
-      "size": 7681688658,
+      "filename": "UN1CA_3.2.1-f6626e1_20261221_x1q-sign.zip",
+      "id": "e85e67748f1a0f4e7dede814cd34495815ccf11035f0395aefd6a23f47126b30",
+      "patch": "2026-12-05",
+      "size": 7675225756,
       "urls": [
-        "https://sourceforge.net/projects/un1ca/files/sm8250/UN1CA_3.2.1-7d3a5c0_20261129_x1q-sign.zip/download"
+        "https://huggingface.co/gorhanhee/un1ca-sm8250/resolve/main/UN1CA_3.2.1-f6626e1_20261221_x1q-sign.zip"
       ],
-      "version": "3.2.1-7d3a5c0",
+      "version": "3.2.1-f6626e1",
       "incremental": 0
     },
     {
-      "datetime": 1795968864,
+      "datetime": 1797849203,
       "device": "y2q",
-      "filename": "UN1CA_3.2.1-7d3a5c0_20261129_y2q-sign.zip",
-      "id": "a4a4fe7adb8437f2c0d5571ceaef8454acb99dc598c729a2442857968a97e010",
-      "patch": "2026-11-05",
-      "size": 7683936886,
+      "filename": "UN1CA_3.2.1-f6626e1_20261221_y2q-sign.zip",
+      "id": "4e97a6602518d5ec044299cb799214b774a8b8edab8a7e7962dfbb7b34c50224",
+      "patch": "2026-12-05",
+      "size": 7677369820,
       "urls": [
-        "https://sourceforge.net/projects/un1ca/files/sm8250/UN1CA_3.2.1-7d3a5c0_20261129_y2q-sign.zip/download"
+        "https://huggingface.co/gorhanhee/un1ca-sm8250/resolve/main/UN1CA_3.2.1-f6626e1_20261221_y2q-sign.zip"
       ],
-      "version": "3.2.1-7d3a5c0",
+      "version": "3.2.1-f6626e1",
       "incremental": 0
     },
     {
-      "datetime": 1795968933,
+      "datetime": 1797849191,
       "device": "z3q",
-      "filename": "UN1CA_3.2.1-7d3a5c0_20261129_z3q-sign.zip",
-      "id": "d86a5c35e4dc207573d346b725fa6eb82cf16fa9ac415837c4707292a8dc96a1",
-      "patch": "2026-11-05",
-      "size": 7682629538,
+      "filename": "UN1CA_3.2.1-f6626e1_20261221_z3q-sign.zip",
+      "id": "7f758812779dc28a09038031e1b6cf52c1236f3c09453ad62d568ee70c05d166",
+      "patch": "2026-12-05",
+      "size": 7677598354,
       "urls": [
-        "https://sourceforge.net/projects/un1ca/files/sm8250/UN1CA_3.2.1-7d3a5c0_20261129_z3q-sign.zip/download"
+        "https://huggingface.co/gorhanhee/un1ca-sm8250/resolve/main/UN1CA_3.2.1-f6626e1_20261221_z3q-sign.zip"
       ],
-      "version": "3.2.1-7d3a5c0",
+      "version": "3.2.1-f6626e1",
+      "incremental": 0
+    },
+    {
+      "datetime": 1797849247,
+      "device": "c1q",
+      "filename": "UN1CA_3.2.1-f6626e1_20261221_c1q-sign.zip",
+      "id": "5ab30805e87a0471cfaae77936b50a1fa592ef53a5d81dd46087a3297d94a58e",
+      "patch": "2026-12-05",
+      "size": 7744281744,
+      "urls": [
+        "https://huggingface.co/gorhanhee/un1ca-sm8250/resolve/main/UN1CA_3.2.1-f6626e1_20261221_c1q-sign.zip"
+      ],
+      "version": "3.2.1-f6626e1",
+      "incremental": 0
+    },
+    {
+      "datetime": 1797849262,
+      "device": "c2q",
+      "filename": "UN1CA_3.2.1-f6626e1_20261221_c2q-sign.zip",
+      "id": "2c1a4d2523543223652ea826818693ff17132317bbc7ed2cd0fd9a142b5af54e",
+      "patch": "2026-12-05",
+      "size": 7745487970,
+      "urls": [
+        "https://huggingface.co/gorhanhee/un1ca-sm8250/resolve/main/UN1CA_3.2.1-f6626e1_20261221_c2q-sign.zip"
+      ],
+      "version": "3.2.1-f6626e1",
       "incremental": 0
     }
   ]
