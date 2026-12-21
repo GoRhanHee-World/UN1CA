@@ -1,0 +1,101 @@
+name: Upload to SourceForge
+
+# Uploads the ROMs an earlier CI run already built (kept as artifacts for 7 days), for when
+# SourceForge was unreachable during that run. Unlike the upload step in ci.yml, a failure here
+# fails the job and shows why.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: ID of the CI run that built the ROMs
+        required: true
+        type: string
+      target:
+        description: Device to upload
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - x1q
+          - y2q
+          - z3q
+          - c1q
+          - c2q
+
+permissions:
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Upload (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target == 'all' && '["x1q","y2q","z3q","c1q","c2q"]' || format('["{0}"]', inputs.target)) }}
+
+    env:
+      SF_HOST: frs.sourceforge.net
+      SF_DEST: /home/frs/project/un1ca/sm8250
+
+    steps:
+      # The server can accept the connection and close it before the SSH handshake, so check
+      # that it really answers before downloading 7 GB.
+      - name: Wait for the SourceForge server
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          for i in {1..10}; do
+            if ssh-keyscan -t ed25519,rsa "$SF_HOST" > ~/.ssh/known_hosts 2> keyscan.log && [ -s ~/.ssh/known_hosts ]; then
+              echo "$SF_HOST is up"
+              exit 0
+            fi
+            echo "Attempt $i/10: $(grep -v '^#' keyscan.log | head -n 1)"
+            [ "$i" = "10" ] || sleep 30
+          done
+          echo "::error::$SF_HOST does not answer over SSH: $(grep -v '^#' keyscan.log | head -n 1)"
+          exit 1
+
+      - name: Download ROM
+        uses: actions/download-artifact@v8
+        with:
+          pattern: UN1CA-${{ matrix.target }}-*
+          merge-multiple: true
+          path: rom
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Upload ROM
+        env:
+          SF_USER: ${{ secrets.SF_USER }}
+          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          if [ -z "$SF_USER" ] || [ -z "$SF_SSH_KEY" ]; then
+            echo "::error::SF_USER and SF_SSH_KEY secrets are required to publish"
+            exit 1
+          fi
+          ZIP_FILE="$(find rom -type f -name "UN1CA_*_$TARGET-sign.zip" | head -n 1)"
+          [ -f "$ZIP_FILE" ] || { echo "::error::No $TARGET ROM in that run"; exit 1; }
+
+          trap 'rm -f ~/.ssh/sf_un1ca' EXIT
+          (umask 077 && printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf_un1ca)
+
+          for i in {1..5}; do
+            if rsync -e "ssh -i $HOME/.ssh/sf_un1ca -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=30" \
+                --partial --timeout=300 --info=progress2 "$ZIP_FILE" "$SF_USER@$SF_HOST:$SF_DEST/"; then
+              echo "Uploaded: https://sourceforge.net/projects/un1ca/files/sm8250/$(basename "$ZIP_FILE")/download"
+              exit 0
+            fi
+            echo "Attempt $i/5 failed"
+            [ "$i" = "5" ] || sleep 60
+          done
+          echo "::error::Could not upload $(basename "$ZIP_FILE"), see the rsync/ssh message above"
+          exit 1
