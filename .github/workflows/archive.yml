@@ -1,0 +1,125 @@
+name: Upload to archive.org
+
+# Uploads the ROMs an earlier CI run already built (kept as artifacts for 7 days) to the Internet
+# Archive, which serves plain resumable HTTPS links the OTA app can download from.
+# Needs the IA_ACCESS_KEY and IA_SECRET_KEY secrets (https://archive.org/account/s3.php).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: ID of the CI run that built the ROMs
+        required: true
+        type: string
+      target:
+        description: Device to upload
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - x1q
+          - y2q
+          - z3q
+          - c1q
+          - c2q
+
+permissions:
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Upload (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target == 'all' && '["x1q","y2q","z3q","c1q","c2q"]' || format('["{0}"]', inputs.target)) }}
+
+    steps:
+      # The answer names the account, so only its verdict is printed.
+      - name: Check the archive.org keys
+        env:
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+        run: |
+          if [ -z "$IA_ACCESS_KEY" ] || [ -z "$IA_SECRET_KEY" ]; then
+            echo "::error::IA_ACCESS_KEY and IA_SECRET_KEY secrets are required"
+            exit 1
+          fi
+          (umask 077 && printf 'header = "Authorization: LOW %s:%s"\n' "$IA_ACCESS_KEY" "$IA_SECRET_KEY" > ~/.ia_auth)
+          curl -sS --retry 5 --retry-all-errors --max-time 60 -K ~/.ia_auth \
+            -o auth.json "https://s3.us.archive.org/?check_auth=1"
+          if ! jq -e '.authorized == true' auth.json > /dev/null; then
+            echo "::error::archive.org rejected the keys: $(jq -r '.error // "not authorized"' auth.json)"
+            exit 1
+          fi
+          echo "archive.org accepted the keys"
+
+      - name: Download ROM
+        uses: actions/download-artifact@v8
+        with:
+          pattern: UN1CA-${{ matrix.target }}-*
+          merge-multiple: true
+          path: rom
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Upload ROM
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          trap 'rm -f ~/.ia_auth' EXIT
+          ZIP_FILE="$(find rom -type f -name "UN1CA_*_$TARGET-sign.zip" | head -n 1)"
+          [ -f "$ZIP_FILE" ] || { echo "::error::No $TARGET ROM in that run"; exit 1; }
+
+          NAME="$(basename "$ZIP_FILE")"
+          ITEM="${NAME%-sign.zip}"
+          URL="https://archive.org/download/$ITEM/$NAME"
+          SIZE="$(stat -c %s "$ZIP_FILE")"
+          MD5="$(md5sum "$ZIP_FILE" | cut -d ' ' -f 1)"
+
+          # Everything the OTA manifest entry needs.
+          echo "sha256=$(sha256sum "$ZIP_FILE" | cut -d ' ' -f 1)"
+          echo "size=$SIZE"
+          unzip -p "$ZIP_FILE" build_info.txt
+
+          for i in {1..5}; do
+            CODE="$(curl -sS --location-trusted --proto-redir =https -K ~/.ia_auth \
+              --connect-timeout 60 --speed-limit 1000 --speed-time 600 \
+              -H "Content-MD5: $MD5" \
+              -H "x-archive-auto-make-bucket: 1" \
+              -H "x-archive-queue-derive: 0" \
+              -H "x-archive-size-hint: $SIZE" \
+              -H "x-archive-meta-mediatype: software" \
+              -H "x-archive-meta-collection: open_source_software" \
+              -H "x-archive-meta-title: $ITEM" \
+              -H "x-archive-meta-subject: UN1CA" \
+              -o response.xml -w '%{http_code}' \
+              --upload-file "$ZIP_FILE" "https://s3.us.archive.org/$ITEM/$NAME")" || true
+            [ "$CODE" = "200" ] && break
+            echo "Attempt $i/5 failed: HTTP $CODE $(grep -oE '<(Code|Message)>[^<]*' response.xml 2> /dev/null | tr '\n' ' ')"
+            [ "$i" = "5" ] && { echo "::error::Could not upload $NAME"; exit 1; }
+            sleep 60
+          done
+          echo "Sent, waiting for archive.org to publish it"
+
+          # New files are queued before they are served.
+          for i in {1..120}; do
+            RESULT="$(curl -sL --max-time 60 -r 0-0 -o /dev/null -D - "$URL" | tr -d '\r' | grep -i '^content-range:' | tail -n 1)" || true
+            if [ "${RESULT##*/}" = "$SIZE" ]; then
+              SERVED="$(curl -sL --max-time 60 "https://archive.org/metadata/$ITEM/files" | jq -r --arg n "$NAME" '.result[]? | select(.name == $n) | .md5')" || true
+              if [ "$SERVED" = "$MD5" ]; then
+                echo "Uploaded: $URL"
+                exit 0
+              fi
+            fi
+            sleep 60
+          done
+          echo "::error::Sent, but $URL does not serve the whole file yet"
+          exit 1
