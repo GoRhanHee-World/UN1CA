@@ -108,3 +108,10 @@ HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
     "02408052e30315aae41f8052" "c21f8052e30315aae41f8052" || \
     HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
         "02408052e30314aae41f8052" "c21f8052e30314aae41f8052"
+
+# Android 17 libui.so blocks Gralloc2/3Mapper when android_get_device_api_level() > 35;
+# NOP the three b.gt guards so Exynos 9820/9825 gralloc-mapper@2.0-impl-2.1 loads.
+LOG "- Patching libui.so to allow Gralloc2Mapper on API 37"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac030054" "1f8c00711f2003d5"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac050054" "1f8c00711f2003d5"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c00716c000054" "1f8c00711f2003d5"
