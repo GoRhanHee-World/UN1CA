@@ -47,6 +47,11 @@ else
 fi
 
 SET_PROP "system" "ro.unica.fingerprint" "$FINGERPRINT"
+
+# XqFeng: OneUI 9 用 sysprop 关掉蓝牙 OPP（蓝牙文件分享）：
+# Config 读 BluetoothOppService.isEnabled() -> bluetooth.profile.opp.enabled，
+# 为 false 时 AdapterService 不注册 OPP profile，分享面板选完设备就断链。
+SET_PROP "product" "bluetooth.profile.opp.enabled" "true"
 EVAL "echo \"ro.unica.fingerprint u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
 
 unset FINGERPRINT

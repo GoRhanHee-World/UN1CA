@@ -172,6 +172,94 @@ EXTRACT_PAYLOAD
 BLUETOOTH_APK="$(find "$TMP_DIR/unknown/apex_payload/app" -type f -name Bluetooth.apk -print -quit)"
 BLUETOOTH_APP_DIR="$(basename "$(dirname "$BLUETOOTH_APK")")"
 
+# XqFeng: OneUI 9 的 Bluetooth.apk 清单把蓝牙 OPP（分享面板里的“蓝牙”）整条链路都关了：
+#   - com.android.bluetooth.opp.* 下的 provider / receiver / 全部 activity 都是 android:enabled="false"；
+#   - BluetoothOppService 连 <service> 节点都没有（类仍在 dex 里）。
+# 结果：分享面板能出现“蓝牙”，设备选择器也能选，但选完就没了后续——
+#   DevicePickerFragment 把结果投给被禁用的 BluetoothOppReceiver，
+#   加上服务不存在（am startservice 报 not found），传输链路整条断掉。
+# 这里在 APEX 重建前把 OPP 组件全部打开、补回服务声明，并去掉接收器上三星加的
+# com.sec.android.settings.permission.SOFT_RESET 发送方限制（AOSP 原生没有这个权限）。
+DECODE_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/app/$BLUETOOTH_APP_DIR/Bluetooth.apk"
+BT_MANIFEST="$APKTOOL_DIR/system/app/$BLUETOOTH_APP_DIR/Bluetooth.apk/AndroidManifest.xml"
+if [ -f "$BT_MANIFEST" ]; then
+    python3 - "$BT_MANIFEST" "$APKTOOL_DIR/system/app/$BLUETOOTH_APP_DIR/Bluetooth.apk/smali" <<'PYBT'
+import os
+import re
+import sys
+
+path = sys.argv[1]
+text = open(path, encoding="utf-8").read()
+changes = []
+
+# 1) 所有 com.android.bluetooth.opp.* 组件置为 enabled
+comp_re = re.compile(
+    r"<(activity|activity-alias|receiver|provider|service)\s[^>]*?"
+    r'android:name="(com\.android\.bluetooth\.opp\.[^"]+)"[^>]*?>',
+    re.S)
+
+
+def enable(m):
+    tag = m.group(0)
+    name = m.group(2).split(".")[-1]
+    if 'android:enabled="false"' in tag:
+        changes.append(name + "=on")
+        return tag.replace('android:enabled="false"', 'android:enabled="true"')
+    if "android:enabled" not in tag:
+        changes.append(name + "=on(new)")
+        return tag.replace("<" + m.group(1), "<" + m.group(1) + ' android:enabled="true"', 1)
+    return tag
+
+
+text = comp_re.sub(enable, text)
+
+# 2) 去掉 OPP 接收器上三星加的发送方权限（AOSP 原生无此限制，保留会让选择器投递失败）
+perm = ' android:permission="com.sec.android.settings.permission.SOFT_RESET"'
+if perm in text:
+    text = text.replace(perm, "")
+    changes.append("receiver-perm-removed")
+
+# 3) 不再补 <service> 节点
+# OneUI 9 把 BluetoothOppService 重构成 BluetoothOppService(AdapterService)，
+# 只能由 AdapterService 直接 new 出来。清单声明会导致 Class.newInstance 抛
+# InstantiationException: has no zero argument constructor，整条蓝牙进程崩溃
+# （分享面板选完设备“一闪而过”就是这么来的）。
+# 开关改为 __props 补丁里的 sysprop bluetooth.profile.opp.enabled=true。
+changes.append("service=skip(ctor-arg)")
+
+open(path, "w", encoding="utf-8").write(text)
+print("- Bluetooth OPP: " + ", ".join(changes))
+
+# 4) 强制 OPP 走 RFCOMM（AOSP 标准通道）
+# OneUI 9 在 SDP 返回 GoepL2capPsm 且 Knox 授权时会走 OBEX over L2CAP。
+# 实测（华为对端，PSM 4131）：L2CAP connect 154ms / 62ms 均成功，之后 50 秒零回包，
+# 最终 MSG_CONNECT_TIMEOUT -> Response error code 144，分享记录停在 0 字节。
+# 跨厂商对端在该 PSM 上不应答 OBEX CONNECT，而 RFCOMM 是 OPP 的通用通道，
+# 因此在 SocketConnectThread.run() 的分发点直接跳 RFCOMM 分支。
+smali_root = sys.argv[2] if len(sys.argv) > 2 else ""
+smali = os.path.join(smali_root,
+                     "com", "android", "bluetooth", "opp",
+                     "BluetoothOppTransfer$SocketConnectThread.smali")
+head = ('    iget-boolean v5, p0, Lcom/android/bluetooth/opp/BluetoothOppTransfer'
+        '$SocketConnectThread;->mSdpInitiated:Z\n\n')
+if os.path.isfile(smali):
+    code = open(smali, encoding="utf-8").read()
+    if head + "    goto/16 :cond_6\n" in code:
+        print("- Bluetooth OPP: 强制 RFCOMM 已存在")
+    elif head + "    if-eqz v5, :cond_6\n" in code:
+        code = code.replace(head + "    if-eqz v5, :cond_6\n",
+                            head + "    goto/16 :cond_6\n", 1)
+        open(smali, "w", encoding="utf-8").write(code)
+        print("- Bluetooth OPP: 强制 RFCOMM（跳过 OBEX over L2CAP）")
+    else:
+        print("- Bluetooth OPP: ! 未找到 L2CAP 分发点，RFCOMM 补丁未应用")
+else:
+    print("- Bluetooth OPP: ! smali 目录不存在: " + smali)
+PYBT
+else
+    LOGW "! Bluetooth OPP: 解码后的 AndroidManifest.xml 不存在，跳过"
+fi
+
 # SEC_PRODUCT_FEATURE_BLUETOOTH_SUPPORT_A2DPSINK_PROFILE
 A2DP_SINK_PATCH="0001-Disable-SUPPORT_A2DPSINK_PROFILE-support.patch"
 if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ]; then
