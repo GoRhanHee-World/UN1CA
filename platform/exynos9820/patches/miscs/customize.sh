@@ -38,6 +38,18 @@ SET_PROP "vendor" "debug.sf.high_fps_late_app_phase_offset_ns" "0"
 SET_PROP "vendor" "debug.sf.high_fps_late_sf_phase_offset_ns" "0"
 LOG_STEP_OUT
 
+# Stock boots at WQHD+ and lets the framework switch to FHD+, so ro.sf.lcd_density is the FHD+ one.
+# Without resolution switching the panel stays at WQHD+ and needs the WQHD+ density.
+if ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
+    LCD_DENSITY="$(GET_PROP "vendor" "ro.sf.init.lcd_density")"
+    if [ "$LCD_DENSITY" ]; then
+        LOG_STEP_IN "- Setting the native display density"
+        SET_PROP "vendor" "ro.sf.lcd_density" "$LCD_DENSITY"
+        LOG_STEP_OUT
+    fi
+    unset LCD_DENSITY
+fi
+
 LOG_STEP_IN "- Disabling HFR"
 SET_PROP "vendor" "debug.sf.show_refresh_rate_overlay_render_rate" "true"
 SET_PROP "vendor" "ro.surface_flinger.game_default_frame_rate_override" "60"
@@ -103,11 +115,9 @@ grep -q "^mremap:" "$WORK_DIR/vendor/etc/seccomp_policy/mediacodec.policy" || pr
 SET_PROP "product" "remote_provisioning.tee.rkp_only" "0"
 
 # Fix ACodec::reconfigEncoder4OtherApps FORTIFY crash (fread 512 into 255-byte buffer)
-# The register depends on the build: x21 on the S24 Ultra One UI 9, x20 on the S25 FE
+# These bytes match the S24 One UI 9 source
 HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-    "02408052e30315aae41f8052" "c21f8052e30315aae41f8052" || \
-    HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-        "02408052e30314aae41f8052" "c21f8052e30314aae41f8052"
+    "02408052e30314aae41f8052" "c21f8052e30314aae41f8052"
 
 # Android 17 libui.so blocks Gralloc2/3Mapper when android_get_device_api_level() > 35;
 # NOP the three b.gt guards so Exynos 9820/9825 gralloc-mapper@2.0-impl-2.1 loads.
