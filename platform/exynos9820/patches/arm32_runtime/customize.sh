@@ -1,3 +1,6 @@
+# shellcheck disable=SC2034
+SKIPUNZIP=1
+
 # The S24 source has no 32-bit libraries, the stock vendor still has 32-bit HALs.
 # The runtime must match the source SDK. The S23 FE (r11s) is still on Android 16,
 # so use the S23 one; the Exynos only libraries are added by the blobs module.
@@ -19,6 +22,13 @@ if [ ! -L "$WORK_DIR/system/system/bin/linker" ]; then
     ADD_TO_WORK_DIR "dm1qksx" "system" "system/bin/linker"
 fi
 ADD_TO_WORK_DIR "dm1qksx" "system" "system/apex/com.android.runtime.apex"
+
+# In the S24 firmware the ICU libraries are 64-bit only and live in the i18n APEX, while the 32-bit
+# libmedia.so of the OMX HAL needs them. Taken from com.android.i18n.apex of S911NKSS8GZL2; the APEX
+# itself is not replaced as its jars are part of the preopted boot classpath.
+for f in "libandroidicu.so" "libicu.so" "libicui18n.so" "libicuuc.so"; do
+    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib/$f" 0 0 644 "u:object_r:system_lib_file:s0"
+done
 LOG_STEP_OUT
 
 # Only the vendor HALs are 32-bit, apps stay 64-bit only
