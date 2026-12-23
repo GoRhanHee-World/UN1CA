@@ -84,12 +84,6 @@
     "firmware": "SM-N9810/TGY/356565110678101"
   },
   {
-    "module": "Galaxy S21 Ultra (S10 camera, WFD and light HAL)",
-    "device": "p3sxxx",
-    "firmware": "SM-G998B/AUT/350635581234563",
-    "group": "exynos9820"
-  },
-  {
     "module": "Galaxy A26 (S10 Polarr SDK)",
     "device": "a26xxx",
     "firmware": "SM-A266B/EUX/350439761193107",

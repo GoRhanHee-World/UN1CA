@@ -15,6 +15,10 @@ on:
           - z3q
           - c1q
           - c2q
+          - beyond0lte
+          - beyond1lte
+          - beyond2lte
+          - beyondx
       publish:
         description: Upload the ROM to SourceForge (un1ca/files/sm8250)
         required: false
@@ -110,6 +114,7 @@ jobs:
             security
             ota
             unica
+            platform/exynos9820
             platform/sm8250
             target/${{ matrix.target }}
 

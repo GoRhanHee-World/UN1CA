@@ -1,5 +1,6 @@
 prebuilts/bootable
 prebuilts/samsung/a17xxx
+prebuilts/samsung/a26xxx
 prebuilts/samsung/a34xxx
 prebuilts/samsung/a52qnsxx
 prebuilts/samsung/a56xnaxx
@@ -21,6 +22,7 @@ prebuilts/samsung/pa1qxxx
 prebuilts/samsung/pa3qzcx
 prebuilts/samsung/r11sxxx
 prebuilts/samsung/r9qxxx
+prebuilts/samsung/r9sxxx
 prebuilts/samsung/s9480tgy
 prebuilts/samsung/scg01kdi
 prebuilts/samsung/scg02kdi
