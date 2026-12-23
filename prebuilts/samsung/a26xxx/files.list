@@ -1,0 +1,5 @@
+# A26 Polarr SDK used by platform/exynos9820; populated by Update prebuilt blobs.
+system/etc/public.libraries-polarr.txt
+system/lib64/libBestComposition.polarr.so
+system/lib64/libFeature.polarr.so
+system/lib64/libTracking.polarr.so

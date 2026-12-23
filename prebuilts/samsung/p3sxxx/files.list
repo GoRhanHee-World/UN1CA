@@ -1,0 +1,37 @@
+# S21 Ultra inputs used by platform/exynos9820; populated by Update prebuilt blobs.
+# 32-bit Wi-Fi display
+system/bin/remotedisplay
+system/lib/android.hardware.graphics.common-V4-ndk.so
+system/lib/android.hardware.graphics.common-V5-ndk.so
+system/lib/android.hardware.graphics.composer3-V1-ndk.so
+system/lib/android.hardware.graphics.extension.composer3-V1-ndk.so
+system/lib/libhdcp2.so
+system/lib/libhdcp_client_aidl.so
+system/lib/libremotedisplay.so
+system/lib/libremotedisplay_wfd.so
+system/lib/libremotedisplayservice.so
+system/lib/librepeater.so
+system/lib/libsecuibc.so
+system/lib/libstagefright_hdcp.so
+system/lib/libtsmux.so
+system/lib/vendor.samsung.hardware.security.hdcp.wifidisplay-V2-ndk.so
+system/lib/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0.so
+system/lib/wfd_log.so
+# Camera, SingleTake and Photo Remaster
+system/cameradata/singletake/service-feature.xml
+system/lib64/libSwIsp_core.camera.samsung.so
+system/lib64/libSwIsp_wrapper_v1.camera.samsung.so
+system/lib64/libeden_wrapper_system.so
+system/lib64/libmidas_DNNInterface.camera.samsung.so
+system/lib64/libmidas_core.camera.samsung.so
+system/lib64/libsnap_aidl.snap.samsung.so
+system/priv-app/PhotoRemasterService/PhotoRemasterService.apk
+system/priv-app/SingleTakeService/SingleTakeService.apk
+vendor/etc/VslMesDetector/
+vendor/etc/midas/
+vendor/etc/singletake/
+vendor/saiv/swisp_1.0/
+# Light HAL
+vendor/bin/hw/vendor.samsung.hardware.light-service
+vendor/lib64/android.hardware.light-V1-ndk_platform.so
+vendor/lib64/vendor.samsung.hardware.light-V1-ndk_platform.so

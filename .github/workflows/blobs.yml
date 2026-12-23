@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       device:
-        description: Prebuilt device to update, overseas (S20 inputs), or all
+        description: Prebuilt device to update, overseas (S20 inputs), exynos9820 (S10 inputs), or all
         type: string
         default: all
         required: true
