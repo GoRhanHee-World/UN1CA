@@ -15,6 +15,11 @@ PATCH_FSTAB()
             "$f"; then
             LOG "- Patching $(sed -e "s|$WORK_DIR||g" -e "s|$TMP_DIR/out/ramdisk_extracted|$BOOT_FILE|g" <<< "$f")"
         fi
+        # Devices with their own odm partition but nothing to put in it (S10): the files are
+        # in /vendor/odm, which /odm in system links to. init stops when this mount fails.
+        if ! $TARGET_USE_DYNAMIC_PARTITIONS && [ ! -d "$WORK_DIR/odm" ]; then
+            EVAL "sed -i -E \"/^[^#[:space:]]+[[:space:]]+\/odm[[:space:]]/d\" \"$f\""
+        fi
         EVAL "uniq \"$f\" \"$TMP_DIR/tmp\" && mv -f \"$TMP_DIR/tmp\" \"$f\""
     done < <(find "$1" -type f -name "fstab.*")
 }
