@@ -19,6 +19,11 @@ on:
           - beyond1lte
           - beyond2lte
           - beyondx
+      gofile:
+        description: Upload the ROM to GoFile
+        required: false
+        default: true
+        type: boolean
       publish:
         description: Upload the ROM to SourceForge (un1ca/files/sm8250)
         required: false
@@ -30,7 +35,8 @@ on:
       - 'seventeen'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # A push must not cancel a ROM build started by hand
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -181,8 +187,8 @@ jobs:
           firmware: ${{ env.SOURCE_FIRMWARE }}
 
 
-      - name: Restore or download x1q target firmware
-        if: matrix.target == 'x1q'
+      - name: Restore or download target firmware
+        if: matrix.target == 'x1q' || matrix.target == 'beyond2lte'
         uses: ./.github/actions/firmware
         with:
           firmware: ${{ env.TARGET_FIRMWARE }}
@@ -232,6 +238,7 @@ jobs:
       # mirror being down must not skip the other (y2q, run 46274975268: GoFile answered with a
       # non-JSON error and the SourceForge upload never ran).
       - name: Upload to GoFile
+        if: inputs.gofile
         continue-on-error: true
         run: |
           ZIP_FILE=$(find out -maxdepth 1 -type f -name "*.zip" | head -n 1)
