@@ -230,12 +230,16 @@ else
 fi
 
 # SEC_PRODUCT_FEATURE_BLUETOOTH_SUPPORT_XLNA_CONTROL
+XLNA_PATCH="0001-Disable-SUPPORT_XLNA_CONTROL-support.patch"
+if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ]; then
+    XLNA_PATCH="0002-Disable-SUPPORT_XLNA_CONTROL-oneui9.patch"
+fi
 if $SOURCE_BLUETOOTH_SUPPORT_XLNA_CONTROL; then
     if ! $TARGET_BLUETOOTH_SUPPORT_XLNA_CONTROL; then
         DECODE_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/app/$BLUETOOTH_APP_DIR/Bluetooth.apk"
         LOG "- Applying \"Disable SUPPORT_XLNA_CONTROL support\" to apex_payload/app/$BLUETOOTH_APP_DIR/Bluetooth.apk"
         APPLY_PATCH "system" "system/app/$BLUETOOTH_APP_DIR/Bluetooth.apk" \
-            "$MODPATH/xlna/Bluetooth.apk/0001-Disable-SUPPORT_XLNA_CONTROL-support.patch" \
+            "$MODPATH/xlna/Bluetooth.apk/$XLNA_PATCH" \
             > /dev/null
     fi
 else
@@ -271,7 +275,7 @@ SIGN_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
 
 rm -rf "$TMP_DIR"
 
-unset SOURCE_FIRMWARE_PATH BLUETOOTH_APK BLUETOOTH_APP_DIR A2DP_SINK_PATCH
+unset SOURCE_FIRMWARE_PATH BLUETOOTH_APK BLUETOOTH_APP_DIR A2DP_SINK_PATCH XLNA_PATCH
 unset -f BUILD_APK_IN_APEX BUILD_APEX BUILD_PAYLOAD \
     DECODE_APEX DECODE_APK_IN_APEX EXTRACT_PAYLOAD \
     LOG_MISSING_PATCHES SIGN_APEX SIGN_PAYLOAD
