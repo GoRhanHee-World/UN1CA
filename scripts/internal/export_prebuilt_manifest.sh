@@ -17,6 +17,7 @@ fi
 staging="$(mktemp -d "${prebuilts}.export.XXXXXX")"
 trap 'rm -rf "$staging"' EXIT
 declare -A partitions=()
+failed=false
 while IFS= read -r entry || [[ -n "$entry" ]]; do
     [[ -n "$entry" && "$entry" != \#* ]] || continue
     case "$entry" in
@@ -27,7 +28,11 @@ while IFS= read -r entry || [[ -n "$entry" ]]; do
     mapfile -t matches < <(compgen -G "$pattern" | LC_ALL=C sort)
     if [[ "${#matches[@]}" != 1 ]]; then
         echo "Expected one match for $entry, found ${#matches[@]}" >&2
-        exit 1
+        # Show renamed versions of the same file, e.g. another -V<n>-ndk.so
+        name="${pattern##*/}"
+        compgen -G "${pattern%/*}/${name%%-V[0-9]*}*" | sed "s|^$firmware/|  similar: |" >&2 || true
+        failed=true
+        continue
     fi
     source_path="${matches[0]%/}"
     if [[ "$entry" == system/* ]]; then
@@ -39,6 +44,9 @@ while IFS= read -r entry || [[ -n "$entry" ]]; do
     mkdir -p "$staging/${relative%/*}"
     cp -a "$source_path" "$staging/$relative"
 done < "$manifest"
+if $failed; then
+    exit 1
+fi
 
 # Preserve the source ownership/SELinux metadata used by ADD_TO_WORK_DIR.
 partition_paths=()
