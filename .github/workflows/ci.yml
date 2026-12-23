@@ -218,8 +218,11 @@ jobs:
       - name: Build ROM
         run: ./scripts/make_rom.sh --flashable-only
 
+      # Also after a failed build. SpriteWallpaper is only decoded once every wallpaper is converted.
       - name: Save converted wallpapers
-        if: steps.wallpapers.outputs.cache-hit != 'true'
+        if: >-
+          !cancelled() && steps.wallpapers.outputs.cache-hit != 'true' &&
+          hashFiles('out/target/*/apktool/system/priv-app/SpriteWallpaper/SpriteWallpaper.apk/apktool.yml') != ''
         uses: actions/cache/save@v5
         with:
           path: ${{ env.WALLPAPER_CACHE_DIR }}
