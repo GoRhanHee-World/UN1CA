@@ -1,0 +1,4 @@
+id=arm32_runtime
+name=ARM32 runtime for the stock vendor HALs
+author=GoRhanHee
+description=Installs the One UI 9 ARM32 runtime that the 32-bit vendor HALs need on a 64-bit only source.
