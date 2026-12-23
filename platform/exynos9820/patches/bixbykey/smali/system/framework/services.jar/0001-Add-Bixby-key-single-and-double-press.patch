@@ -743,16 +743,16 @@ diff --git a/smali_classes2/com/android/server/policy/KeyCustomizationInfoManage
 index 54057a8..8754f12 100644
 --- a/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
 +++ b/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
-@@ -1337,6 +1337,9 @@
+@@ -1076,6 +1076,9 @@
  
      move-result p0
  
 +    # Side key long press is no longer configurable: always the power menu
 +    const/4 p0, 0x1
 +
-     const-string/jumbo v3, "getSideKeyLongInfoFromGlobalSetting sideKeyLongPressType="
+     const-string v3, "KeyCustomizationInfoManager"
  
-     const-string v4, "KeyCustomizationInfoManager"
+     const-string/jumbo v4, "getSideKeyLongInfoFromGlobalSetting sideKeyLongPressType="
 diff --git a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
 index 947fd30..21f0358 100644
 --- a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
