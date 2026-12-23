@@ -1,0 +1,4 @@
+id=gpu_ion_compat
+name=ION and GPU access for an Android 12-era vendor on Android 17
+author=MinsOS
+description=Android 17 dropped /dev/ion from plat_file_contexts and most ion_device, gpu_device and sysfs_gpu access from the platform policy. The S10 vendor still allocates graphics buffers from ION, so without this nothing is drawn after the bootloader logo. Taken from platform/sm8250.
