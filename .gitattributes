@@ -23,6 +23,9 @@ prebuilts/*/*/*/** binary
 unica/mods/paradigm/system/** binary
 unica/mods/prophide/system/bin/rezetprop binary
 
+# Platform-specific prebuilt blobs
+platform/exynos9820/patches/vendor/vendor/** binary
+
 # Device-specific prebuilt blobs
 target/a52sxq/patches/wpss/vendor/firmware/** binary
 target/a53x/patches/*/vendor/** binary

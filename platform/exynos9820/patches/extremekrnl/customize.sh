@@ -3,19 +3,21 @@ EXTREMEKRNL_REPO="https://github.com/ExtremeXT/M62-backport/"
 
 BUILD_KERNEL()
 {
-    local PARENT=$(pwd)
-    cd $KERNEL_TMP_DIR
+    local PARENT
+    PARENT="$(pwd)"
+    cd "$KERNEL_TMP_DIR"
 
     EVAL "./build.sh -m ${TARGET_CODENAME} -k y -r n"
 
-    cd $PARENT
+    cd "$PARENT"
 }
 
 SAFE_PULL_CHANGES()
 {
     set -eo pipefail
 
-    local PARENT=$(pwd)
+    local PARENT
+    PARENT="$(pwd)"
 
     cd "$KERNEL_TMP_DIR"
 
@@ -53,7 +55,7 @@ REPLACE_KERNEL_BINARIES()
         fi
     else
         LOG "- Cloning ExtremeKernel"
-        EVAL "git clone "$EXTREMEKRNL_REPO" --single-branch "$KERNEL_TMP_DIR" --recurse-submodules"
+        EVAL "git clone \"$EXTREMEKRNL_REPO\" --single-branch \"$KERNEL_TMP_DIR\" --recurse-submodules"
     fi
 
     LOG "- Running the kernel build script."
