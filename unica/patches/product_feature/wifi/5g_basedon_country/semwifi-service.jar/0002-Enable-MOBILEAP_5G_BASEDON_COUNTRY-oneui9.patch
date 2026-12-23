@@ -1,0 +1,33 @@
+Subject: [PATCH] Enable MOBILEAP_5G_BASEDON_COUNTRY support
+
+Based on 0001-Enable-MOBILEAP_5G_BASEDON_COUNTRY-support.patch by
+Salvo Giangreco <giangrecosalvo9@gmail.com>, rewritten for One UI 9.
+
+---
+diff --git a/smali/com/samsung/android/server/wifi/ap/SemWifiApServiceImpl.smali b/smali/com/samsung/android/server/wifi/ap/SemWifiApServiceImpl.smali
+index 75c203e..6b92608 100644
+--- a/smali/com/samsung/android/server/wifi/ap/SemWifiApServiceImpl.smali
++++ b/smali/com/samsung/android/server/wifi/ap/SemWifiApServiceImpl.smali
+@@ -13906,7 +13906,7 @@
+ 
+     if-eqz v6, :cond_1
+ 
+-    goto :goto_1
++    goto :cond_3
+ 
+     :cond_1
+     invoke-static {v0}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
+@@ -13942,7 +13942,13 @@
+     :goto_0
+     move v2, v1
+ 
++    goto :goto_1
++
+     :cond_3
++    invoke-virtual {p0}, Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;->isRegionFor5GCountry()Z
++
++    move-result v2
++
+     :goto_1
+     invoke-static {v3, v4}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+ 
