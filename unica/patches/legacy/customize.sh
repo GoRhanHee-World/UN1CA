@@ -367,7 +367,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
         # [b.eq #0xXXXXXX] -> [nop]
         # - android::net::MobileBBController::hotspotOn(const std::string)
         if xxd -p -c 0 "$WORK_DIR/system/system/bin/netd" | grep -q "1f010a6bc8fdff90087510916111899a"; then
-            # S921N EZL2 selects the eBPF programs with csel instead: [cmp w8, w10] -> [cmp wzr, w10]
+            # S921N/S926N EZL2 selects the eBPF programs with csel instead: [cmp w8, w10] -> [cmp wzr, w10]
             HEX_PATCH "$WORK_DIR/system/system/bin/netd" \
                 "1f010a6bc8fdff90087510916111899a" "ff030a6bc8fdff90087510916111899a"
         else
@@ -556,7 +556,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
         if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
             # Do not reject HDR10+ HEVC in ACodec::setupVideoEncoder.
             if xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "1f090071e04600547a9a40f9"; then
-                # S921N EZL2
+                # S921N/S926N EZL2
                 HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
                     "1f090071e04600547a9a40f9" "1f0900711f2003d57a9a40f9"
             else
