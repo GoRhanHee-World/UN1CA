@@ -220,7 +220,8 @@ fi
 
 # Ensure config_num_physical_slots is configured (pre-API 36)
 # https://android.googlesource.com/platform/frameworks/opt/telephony/+/42e37234cee15c9f3fcfac0532110abfc8843b99%5E%21/#F0
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
+# One UI 9 already does this.
+if [ "$SOURCE_PLATFORM_SDK_VERSION" -lt "37" ] && [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
     if [ ! "$(GET_PROP "ro.telephony.sim_slots.count")" ] && \
             ! grep -q "ro.telephony.sim_slots.count" "$WORK_DIR/vendor/bin/secril_config_svc" && \
             ! grep -q -r "config_num_physical_slots" "$WORK_DIR/vendor/overlay"; then
@@ -365,7 +366,13 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
         PATCHED=true
         # [b.eq #0xXXXXXX] -> [nop]
         # - android::net::MobileBBController::hotspotOn(const std::string)
-        HEX_PATCH "$WORK_DIR/system/system/bin/netd" "1f01096be0010054" "1f01096b1f2003d5"
+        if xxd -p -c 0 "$WORK_DIR/system/system/bin/netd" | grep -q "1f010a6bc8fdff90087510916111899a"; then
+            # S921N EZL2 selects the eBPF programs with csel instead: [cmp w8, w10] -> [cmp wzr, w10]
+            HEX_PATCH "$WORK_DIR/system/system/bin/netd" \
+                "1f010a6bc8fdff90087510916111899a" "ff030a6bc8fdff90087510916111899a"
+        else
+            HEX_PATCH "$WORK_DIR/system/system/bin/netd" "1f01096be0010054" "1f01096b1f2003d5"
+        fi
         # - android::net::MobileBBController::isMBBPathsPresent()
         HEX_PATCH "$WORK_DIR/system/system/bin/netd" "1f01096b20010054" "1f01096b1f2003d5"
     fi
@@ -547,9 +554,16 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
             ABORT "No known patch available for the supplied libstagefright.so"
         fi
         if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
-            # S928N EZJ1: do not reject HDR10+ HEVC in ACodec::setupVideoEncoder.
-            HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-                "1f090071204700547a9a40f9" "1f0900711f2003d57a9a40f9"
+            # Do not reject HDR10+ HEVC in ACodec::setupVideoEncoder.
+            if xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "1f090071e04600547a9a40f9"; then
+                # S921N EZL2
+                HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+                    "1f090071e04600547a9a40f9" "1f0900711f2003d57a9a40f9"
+            else
+                # S928N EZJ1
+                HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+                    "1f090071204700547a9a40f9" "1f0900711f2003d57a9a40f9"
+            fi
         elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "70690594205100347a9a40f9"; then
             HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
                 "70690594205100347a9a40f9" "706905941f2003d57a9a40f9"
