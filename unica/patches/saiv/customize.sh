@@ -224,7 +224,11 @@ if [ ! -d "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector" ] || \
     if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
         SCE_FIRMWARE="$TARGET_FIRMWARE"
     fi
-    ADD_TO_WORK_DIR "$SCE_FIRMWARE" "vendor" "saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite" 0 0 644 "u:object_r:vendor_snap_file:s0"
+    # Not every One UI 4 vendor ships this model (S10 does not)
+    if [[ "$SCE_FIRMWARE" != "$TARGET_FIRMWARE" ]] || \
+            [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite" ]; then
+        ADD_TO_WORK_DIR "$SCE_FIRMWARE" "vendor" "saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite" 0 0 644 "u:object_r:vendor_snap_file:s0"
+    fi
     unset SCE_FIRMWARE
 fi
 
