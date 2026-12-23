@@ -300,5 +300,7 @@ jobs:
           path: |
             ${{ env.OUT_DIR }}/config.sh
             ${{ env.APKTOOL_DIR }}/system/framework
+            ${{ env.APKTOOL_DIR }}/system/priv-app/SecSettings/SecSettings.apk/smali*
+            ${{ env.APKTOOL_DIR }}/system_ext/priv-app/SystemUI/SystemUI.apk/smali*
           if-no-files-found: ignore
           retention-days: 3
