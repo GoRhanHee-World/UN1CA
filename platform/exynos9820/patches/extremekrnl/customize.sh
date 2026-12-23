@@ -1,71 +1,34 @@
-# [
-EXTREMEKRNL_REPO="https://github.com/ExtremeXT/M62-backport/"
+KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos9820"
+KERNEL_TAG="$TARGET_CODENAME-20261223"
+KERNEL_ZIP="ExtremeKRNL-Nexus-v1-stock-20261223-9968459a-$TARGET_CODENAME.zip"
 
-BUILD_KERNEL()
-{
-    local PARENT
-    PARENT="$(pwd)"
-    cd "$KERNEL_TMP_DIR"
+LOG_STEP_IN "- Adding ExtremeKRNL ($KERNEL_TAG)"
 
-    EVAL "./build.sh -m ${TARGET_CODENAME} -k y -r n"
+if [ -d "$TMP_DIR" ]; then
+    EVAL "rm -rf \"$TMP_DIR\""
+fi
+EVAL "mkdir -p \"$TMP_DIR\" \"$WORK_DIR/kernel\""
 
-    cd "$PARENT"
-}
+DOWNLOAD_FILE "$KERNEL_REPO/releases/download/$KERNEL_TAG/$KERNEL_ZIP" "$TMP_DIR/kernel.zip" || return 1
 
-SAFE_PULL_CHANGES()
-{
-    set -eo pipefail
-
-    local PARENT
-    PARENT="$(pwd)"
-
-    cd "$KERNEL_TMP_DIR"
-
-    EVAL "git fetch origin"
-
-    LOCAL=$(git rev-parse @)
-    REMOTE=$(git rev-parse origin/main)
-    BASE=$(git merge-base @ origin/main)
-
-    # Now we have three cases that we need to take care of.
-    if [[ "$LOCAL" == "$REMOTE" ]]; then
-        LOG "- Local branch is up-to-date with remote."
-    elif [[ "$LOCAL" == "$BASE" ]]; then
-        LOG "- Fast-forward possible. Pulling."
-        EVAL "git pull --ff-only"
-    elif [[ "$REMOTE" == "$BASE" ]]; then
-        LOGW "- Local branch is ahead of remote. Not doing anything."
-    else
-        cd "$PARENT"
-        ABORT "Remote history has diverged (possible force-push)."
+# The dtb partition image is called dt.img in Samsung firmwares and in our scripts
+for f in "boot.img:boot.img" "dtb.img:dt.img" "dtbo.img:dtbo.img"; do
+    LOG "- Replacing ${f#*:}"
+    EVAL "unzip -p \"$TMP_DIR/kernel.zip\" \"files/${f%:*}\" > \"$TMP_DIR/${f#*:}\"" || return 1
+    if [ ! -s "$TMP_DIR/${f#*:}" ]; then
+        ABORT "Missing or empty kernel image: ${f%:*}"
     fi
+    EVAL "mv -f \"$TMP_DIR/${f#*:}\" \"$WORK_DIR/kernel/${f#*:}\"" || return 1
+done
 
-    cd "$PARENT"
-}
+if [ "$(wc -c < "$WORK_DIR/kernel/boot.img")" -gt "$TARGET_BOOT_PARTITION_SIZE" ]; then
+    ABORT "boot.img exceeds the target boot partition size"
+fi
+if [ "$(wc -c < "$WORK_DIR/kernel/dtbo.img")" -gt "$TARGET_DTBO_PARTITION_SIZE" ]; then
+    ABORT "dtbo.img exceeds the target DTBO partition size"
+fi
 
-REPLACE_KERNEL_BINARIES()
-{
-    local KERNEL_TMP_DIR="$KERNEL_TMP_DIR-$TARGET_PLATFORM"
-    [[ ! -d "$KERNEL_TMP_DIR" ]] && mkdir -p "$KERNEL_TMP_DIR"
+EVAL "rm -rf \"$TMP_DIR\""
 
-    if [[ -d "$KERNEL_TMP_DIR/.git" ]]; then
-        LOG "- Existing git repo found, trying to pull latest changes"
-        if ! SAFE_PULL_CHANGES; then
-            ABORT "Could not pull latest Kernel changes. If you hold local changes, please rebase to the new base. If not, cleaning the kernel_tmp_dir should suffice."
-        fi
-    else
-        LOG "- Cloning ExtremeKernel"
-        EVAL "git clone \"$EXTREMEKRNL_REPO\" --single-branch \"$KERNEL_TMP_DIR\" --recurse-submodules"
-    fi
-
-    LOG "- Running the kernel build script."
-    BUILD_KERNEL
-
-    for i in "boot" "dtb" "dtbo"; do
-        [[ -f "$WORK_DIR/kernel/$i.img" ]] && rm -f "$WORK_DIR/kernel/$i.img"
-        mv -f "$KERNEL_TMP_DIR/build/out/$TARGET_CODENAME/$i.img" "$WORK_DIR/kernel/$i.img"
-    done
-}
-# ]
-
-REPLACE_KERNEL_BINARIES
+unset KERNEL_REPO KERNEL_TAG KERNEL_ZIP
+LOG_STEP_OUT
