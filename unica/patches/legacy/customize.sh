@@ -159,6 +159,20 @@ fi
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
     if [ ! -f "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.biometrics.face@3.0-service" ]; then
         PATCHED=true
+        if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
+            # V3_0 extends V2_0 and calls its methods with the 2.0 interface token, so it only needs
+            # to be connected to the 2.0 HAL and to register its callback with the 2.0 method.
+            SMALI_PATCH "system" "system/framework/services.jar" \
+                "smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace.smali" "replace" \
+                'getService()Lvendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace;' \
+                'vendor.samsung.hardware.biometrics.face@3.0::ISehBiometricsFace' \
+                'vendor.samsung.hardware.biometrics.face@2.0::ISehBiometricsFace'
+            SMALI_PATCH "system" "system/framework/services.jar" \
+                "smali/com/android/server/biometrics/sensors/face/hidl/HidlToAidlSessionAdapter.smali" "replace" \
+                'semSetSehCallback()J' \
+                'sget-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FEATURE_JDM_HAL:Z' \
+                'const/4 v2, 0x1'
+        else
         APPLY_PATCH "system" "system/framework/services.jar" \
             "$MODPATH/face/services.jar/0001-Fallback-to-Face-HIDL-2.0.patch"
         SMALI_PATCH "system" "system/framework/services.jar" \
@@ -183,6 +197,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
             "smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFaceClientCallback\$Proxy.smali" "remove"
         SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFaceClientCallback.smali" "remove"
+        fi
     fi
 fi
 
@@ -192,9 +207,13 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     if [ -f "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service" ] && \
             ! xxd -p -c 4 "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service" | grep -q "1853$"; then
         PATCHED=true
+        LIGHTS_PATCH="0001-Backport-legacy-SehLights-HAL-code.patch"
+        if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
+            LIGHTS_PATCH="0002-Backport-legacy-SehLights-HAL-oneui9.patch"
+        fi
         if [[ "$TARGET_PLATFORM" != "sm8250" ]]; then
         APPLY_PATCH "system" "system/framework/services.jar" \
-            "$MODPATH/lights/services.jar/0001-Backport-legacy-SehLights-HAL-code.patch"
+            "$MODPATH/lights/services.jar/$LIGHTS_PATCH"
         fi
     fi
 fi
@@ -734,5 +753,5 @@ if [ -d "$TMP_DIR" ]; then
     EVAL "rm -rf \"$TMP_DIR\""
 fi
 
-unset PATCHED TARGET_FIRMWARE_PATH
+unset PATCHED TARGET_FIRMWARE_PATH LIGHTS_PATCH
 unset -f BACKPORT_SF_PROPS EXTRACT_KERNEL_IMAGE EXTRACT_KERNEL_MODULES

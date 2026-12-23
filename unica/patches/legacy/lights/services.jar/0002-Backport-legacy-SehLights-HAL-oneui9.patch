@@ -1,0 +1,139 @@
+Subject: [PATCH] Backport legacy SehLights HAL code
+
+Based on 0001-Backport-legacy-SehLights-HAL-code.patch by
+Salvo Giangreco <giangrecosalvo9@gmail.com>, rewritten for One UI 9.
+
+---
+diff --git a/smali/com/android/server/display/LocalDisplayAdapter$BacklightAdapter.smali b/smali/com/android/server/display/LocalDisplayAdapter$BacklightAdapter.smali
+index 13b4b95..2442573 100644
+--- a/smali/com/android/server/display/LocalDisplayAdapter$BacklightAdapter.smali
++++ b/smali/com/android/server/display/LocalDisplayAdapter$BacklightAdapter.smali
+@@ -66,13 +66,28 @@
+     monitor-enter p0
+ 
+     :try_start_0
+-    invoke-static {p3}, Landroid/hardware/display/DisplayManagerInternal;->convertBrightnessFloatToInt(F)I
++    const/high16 p1, 0x437f0000    # 255.0f
++
++    mul-float/2addr p1, p3
++
++    sget-boolean p2, Lcom/android/server/power/PowerManagerUtil;->USE_PERSONAL_AUTO_BRIGHTNESS_V3:Z
++
++    if-eqz p2, :cond_lvl
++
++    const/high16 p2, 0x42c80000    # 100.0f
++
++    mul-float/2addr p1, p2
++
++    :cond_lvl
++    invoke-static {p1}, Ljava/lang/Math;->round(F)I
+ 
+     move-result p1
+ 
+-    const/16 p2, 0xff
++    iput p1, p0, Lcom/android/server/lights/LightsService$LightImpl;->mBrightnessLevel:I
++
++    invoke-static {p3}, Landroid/hardware/display/DisplayManagerInternal;->convertBrightnessFloatToInt(F)I
+ 
+-    if-gt p1, p2, :cond_2
++    move-result p1
+ 
+     and-int/lit16 p1, p1, 0xff
+ 
+@@ -88,11 +103,14 @@
+ 
+     or-int/2addr p1, p2
+ 
+-    :cond_2
+     const/4 p2, 0x0
+ 
+     invoke-virtual {p0, p1, p2, p2, p2}, Lcom/android/server/lights/LightsService$LightImpl;->setLightLocked(IIII)V
+ 
++    const/4 p1, -0x1
++
++    iput p1, p0, Lcom/android/server/lights/LightsService$LightImpl;->mBrightnessLevel:I
++
+     monitor-exit p0
+ 
+     return-void
+diff --git a/smali/com/android/server/lights/LightsService$LightImpl.smali b/smali/com/android/server/lights/LightsService$LightImpl.smali
+index 559cfd2..2c6bb6d 100644
+--- a/smali/com/android/server/lights/LightsService$LightImpl.smali
++++ b/smali/com/android/server/lights/LightsService$LightImpl.smali
+@@ -4,6 +4,8 @@
+ 
+ 
+ # instance fields
++.field public mBrightnessLevel:I
++
+ .field public mColor:I
+ 
+ .field public mConfiguration:Lcom/android/server/lights/LightConfiguration;
+@@ -71,6 +73,10 @@
+ 
+     iput-object p2, p0, Lcom/android/server/lights/LightsService$LightImpl;->mHwLight:Landroid/hardware/light/HwLight;
+ 
++    const/4 p1, -0x1
++
++    iput p1, p0, Lcom/android/server/lights/LightsService$LightImpl;->mBrightnessLevel:I
++
+     return-void
+ .end method
+ 
+@@ -421,7 +427,9 @@
+ .end method
+ 
+ .method public final setLightUnchecked(IIII)V
+-    .locals 5
++    .locals 6
++
++    iget v5, p0, Lcom/android/server/lights/LightsService$LightImpl;->mBrightnessLevel:I
+ 
+     const-string/jumbo v0, "LightsService"
+ 
+@@ -540,7 +548,7 @@
+ 
+     check-cast p1, Lvendor/samsung/hardware/light/ISehLights$Stub$Proxy;
+ 
+-    invoke-virtual {p1, p0, v2}, Lvendor/samsung/hardware/light/ISehLights$Stub$Proxy;->setLightState(ILandroid/hardware/light/HwLightState;)V
++    invoke-virtual {p1, p0, v2, v5}, Lvendor/samsung/hardware/light/ISehLights$Stub$Proxy;->setLightState(ILandroid/hardware/light/HwLightState;I)V
+     :try_end_0
+     .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+     .catch Ljava/lang/UnsupportedOperationException; {:try_start_0 .. :try_end_0} :catch_0
+diff --git a/smali_classes2/com/android/server/power/PowerManagerUtil.smali b/smali_classes2/com/android/server/power/PowerManagerUtil.smali
+index be318fd..b7df483 100644
+--- a/smali_classes2/com/android/server/power/PowerManagerUtil.smali
++++ b/smali_classes2/com/android/server/power/PowerManagerUtil.smali
+@@ -971,7 +971,7 @@
+     move v0, v2
+ 
+     :goto_1d
+-    sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_USE_LIGHTS_HAL_EXTENSION:Z
++    sput-boolean v3, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_USE_LIGHTS_HAL_EXTENSION:Z
+ 
+     const-string v0, "-1"
+ 
+diff --git a/smali_classes2/vendor/samsung/hardware/light/ISehLights$Stub$Proxy.smali b/smali_classes2/vendor/samsung/hardware/light/ISehLights$Stub$Proxy.smali
+index 5bfb931..f9094bf 100644
+--- a/smali_classes2/vendor/samsung/hardware/light/ISehLights$Stub$Proxy.smali
++++ b/smali_classes2/vendor/samsung/hardware/light/ISehLights$Stub$Proxy.smali
+@@ -92,7 +92,7 @@
+     throw p0
+ .end method
+ 
+-.method public final setLightState(ILandroid/hardware/light/HwLightState;)V
++.method public final setLightState(ILandroid/hardware/light/HwLightState;I)V
+     .locals 3
+ 
+     iget-object v0, p0, Lvendor/samsung/hardware/light/ISehLights$Stub$Proxy;->mRemote:Landroid/os/IBinder;
+@@ -116,9 +116,7 @@
+ 
+     invoke-virtual {v0, p2, p1}, Landroid/os/Parcel;->writeTypedObject(Landroid/os/Parcelable;I)V
+ 
+-    const/4 p2, -0x1
+-
+-    invoke-virtual {v0, p2}, Landroid/os/Parcel;->writeInt(I)V
++    invoke-virtual {v0, p3}, Landroid/os/Parcel;->writeInt(I)V
+ 
+     iget-object p0, p0, Lvendor/samsung/hardware/light/ISehLights$Stub$Proxy;->mRemote:Landroid/os/IBinder;
+ 
