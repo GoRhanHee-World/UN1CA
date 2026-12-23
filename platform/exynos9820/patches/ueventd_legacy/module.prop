@@ -1,0 +1,4 @@
+id=ueventd_legacy
+name=Legacy vendor device permissions
+author=MinsOS
+description=Imports legacy vendor device rules on Android 17 while preserving existing vendor/etc rules.
