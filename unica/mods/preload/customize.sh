@@ -1,4 +1,4 @@
-BAKASU_MANAGER_APK="https://github.com/GoRhanHee-World/android_samsung_kernel_sm8250/releases/download/ksu_35350/BakaSU_v1.0.0_35350-arm64-v8a-release.apk"
+BAKASU_MANAGER_APK="https://github.com/GoRhanHee-World/BakaSU-Manager/releases/download/v1.0.0_35350/BakaSU_v1.0.0_35350-arm64-v8a-release.apk"
 # https://github.com/tiann/KernelSU/issues/886
 APK_PATH="system/preload/BakaSU/com.resukisu.resukisu-mesa==/base.apk"
 
