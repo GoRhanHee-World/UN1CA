@@ -1,0 +1,4 @@
+id=cpuset
+name=One UI 9 cpusets
+author=GoRhanHee
+description=Adds the sf and foreground-boost cpusets that the One UI 9 task profiles use and the stock Exynos 9820 vendor does not create.
