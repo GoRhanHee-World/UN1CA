@@ -1,0 +1,71 @@
+Subject: [PATCH] Use still images by default
+
+The motion wallpapers play on every wake-up, and the blurs above them can not be
+rendered in time on the Exynos 9820. Use the still image of the chosen colour for
+both the home and the lock screen; the motion wallpapers can still be chosen.
+
+--- a/res/raw/resources_info.json
++++ b/res/raw/resources_info.json
+@@ -196,7 +196,7 @@
+     {
+       "isDefault": true,
+       "index": 6,
+-      "which": 2,
++      "which": 7,
+       "screen": 0,
+       "type": 0,
+       "filename": "wallpaper_001.png",
+@@ -215,7 +215,7 @@
+     {
+       "isDefault": false,
+       "index": 7,
+-      "which": 1,
++      "which": 7,
+       "screen": 0,
+       "type": 0,
+       "filename": "wallpaper_002.png",
+@@ -234,7 +234,7 @@
+     {
+       "isDefault": false,
+       "index": 8,
+-      "which": 1,
++      "which": 7,
+       "screen": 0,
+       "type": 0,
+       "filename": "wallpaper_003.png",
+@@ -253,7 +253,7 @@
+     {
+       "isDefault": false,
+       "index": 9,
+-      "which": 1,
++      "which": 7,
+       "screen": 0,
+       "type": 0,
+       "filename": "wallpaper_004.png",
+@@ -272,7 +272,7 @@
+     {
+       "isDefault": false,
+       "index": 10,
+-      "which": 1,
++      "which": 7,
+       "screen": 0,
+       "type": 0,
+       "filename": "wallpaper_005.png",
+@@ -291,7 +291,7 @@
+     {
+       "isDefault": false,
+       "index": 11,
+-      "which": 1,
++      "which": 7,
+       "screen": 0,
+       "type": 0,
+       "filename": "wallpaper_006.png",
+@@ -416,7 +416,7 @@
+     {
+       "which": 1,
+       "screen": 0,
+-      "type": 10
++      "type": 0
+     },
+     {
+       "which": 2,

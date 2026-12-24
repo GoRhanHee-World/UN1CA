@@ -1,0 +1,30 @@
+Subject: [PATCH] Lighten the video wallpaper motion
+
+Every new wallpaper frame makes SurfaceFlinger render the blurs above it again,
+which takes longer than a frame on the Exynos 9820. Play the motion in half the
+time and show every 8th video frame, so that other animations stay smooth.
+
+--- a/smali/com/samsung/android/wallpaper/live/infinity/c.smali
++++ b/smali/com/samsung/android/wallpaper/live/infinity/c.smali
+@@ -371,6 +371,10 @@
+ 
+     invoke-virtual {v0, p5}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
+ 
++    const/4 v1, 0x1
++
++    shr-long/2addr p3, v1
++
+     invoke-virtual {v0, p3, p4}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
+ 
+     new-instance p5, Lcom/airbnb/lottie/e;
+--- a/smali/com/samsung/android/wallpaper/live/infinity/InfinityWallpaper$InfinityWallpaperEngine.smali
++++ b/smali/com/samsung/android/wallpaper/live/infinity/InfinityWallpaper$InfinityWallpaperEngine.smali
+@@ -2218,6 +2218,8 @@
+ .method private onFrameChanged(I)V
+     .locals 1
+ 
++    and-int/lit8 p1, p1, -0x8
++
+     iget v0, p0, Lcom/samsung/android/wallpaper/live/infinity/InfinityWallpaper$InfinityWallpaperEngine;->mCurrentFrame:I
+ 
+     if-eq v0, p1, :cond_1

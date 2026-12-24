@@ -9,7 +9,7 @@
 # which leaves the whole UI toolkit interpreted. Create one for the framework.jar of this very build instead.
 
 # [
-source "$SRC_DIR/scripts/utils/common_utils.sh" || exit 1
+source "$SRC_DIR/scripts/utils/module_utils.sh" || exit 1
 
 # https://android.googlesource.com/platform/prebuilts/module_sdk/art/+/refs/heads/android17-release
 PROFMAN_URL="https://android.googlesource.com/platform/prebuilts/module_sdk/art/+/28d24261d3f7d9b43e71feb9ecbfdbc2a4261457/current/host-exports/x86_64/bin/profman?format=TEXT"
@@ -18,12 +18,28 @@ PROFMAN_SHA256="351bd9af4eb92c535cb90f04ca8a269bafd32de956a1461d91665b7493b601d2
 FRAMEWORK_JAR="$WORK_DIR/system/system/framework/framework.jar"
 FRAMEWORK_SMALI="$APKTOOL_DIR/system/framework/framework.jar"
 BOOT_PROFILE="$WORK_DIR/system/system/etc/boot-image.prof"
+SPRITE_APK="system/priv-app/SpriteWallpaper/SpriteWallpaper.apk"
+WALLPAPER_APK="system/priv-app/wallpaper-res/wallpaper-res.apk"
 
 # Code used to draw, animate and handle the input of every app
 CLASSES="android/(view|widget|animation|graphics|os|text|util|content|app|window|transition|hardware/display|database|net/Uri|provider|media/Audio)"
 CLASSES+="|com/android/internal/(os|policy|util|graphics|view|widget|jank|protolog)"
 CLASSES+="|com/samsung/android/(view|widget|animation|rune)"
 # ]
+
+if [ -d "$APKTOOL_DIR/$WALLPAPER_APK" ]; then
+    LOG_STEP_IN true "Adjusting the default wallpapers"
+    for APK in "$SPRITE_APK" "$WALLPAPER_APK"; do
+        for PATCH in "$SRC_DIR/platform/$TARGET_PLATFORM/wallpaper/${APK##*/}/"*.patch; do
+            APPLY_PATCH "system" "$APK" "$PATCH" || exit 1
+        done
+        "$SRC_DIR/scripts/apktool.sh" b -j 2 "system" "$APK" || exit 1
+    done
+    unset APK PATCH
+    LOG_STEP_OUT
+else
+    LOGW "The wallpapers have not been replaced (debug build), nothing to adjust"
+fi
 
 LOG_STEP_IN true "Creating the boot image profile"
 

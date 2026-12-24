@@ -1,0 +1,4 @@
+id=wallpaper
+name=Random default wallpaper
+author=GoRhanHee
+description=Picks the colour of the default wallpaper at random on the first boot (never black) instead of following the body colour.
