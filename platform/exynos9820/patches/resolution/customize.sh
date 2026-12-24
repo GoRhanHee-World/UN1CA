@@ -49,4 +49,16 @@ SMALI_PATCH "system" "$APK" "$UTILS" "replace" "setDisplayEasyModeDensity(Landro
     'invoke-interface {v2, v3, v1}, Landroid/view/IWindowManager;->getInitialDisplaySize(ILandroid/graphics/Point;)V' \
     'invoke-interface {v2, v3, v1}, Landroid/view/IWindowManager;->getBaseDisplaySize(ILandroid/graphics/Point;)V'
 
+# The panel always boots at WQHD+. Until a resolution is chosen, stock scales it down to FHD+ (size and density),
+# but the source leaves this off as its panel switches the mode itself.
+SMALI_PATCH "system" "system/framework/services.jar" \
+    "smali_classes2/com/android/server/wm/WindowManagerService.smali" "replace" \
+    "applyForcedPropertiesForDefaultDisplay()V" \
+    'sget-boolean v4, Lcom/samsung/android/rune/CoreRune;->FW_DYNAMIC_RESOLUTION_CONTROL:Z' \
+    'const/4 v4, 0x1'
+# The forced size is cleared on every boot when no display mode was ever stored, which is always the case here
+SMALI_PATCH "system" "system/framework/services.jar" \
+    "smali/com/android/server/display/DisplayManagerService\$LocalService.smali" "return" \
+    "isLoadedUserPreferredResolution()Z" "true"
+
 unset APK SMALI UTILS METHOD APPLY FORCED DISPLAY_DIR
