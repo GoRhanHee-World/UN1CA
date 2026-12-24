@@ -166,6 +166,10 @@ if $BUILD_ROM; then
 
     BUILD_APKS
 
+    if [ "${TARGET_PLATFORM//none/}" ] && [ -f "$SRC_DIR/platform/$TARGET_PLATFORM/post_build.sh" ]; then
+        "$SRC_DIR/platform/$TARGET_PLATFORM/post_build.sh" || exit 1
+    fi
+
     echo -n "$(GET_WORK_DIR_HASH)" > "$WORK_DIR/.completed"
 fi
 
