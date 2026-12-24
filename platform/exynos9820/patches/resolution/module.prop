@@ -1,0 +1,4 @@
+id=resolution
+name=Forced screen resolution
+author=GoRhanHee
+description=The Exynos 9820 HWC only reports the WQHD+ mode, so make Settings switch the resolution with a forced display size instead of a display mode.
