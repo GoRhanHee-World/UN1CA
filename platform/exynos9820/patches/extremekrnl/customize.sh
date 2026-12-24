@@ -1,6 +1,6 @@
 KERNEL_REPO="https://github.com/GoRhanHee-World/android_kernel_samsung_exynos9820"
 KERNEL_TAG="$TARGET_CODENAME-20261224"
-KERNEL_ZIP="ExtremeKRNL-Nexus-v1-GoRhanHee-ksu-20261224-ec439cbb-$TARGET_CODENAME.zip"
+KERNEL_ZIP="ExtremeKRNL-Nexus-v1-GoRhanHee-ksu-20261224-5b447e44-$TARGET_CODENAME.zip"
 
 LOG_STEP_IN "- Adding ExtremeKRNL ($KERNEL_TAG)"
 
