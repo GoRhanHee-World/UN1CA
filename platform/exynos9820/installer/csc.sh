@@ -2,8 +2,9 @@
 # Sourced by target/beyond*/installer/customize.sh
 
 # The S10 keeps its CSC in /product, One UI 9 only looks in /optics and /prism, which the repartition leaves empty.
-# platform/exynos9820/csc has the settings of CSC_OKR_S928NOKR6EZJ1 (Korea) and CSC_OXM_S926BOXMKEZL1 (rest of the
-# world) without the carrier apps and without the features the S10 does not have (eSIM, satellite, 5G SA).
+# platform/exynos9820/csc has the settings of CSC_OKR_S928NOKR6EZJ1 (Korea), and CSC_OXM_S926BOXMKEZL1,
+# CSC_OWO_S926BOWOKEZL1, CSC_OLE_S926BOLEJEZK1 and CSC_OZS_S9260OZS6EZK1 (rest of the world), without the carrier
+# apps and without the features the S10 does not have (eSIM, satellite, 5G SA).
 
 # [
 BUILD_CSC_IMAGE()
@@ -44,8 +45,8 @@ BUILD_CSC_IMAGE()
     rm -rf "${CSC_DIR:?}/$PARTITION" "$FILE_CONTEXT" "$FS_CONFIG"
 }
 
-# The S10 still has a sales code for each country and carrier (DBT, BTU, XEF...), now they are all in EUX and EUY.
-# Link the old codes to the new ones, with their own country.
+# The S10 still has a sales code for each country and carrier (DBT, BTU, XEF...), now most of Europe is in EUX and EUY.
+# Link the old codes to the new ones, with their own country. Carriers and countries without a CSC use a similar one.
 ADD_OLD_SALES_CODES()
 {
     local CARRIERS="$TMP_DIR/csc/$1/optics/configs/carriers/single"

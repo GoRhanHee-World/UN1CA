@@ -8,7 +8,7 @@
     <CustomerDataSet>
         <CSCName>S926BOXM</CSCName>
         <CSCVersion>KEZL1</CSCVersion>
-        <NbCustomer>63</NbCustomer>
+        <NbCustomer>110</NbCustomer>
         <CustomerData src="/Customer/ACR/customer.xml" />
         <CustomerData src="/Customer/AFG/customer.xml" />
         <CustomerData src="/Customer/AFR/customer.xml" />
@@ -72,6 +72,53 @@
         <CustomerData src="/Customer/XSP/customer.xml" />
         <CustomerData src="/Customer/XTC/customer.xml" />
         <CustomerData src="/Customer/XXV/customer.xml" />
+        <CustomerData src="/Customer/ANC/customer.xml" />
+        <CustomerData src="/Customer/ARO/customer.xml" />
+        <CustomerData src="/Customer/BVO/customer.xml" />
+        <CustomerData src="/Customer/CDR/customer.xml" />
+        <CustomerData src="/Customer/CGU/customer.xml" />
+        <CustomerData src="/Customer/CHE/customer.xml" />
+        <CustomerData src="/Customer/CHL/customer.xml" />
+        <CustomerData src="/Customer/CHO/customer.xml" />
+        <CustomerData src="/Customer/CHT/customer.xml" />
+        <CustomerData src="/Customer/CHX/customer.xml" />
+        <CustomerData src="/Customer/COB/customer.xml" />
+        <CustomerData src="/Customer/COL/customer.xml" />
+        <CustomerData src="/Customer/COM/customer.xml" />
+        <CustomerData src="/Customer/COO/customer.xml" />
+        <CustomerData src="/Customer/CRC/customer.xml" />
+        <CustomerData src="/Customer/CTI/customer.xml" />
+        <CustomerData src="/Customer/CTP/customer.xml" />
+        <CustomerData src="/Customer/CTU/customer.xml" />
+        <CustomerData src="/Customer/DOR/customer.xml" />
+        <CustomerData src="/Customer/EBE/customer.xml" />
+        <CustomerData src="/Customer/ECO/customer.xml" />
+        <CustomerData src="/Customer/EON/customer.xml" />
+        <CustomerData src="/Customer/GLO/customer.xml" />
+        <CustomerData src="/Customer/GTO/customer.xml" />
+        <CustomerData src="/Customer/IUS/customer.xml" />
+        <CustomerData src="/Customer/MXO/customer.xml" />
+        <CustomerData src="/Customer/PEO/customer.xml" />
+        <CustomerData src="/Customer/PET/customer.xml" />
+        <CustomerData src="/Customer/PGU/customer.xml" />
+        <CustomerData src="/Customer/PNT/customer.xml" />
+        <CustomerData src="/Customer/PSN/customer.xml" />
+        <CustomerData src="/Customer/PSP/customer.xml" />
+        <CustomerData src="/Customer/SAM/customer.xml" />
+        <CustomerData src="/Customer/TCE/customer.xml" />
+        <CustomerData src="/Customer/TGP/customer.xml" />
+        <CustomerData src="/Customer/TMM/customer.xml" />
+        <CustomerData src="/Customer/UFN/customer.xml" />
+        <CustomerData src="/Customer/UFU/customer.xml" />
+        <CustomerData src="/Customer/UPO/customer.xml" />
+        <CustomerData src="/Customer/UYO/customer.xml" />
+        <CustomerData src="/Customer/ZTA/customer.xml" />
+        <CustomerData src="/Customer/ZTM/customer.xml" />
+        <CustomerData src="/Customer/ZTO/customer.xml" />
+        <CustomerData src="/Customer/ZVV/customer.xml" />
+        <CustomerData src="/Customer/TPA/customer.xml" />
+        <CustomerData src="/Customer/XID/customer.xml" />
+        <CustomerData src="/Customer/BRI/customer.xml" />
     </CustomerDataSet>
     <OmcInfo>
         <OmcCode>
@@ -497,6 +544,474 @@
             <CustomerCode>XXV</CustomerCode>
             <Version>SAOMC_SM-S926B_OXM_XXV_17_0011</Version>
             <CustomerEdition>ED0003</CustomerEdition>
+            <Packages>
+                <package name="com.rsupport.rs.activity.rsupport.aas2" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>ANC</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_ANC_17_0007</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>ARO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_ARO_17_0006</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.samsungar.shop" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>BVO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_BVO_17_0008</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CDR</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CDR_17_0010</Version>
+            <CustomerEdition>ED0005</CustomerEdition>
+            <Packages>
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="com.clarord.miclaro" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CGU</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CGU_17_0011</Version>
+            <CustomerEdition>ED0005</CustomerEdition>
+            <Packages />
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CHE</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CHE_17_0010</Version>
+            <CustomerEdition>ED0003</CustomerEdition>
+            <Packages>
+                <package name="cl.entel.appswlsdesa" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CHL</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CHL_17_0009</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="com.miclaro.app" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CHO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CHO_17_0007</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CHT</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CHT_17_0008</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="cl.movistarplay" />
+                <package name="cl.movistar.android" />
+                <package name="com.amazon.mShop.android.shopping" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CHX</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CHX_17_0009</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>COB</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_COB_17_0008</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="movistar.android.app" />
+                <package name="com.amazon.mShop.android.shopping" />
+                <package name="co.movistar.cloud" />
+                <package name="com.movistar.arenamusic" />
+                <package name="com.ruge.mcafee_movistar" />
+                <package name="co.movistar.go" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>COL</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_COL_17_0008</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages />
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>COM</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_COM_17_0009</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="com.clarocolombia.miclaro" />
+                <package name="com.claropayco.aplicacion" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>COO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_COO_17_0007</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CRC</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CRC_17_0009</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="com.claro.miclaro" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CTI</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CTI_17_0009</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="ar.com.claro.android" />
+                <package name="com.ar.claropay.app" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.claro.packsya.ar" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CTP</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CTP_17_0009</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="py.com.claro.android" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.claro.packsya.py" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>CTU</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_CTU_17_0010</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="uy.com.claro.android" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.claro.packsya.uy" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>DOR</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_DOR_17_0009</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.orange.mobile.ecare" />
+                <package name="com.hottricom.tricom.tricom" />
+                <package name="com.kuackmedia.orange" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>EBE</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_EBE_17_0011</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.amazon.mShop.android.shopping" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>ECO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_ECO_17_0009</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="com.claroecuador.miclaro" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>EON</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_EON_17_0008</Version>
+            <CustomerEdition>ED0003</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>GLO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_GLO_17_0010</Version>
+            <CustomerEdition>ED0005</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>GTO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_GTO_17_0014</Version>
+            <CustomerEdition>ED0007</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>IUS</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_IUS_17_0007</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.amazon.mShop.android.shopping" />
+                <package name="com.att.miatt" />
+                <package name="com.zhiliaoapp.musically" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>MXO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_MXO_17_0006</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>PEO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_PEO_17_0007</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>PET</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_PET_17_0008</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="com.claro.pe.miclaro" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>PGU</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_PGU_17_0011</Version>
+            <CustomerEdition>ED0005</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="com.claro.miclaro" />
+                <package name="com.claro.claromusica.latam" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>PNT</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_PNT_17_0008</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages />
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>PSN</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_PSN_17_0007</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="ar.com.personalpay" />
+                <package name="ar.com.cablevision.attv.android.myminerva" />
+                <package name="ar.com.personal" />
+                <package name="com.personal.tienda.launcher" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>PSP</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_PSP_17_0009</Version>
+            <CustomerEdition>ED0003</CustomerEdition>
+            <Packages>
+                <package name="py.com.personal.tiendapersonal" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>SAM</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_SAM_17_0009</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="tdp.app.col" />
+                <package name="pe.movistar.go" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>TCE</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_TCE_17_0008</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+            <Packages>
+                <package name="com.amazon.mShop.android.shopping" />
+                <package name="com.telcel.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="com.speedymovil.wire" />
+                <package name="com.globalhitss.claro.pay" />
+                <package name="com.telcel.imk" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.telcelam.lockscreen" />
+                <package name="com.dla.android" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>TGP</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_TGP_17_0009</Version>
+            <CustomerEdition>ED0003</CustomerEdition>
+            <Packages />
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>TMM</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_TMM_17_0008</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.amazon.mShop.android.shopping" />
+                <package name="com.movistarmx.mx.app" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>TPA</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_TPA_17_0007</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>UFN</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_UFN_17_0007</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>UFU</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_UFU_17_0008</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.movistar.mimovistar" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>UPO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_UPO_17_0006</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>UYO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_UYO_17_0006</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>ZTA</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_ZTA_17_0007</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.claroColombia.contenedor" />
+                <package name="com.instagram.android" />
+                <package name="com.clarodrive.android" />
+                <package name="br.com.claropay.claropay" />
+                <package name="com.claro.claromusica.br" />
+                <package name="com.handmark.expressweather" />
+                <package name="com.facebook.orca" />
+                <package name="com.nvt.cs" />
+                <package name="br.com.netcombo.now" />
+                <package name="com.whatsapp" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>ZTM</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_ZTM_17_0006</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+            <Packages>
+                <package name="br.com.timbrasil.meutim" />
+                <package name="deezer.android.app" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>ZTO</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_ZTO_17_0007</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.rsupport.rs.activity.rsupport.aas2" />
+                <package name="com.samsung.shop" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>ZVV</CustomerCode>
+            <Version>SAOMC_SM-S926B_OWO_ZVV_17_0009</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.amazon.mShop.android.shopping" />
+                <package name="br.com.gold360.skeelo" />
+                <package name="com.zhiliaoapp.musically" />
+                <package name="br.com.vivae" />
+                <package name="cliente.valesaudesempre.com.br" />
+                <package name="com.movile.android.appsvivo" />
+                <package name="com.movile.meditation.vivo" />
+                <package name="terra.neo.terralauncher" />
+                <package name="com.tid.enjoy" />
+                <package name="br.com.vivo.vivocasainteligente" />
+                <package name="br.com.vivo" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>XID</CustomerCode>
+            <Version>SAOMC_SM-S926B_OLE_XID_17_0008</Version>
+            <CustomerEdition>ED0002</CustomerEdition>
+            <Packages>
+                <package name="com.srin.garut" />
+                <package name="com.srin.fakfak" />
+                <package name="com.rsupport.rs.activity.rsupport.aas2" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>BRI</CustomerCode>
+            <Version>SAOMC_SM-S9260_OZS_BRI_17_0005</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
             <Packages>
                 <package name="com.rsupport.rs.activity.rsupport.aas2" />
             </Packages>

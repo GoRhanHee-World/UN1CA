@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<omcInfo>
+  <contentType>0</contentType>
+  <version>SAOMC_SM-S926B_OWO_PSN_17_0007</version>
+  <model>
+    <name>SM-S926B</name>
+  </model>
+  <catalog>
+    <customer>yes</customer>
+    <customerEdition>ED0002</customerEdition>
+    <carrierListVersion>170028</carrierListVersion>
+    <cscfeature>yes</cscfeature>
+    <cscfeatureVersion>ED00007</cscfeatureVersion>
+    <carrierfeature>yes</carrierfeature>
+    <carrierfeatureVersion>7</carrierfeatureVersion>
+    <cp>no</cp>
+    <imsupdate>no</imsupdate>
+  </catalog>
+  <carrierList>
+    <carrierCount>2</carrierCount>
+    <carrier>
+      <mcc>722</mcc>
+      <mnc>34</mnc>
+      <networkName>Personal</networkName>
+    </carrier>
+    <carrier>
+      <mcc>722</mcc>
+      <mnc>341</mnc>
+      <networkName>Personal</networkName>
+    </carrier>
+  </carrierList>
+</omcInfo>
