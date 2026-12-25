@@ -1,0 +1,6 @@
+id=fw_native_zygote_guard
+name=Give up on a dead native app zygote after 12 s (One UI 9)
+version=v1
+versionCode=1
+author=MinsOS
+description=Android 17 starts a native-only isolated service (Chrome) through a child of zygote_next. If that child dies before it listens, system_server retried the dead socket for 60 s on the ActivityManager:procStart thread and the watchdog soft-rebooted the phone. For the native case only, the wait now ends after about 12 s and closes every failed socket. The known cause (no cap 40 in the 4.14 kernel) is fixed in unica/patches/legacy; this guard is for the next way such a child can die. Taken from platform/sm8250.
