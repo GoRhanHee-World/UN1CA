@@ -38,6 +38,47 @@ sed -i \
     -e '}' \
     "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml/sec_function_key_settings.xml"
 
+# The stock screen looks up the power off row removed above
+SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeySettings.smali" "strip" \
+    'onAttach(Landroid/content/Context;)V'
+
+# The double press screens are the side button ones with their own setting keys. They are generated from the
+# source app because copies break with every new source firmware (resource IDs and method signatures change).
+LOG "- Generating the Bixby key double press screens"
+BIXBY_KEY_HELPER="Lcom/samsung/android/settings/usefulfeature/functionkey/BixbyKeyHelper;"
+FUNCTION_KEY_PATH="$(find "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" -type f \
+    -path "*/functionkey/FunctionKeySettings.smali" -printf "%h" -quit)"
+for f in "$FUNCTION_KEY_PATH/FunctionKey"{AppGridView,ApplicationPreferenceController,DoublePress,SettingsProvider,Utils}*.smali; do
+    sed -E \
+        -e "s#/FunctionKey(AppGridView|ApplicationPreferenceController|DoublePress|SettingsProvider|Utils)#/BixbyKey\1#g" \
+        -e "/^\.super|<init>\(\)V/s#/FunctionKeyItemSettings;#/BixbyKeyItemSettings;#" \
+        -e "s#\"function_key_config_#\"bixby_key_config_#" \
+        -e "s#\"(lcd_curtain|pwrkey_owner_status)\"#\"bixby_key_\1_unused\"#" \
+        -e "/ContentProviderClient;->call\(/s#invoke-virtual#invoke-static#" \
+        -e "s#(Landroid/content/ContentProviderClient;)->call\(#$BIXBY_KEY_HELPER->call(\1#" \
+        -e "s#Landroid/provider/Settings.Global;->getInt\(#$BIXBY_KEY_HELPER->getInt(#" \
+        -e "s#[^ ]+/UsefulfeatureUtils;->migrationFunctionKeyDB\(#$BIXBY_KEY_HELPER->setDefault(#" \
+        -e "s#[^ ]+/UsefulfeatureUtils;->setSideKeyCustomizationInfo\(#$BIXBY_KEY_HELPER->syncKeyInfo(#" \
+        "$f" > "${f/FunctionKey/BixbyKey}"
+done
+
+# A mismatch with the source app has to stop the build, on the phone it would crash Settings
+for f in "call" "getInt" "setDefault" "syncKeyInfo"; do
+    if ! grep -q "BixbyKeyHelper;->$f(" "$FUNCTION_KEY_PATH/BixbyKey"*.smali; then
+        ABORT "The side button screens of the source app no longer need BixbyKeyHelper.$f"
+    fi
+done
+while IFS= read -r f; do
+    if ! grep -q -s -F " ${f#*;->}" \
+            "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/"smali*"/$(cut -d ";" -f 1 <<< "${f#L}").smali"; then
+        ABORT "Not found in the source app: $f"
+    fi
+done < <(grep -E -h -o "L(androidx|com/(samsung/)?android/settings(lib)?)/[^ ;]+;->[^ ]+" \
+    "$FUNCTION_KEY_PATH/BixbyKey"{Helper,ItemSettings,ShortPress}*.smali | sort -u)
+
+unset BIXBY_KEY_HELPER FUNCTION_KEY_PATH
+
 LOG "- Setting key code 703 to VOICE_ASSIST"
 sed -i "s/WINK/VOICE_ASSIST/g" "$WORK_DIR/system/system/usr/keylayout/Generic_internal.kl"
 
