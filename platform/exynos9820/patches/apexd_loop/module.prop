@@ -1,0 +1,6 @@
+id=apexd_loop
+name=apexd uses loop devices
+version=v1
+versionCode=1
+author=MinsOS
+description=Android 17 maps an updated APEX straight on the userdata partition, which the 4.14 kernel refuses while /data is mounted, so every Google Play system update fails with "Couldn't create dm-device". Use loop devices, as at boot (I-170). Taken from platform/sm8250.
