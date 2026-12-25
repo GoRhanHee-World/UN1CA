@@ -1,0 +1,4 @@
+id=fw_dropbox_wtf
+name=No dropbox wtf loop before the service is published (One UI 9)
+author=MinsOS
+description=Early in boot addErrorToDropBox asks for a DropBoxManager that is not published yet, SystemServiceRegistry answers with Log.wtf, and that wtf posts addErrorToDropBox again: 1958 rounds in half a second on the S10+. Taken from platform/sm8250.
