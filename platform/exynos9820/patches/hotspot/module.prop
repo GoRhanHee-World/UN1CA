@@ -1,0 +1,4 @@
+id=hotspot
+name=Hotspot channel selection of the S10
+author=GoRhanHee
+description=The hostapd of the S10 refuses a hotspot without a channel, but its overlay claims automatic channel selection. Turn it off so that the framework picks the channel.

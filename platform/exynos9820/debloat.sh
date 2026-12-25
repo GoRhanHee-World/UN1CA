@@ -7,10 +7,13 @@
 # - DO NOT add a slash at the start of any entry (eg. "/dpolicy_system")
 
 # Wi-Fi Hotspot Overlays
+# SoftapOverlay has the same package name as the one in the S10 vendor and hides it
 PRODUCT_DEBLOAT+="
+overlay/SoftapOverlay
 overlay/SoftapOverlay6GHz
 overlay/SoftapOverlayDualAp
 overlay/SoftapOverlayOWE
+overlay/SoftapOverlayQC
 "
 
 # StorageShare (kSMBd)
