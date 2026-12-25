@@ -1,0 +1,6 @@
+on post-fs
+    setprop ro.omc.build.version S928NOKR6EZJ1
+    setprop ro.omc.build.id 116001490
+    setprop ro.omc.changetype DATA_RESET_OFF
+    setprop ro.omc.region KR
+    setprop ro.omc.multi_csc OKR

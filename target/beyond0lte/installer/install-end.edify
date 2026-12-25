@@ -4,7 +4,14 @@ ifelse(is_mounted("/optics"), unmount("/optics"));
 ifelse(is_mounted("/prism"), unmount("/prism"));
 ifelse(is_mounted("/odm"), unmount("/odm"));
 ifelse(is_mounted("/omr"), unmount("/omr"));
-format("ext4", "EMMC", "/dev/block/by-name/optics", "0", "/optics");
-format("ext4", "EMMC", "/dev/block/by-name/prism", "0", "/prism");
 format("ext4", "EMMC", "/dev/block/by-name/odm", "0", "/odm");
 format("ext4", "EMMC", "/dev/block/by-name/omr", "0", "/omr");
+
+ui_print("Installing CSC...");
+if getprop("ro.boot.em.model") == "SM-G970N" then
+  package_extract_file("csc/OKR/optics.img", "/dev/block/by-name/optics");
+  package_extract_file("csc/OKR/prism.img", "/dev/block/by-name/prism");
+else
+  package_extract_file("csc/OXM/optics.img", "/dev/block/by-name/optics");
+  package_extract_file("csc/OXM/prism.img", "/dev/block/by-name/prism");
+endif;

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<omcInfo>
+  <contentType>0</contentType>
+  <version>SAOMC_SM-S926B_OXM_VAU_17_0009</version>
+  <model>
+    <name>SM-S926B</name>
+  </model>
+  <catalog>
+    <customer>yes</customer>
+    <customerEdition>ED0003</customerEdition>
+    <carrierListVersion>170028</carrierListVersion>
+    <cscfeature>yes</cscfeature>
+    <cscfeatureVersion>ED00010</cscfeatureVersion>
+    <carrierfeature>yes</carrierfeature>
+    <carrierfeatureVersion>10</carrierfeatureVersion>
+    <cp>no</cp>
+    <imsupdate>no</imsupdate>
+  </catalog>
+  <carrierList>
+    <carrierCount>2</carrierCount>
+    <carrier>
+      <mcc>505</mcc>
+      <mnc>03</mnc>
+      <networkName>Vodafone AU</networkName>
+    </carrier>
+    <carrier>
+      <mcc>505</mcc>
+      <mnc>06</mnc>
+      <networkName>Vodafone AU</networkName>
+    </carrier>
+  </carrierList>
+</omcInfo>

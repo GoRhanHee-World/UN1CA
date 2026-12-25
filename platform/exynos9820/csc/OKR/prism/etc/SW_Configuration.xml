@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SW-Configuration>
+    <MobileData>
+        <PublicName>SM-S928N</PublicName>
+    </MobileData>
+    <OmcYn>Y</OmcYn>
+    <MultiCode>OKR</MultiCode>
+    <CustomerDataSet>
+        <CSCName>S928NOKR</CSCName>
+        <CSCVersion>6EZJ1</CSCVersion>
+        <NbCustomer>4</NbCustomer>
+        <CustomerData src="/Customer/SKC/customer.xml" />
+        <CustomerData src="/Customer/KTC/customer.xml" />
+        <CustomerData src="/Customer/LUC/customer.xml" />
+        <CustomerData src="/Customer/KOO/customer.xml" />
+    </CustomerDataSet>
+    <OmcInfo>
+        <OmcCode>
+            <CustomerCode>KOO</CustomerCode>
+            <Version>SAOMC_SM-S928N_OKR_KOO_17_0004</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>KTC</CustomerCode>
+            <Version>SAOMC_SM-S928N_OKR_KTC_17_0005</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+            <Packages>
+                <package name="com.kt.ktauth" />
+                <package name="com.kt.gtv" />
+                <package name="com.ktmusic.geniemusic" />
+                <package name="com.ktcs.whowho" />
+                <package name="com.olleh.android.oc2" />
+                <package name="com.sktelecom.vcoloring" />
+                <package name="com.kbankwith.smartbank" />
+                <package name="com.kt.ollehfamilybox" />
+                <package name="com.estsoft.alyac" />
+                <package name="com.kt.ydatabox" />
+                <package name="kr.co.millie.millieshelf" />
+                <package name="com.mhows.giftishow" />
+                <package name="com.kth.kshop" />
+                <package name="com.kt.bellringolleh" />
+                <package name="com.whox2.recorder.sec" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>LUC</CustomerCode>
+            <Version>SAOMC_SM-S928N_OKR_LUC_17_0004</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+            <Packages>
+                <package name="com.lguplus.mobile.pogg" />
+                <package name="com.lguplus.spamcallnoti" />
+                <package name="lgt.call" />
+                <package name="com.sktelecom.vcoloring" />
+                <package name="com.lguplus.smartotp" />
+                <package name="com.lgu" />
+                <package name="com.lguplus.homeiot" />
+                <package name="com.estsoft.alyac" />
+            </Packages>
+        </OmcCode>
+        <OmcCode>
+            <CustomerCode>SKC</CustomerCode>
+            <Version>SAOMC_SM-S928N_OKR_SKC_17_0004</Version>
+            <CustomerEdition>ED0001</CustomerEdition>
+            <Packages>
+                <package name="com.skt.nugu.apollo" />
+                <package name="kr.co.captv.pooqV2" />
+                <package name="skplanet.musicmate" />
+                <package name="com.skt.tmap.ku" />
+                <package name="com.elevenst" />
+                <package name="com.sktelecom.vcoloring" />
+                <package name="com.sktelecom.tauth" />
+                <package name="com.elevenst.skpay" />
+                <package name="com.sktelecom.tdeal" />
+                <package name="com.skt.smartbill" />
+                <package name="com.sktelecom.myinitial" />
+                <package name="com.estsoft.alyac" />
+                <package name="com.skt.skaf.OA00026910" />
+                <package name="com.skmc.okcashbag.home_google" />
+                <package name="com.nate.android.portalmini" />
+                <package name="com.skt.aladdin" />
+                <package name="com.finnq.f1" />
+                <package name="com.ubercab" />
+            </Packages>
+        </OmcCode>
+    </OmcInfo>
+</SW-Configuration>

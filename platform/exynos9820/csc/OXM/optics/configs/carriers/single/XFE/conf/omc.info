@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<omcInfo>
+  <contentType>0</contentType>
+  <version>SAOMC_SM-S926B_OXM_XFE_17_0009</version>
+  <model>
+    <name>SM-S926B</name>
+  </model>
+  <catalog>
+    <customer>yes</customer>
+    <customerEdition>ED0004</customerEdition>
+    <carrierListVersion>170028</carrierListVersion>
+    <cscfeature>yes</cscfeature>
+    <cscfeatureVersion>ED00006</cscfeatureVersion>
+    <carrierfeature>yes</carrierfeature>
+    <carrierfeatureVersion>6</carrierfeatureVersion>
+    <cp>no</cp>
+    <imsupdate>no</imsupdate>
+  </catalog>
+  <carrierList>
+    <carrierCount>24</carrierCount>
+    <carrier>
+      <mcc>617</mcc>
+      <mnc>01</mnc>
+      <networkName>my.t</networkName>
+    </carrier>
+    <carrier>
+      <mcc>617</mcc>
+      <mnc>03</mnc>
+      <networkName>MTML</networkName>
+    </carrier>
+    <carrier>
+      <mcc>617</mcc>
+      <mnc>10</mnc>
+      <networkName>EMTEL</networkName>
+    </carrier>
+    <carrier>
+      <mcc>631</mcc>
+      <mnc>02</mnc>
+      <networkName>Unitel</networkName>
+    </carrier>
+    <carrier>
+      <mcc>643</mcc>
+      <mnc>03</mnc>
+      <networkName>MOVITEL</networkName>
+    </carrier>
+    <carrier>
+      <mcc>643</mcc>
+      <mnc>04</mnc>
+      <networkName>VodaCom-MZ</networkName>
+    </carrier>
+    <carrier>
+      <mcc>645</mcc>
+      <mnc>01</mnc>
+      <networkName>Airtel Zambia</networkName>
+    </carrier>
+    <carrier>
+      <mcc>645</mcc>
+      <mnc>02</mnc>
+      <networkName>MTN Zambia</networkName>
+    </carrier>
+    <carrier>
+      <mcc>645</mcc>
+      <mnc>04</mnc>
+      <networkName>ZedMobile Zambia</networkName>
+    </carrier>
+    <carrier>
+      <mcc>648</mcc>
+      <mnc>04</mnc>
+      <networkName>Econet Wireless Zimbabwe</networkName>
+    </carrier>
+    <carrier>
+      <mcc>648</mcc>
+      <mnc>12</mnc>
+      <networkName>Tagtel Zimbabwe</networkName>
+    </carrier>
+    <carrier>
+      <mcc>649</mcc>
+      <mnc>01</mnc>
+      <networkName>MTC Namibia</networkName>
+    </carrier>
+    <carrier>
+      <mcc>649</mcc>
+      <mnc>04</mnc>
+      <codeType>HEX</codeType>
+      <networkName>Paratus Namibia</networkName>
+    </carrier>
+    <carrier>
+      <mcc>650</mcc>
+      <mnc>01</mnc>
+      <networkName>TNM</networkName>
+    </carrier>
+    <carrier>
+      <mcc>650</mcc>
+      <mnc>10</mnc>
+      <networkName>Airtel Malawi</networkName>
+    </carrier>
+    <carrier>
+      <mcc>651</mcc>
+      <mnc>01</mnc>
+      <networkName>Vodacom Lesotho</networkName>
+    </carrier>
+    <carrier>
+      <mcc>651</mcc>
+      <mnc>02</mnc>
+      <codeType>HEX</codeType>
+      <networkName>Econet Telecom Lesotho</networkName>
+    </carrier>
+    <carrier>
+      <mcc>652</mcc>
+      <mnc>01</mnc>
+      <networkName>Mascom</networkName>
+    </carrier>
+    <carrier>
+      <mcc>652</mcc>
+      <mnc>02</mnc>
+      <networkName>Orange</networkName>
+    </carrier>
+    <carrier>
+      <mcc>652</mcc>
+      <mnc>04</mnc>
+      <networkName>BTC Mobile</networkName>
+    </carrier>
+    <carrier>
+      <mcc>653</mcc>
+      <mnc>02</mnc>
+      <networkName>Eswatini Mobile Ltd</networkName>
+    </carrier>
+    <carrier>
+      <mcc>653</mcc>
+      <mnc>10</mnc>
+      <networkName>MTN Eswatini</networkName>
+    </carrier>
+    <carrier>
+      <mcc>655</mcc>
+      <mnc>01</mnc>
+      <networkName>Vodacom</networkName>
+    </carrier>
+    <carrier>
+      <mcc>655</mcc>
+      <mnc>10</mnc>
+      <networkName>MTN</networkName>
+    </carrier>
+  </carrierList>
+</omcInfo>

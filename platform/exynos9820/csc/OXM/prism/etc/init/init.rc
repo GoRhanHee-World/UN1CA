@@ -1,0 +1,5 @@
+on post-fs
+    setprop ro.omc.build.version S926BOXMKEZL1
+    setprop ro.omc.build.id 118240366
+    setprop ro.omc.changetype DATA_RESET_OFF
+    setprop ro.omc.multi_csc OXM
