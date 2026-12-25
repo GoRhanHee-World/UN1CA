@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field public mRebootDialog:Landroidx/appcompat/app/AlertDialog;
+.field public mRebootDialog:Landroid/app/AlertDialog;
 
 
 # direct methods
@@ -176,17 +176,17 @@
 
     invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    iget-object v0, p0, Lio/mesalabs/unica/settings/ui/LiveBlurPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
+    iget-object v0, p0, Lio/mesalabs/unica/settings/ui/LiveBlurPreferenceController;->mRebootDialog:Landroid/app/AlertDialog;
 
     if-nez v0, :cond_0
 
     iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
 
-    invoke-static {v0}, Lio/mesalabs/unica/utils/Utils;->createRebootDialog(Landroid/content/Context;)Landroidx/appcompat/app/AlertDialog;
+    invoke-static {v0}, Lio/mesalabs/unica/utils/Utils;->createRebootDialog(Landroid/content/Context;)Landroid/app/AlertDialog;
 
     move-result-object v0
 
-    iput-object v0, p0, Lio/mesalabs/unica/settings/ui/LiveBlurPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
+    iput-object v0, p0, Lio/mesalabs/unica/settings/ui/LiveBlurPreferenceController;->mRebootDialog:Landroid/app/AlertDialog;
 
     :cond_0
     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
@@ -209,7 +209,7 @@
     if-eqz v0, :cond_3
 
     :cond_2
-    iget-object p0, p0, Lio/mesalabs/unica/settings/ui/LiveBlurPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
+    iget-object p0, p0, Lio/mesalabs/unica/settings/ui/LiveBlurPreferenceController;->mRebootDialog:Landroid/app/AlertDialog;
 
     invoke-virtual {p0}, Landroid/app/Dialog;->show()V
 
