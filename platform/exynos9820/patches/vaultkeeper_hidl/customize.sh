@@ -14,3 +14,10 @@ for f in "libvkjni.so" "libvkmanhidl.so"; do
         "6c6962766b6d616e616765722e736f" "6c6962766b6d616e6869646c2e736f"
 done
 LOG_STEP_OUT
+
+# The vault list of the S10 is older than One UI 9: DMC (DmcService), SWIFI (Secure Wi-Fi) and RAMPART
+# (Auto Blocker) are refused with -18 each time, and vaultkeeperd collects a log for it.
+if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ]; then
+    APPLY_PATCH "system" "system/framework/services.jar" \
+        "$MODPATH/0001-Refuse-the-vaults-the-S10-does-not-have.patch" || return 1
+fi
