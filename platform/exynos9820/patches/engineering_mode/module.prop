@@ -1,0 +1,4 @@
+id=engineering_mode
+name=Legacy EngineeringMode availability
+author=GoRhanHee
+description=The S10 vendor only has the HIDL EngineeringMode service, but every lookup of One UI 9 waits 5 seconds for the AIDL one. SystemUI does it at each screen on, and the PIN and password pages of Settings do it on their main thread. Report it as unsupported when it is not declared. Taken from platform/sm8250.
