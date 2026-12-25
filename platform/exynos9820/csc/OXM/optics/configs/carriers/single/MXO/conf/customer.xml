@@ -443,7 +443,7 @@
       <ProfileHandle>
         <NbNetProfile>5</NbNetProfile>
         <NetworkName>Iusacell</NetworkName>
-        <ProfBrowser>AT&amp;T MX Internet 5G</ProfBrowser>
+        <ProfBrowser>AT&amp;T MX Internet</ProfBrowser>
         <ProfMMS>AT&amp;T MX MMS</ProfMMS>
         <ProfAGPS>AT&amp;T MX Localización</ProfAGPS>
         <ProfIntSharing>AT&amp;T MX Modem</ProfIntSharing>
@@ -594,13 +594,13 @@
         <IpVersion>ipv4v6</IpVersion>
         <RoamingIpVersion>ipv4v6</RoamingIpVersion>
         <Editable>no</Editable>
-        <ProfileName>AT&amp;T MX Internet 5G</ProfileName>
+        <ProfileName>AT&amp;T MX Internet</ProfileName>
         <URL>google.com.mx</URL>
         <Auth>none</Auth>
         <Bearer>ps</Bearer>
         <Protocol>http</Protocol>
         <PSparam>
-          <APN>web.5g.attmex.mx</APN>
+          <APN>web.attmex.mx</APN>
         </PSparam>
       </Profile>
       <Profile>

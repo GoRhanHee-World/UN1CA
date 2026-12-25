@@ -5,6 +5,8 @@
 # platform/exynos9820/csc has the settings of CSC_OKR_S928NOKR6EZJ1 (Korea), and CSC_OXM_S926BOXMKEZL1,
 # CSC_OWO_S926BOWOKEZL1, CSC_OLE_S926BOLEJEZK1 and CSC_OZS_S9260OZS6EZK1 (rest of the world), without the carrier
 # apps and without the features the S10 does not have (eSIM, satellite, 5G SA).
+# The S24 files have 5G only APNs that an LTE phone cannot use, so <Connections> of the Korean customer.xml files is from
+# CSC_OKR_G975NOKR7HXJ2 and AT&T Mexico has its LTE APN.
 
 # [
 BUILD_CSC_IMAGE()

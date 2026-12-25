@@ -297,29 +297,26 @@
     <Connections>
       <NbProfileHandle>6</NbProfileHandle>
       <ProfileHandle>
-        <NbNetProfile>5</NbNetProfile>
+        <NbNetProfile>4</NbNetProfile>
         <NetworkName>SK Telecom</NetworkName>
         <ProfBrowser>SK Telecom</ProfBrowser>
         <ProfMMS>SK Telecom MMS</ProfMMS>
-        <ProfIntSharing>SK Telecom Tethering</ProfIntSharing>
         <ProfRCS>SK Telecom</ProfRCS>
         <ProfIMS>SK Telecom IMS</ProfIMS>
         <ProfIA>SK Telecom IA</ProfIA>
       </ProfileHandle>
       <ProfileHandle>
-        <NbNetProfile>4</NbNetProfile>
+        <NbNetProfile>3</NbNetProfile>
         <NetworkName>SK Telecom Roaming</NetworkName>
         <ProfBrowser>SK Telecom Roaming</ProfBrowser>
         <ProfMMS>SK Telecom Roaming MMS</ProfMMS>
-        <ProfIntSharing>SK Telecom Roaming Tethering</ProfIntSharing>
         <ProfIMS>SK Telecom Roaming IMS</ProfIMS>
       </ProfileHandle>
       <ProfileHandle>
-        <NbNetProfile>5</NbNetProfile>
+        <NbNetProfile>4</NbNetProfile>
         <NetworkName>KT</NetworkName>
         <ProfBrowser>KT</ProfBrowser>
         <ProfMMS>KT MMS</ProfMMS>
-        <ProfIntSharing>KT Tethering</ProfIntSharing>
         <ProfRCS>KT</ProfRCS>
         <ProfIMS>KT IMS</ProfIMS>
         <ProfIA>KT IA</ProfIA>
@@ -349,7 +346,7 @@
         <ProfIntSharing>LG U+ Roaming Tethering</ProfIntSharing>
         <ProfIMS>LG U+ Roaming IMS</ProfIMS>
       </ProfileHandle>
-      <NbProfile>26</NbProfile>
+      <NbProfile>23</NbProfile>
       <Profile>
         <NetworkName>SK Telecom</NetworkName>
         <IpVersion>ipv4v6</IpVersion>
@@ -362,7 +359,7 @@
         <MTUSize>1440</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
         <PSparam>
-          <APN>5g.sktelecom.com</APN>
+          <APN>lte.sktelecom.com</APN>
           <TrafficClass>subscribed</TrafficClass>
         </PSparam>
       </Profile>
@@ -423,26 +420,7 @@
         </PSparam>
       </Profile>
       <Profile>
-        <NetworkName>SK Telecom</NetworkName>
-        <IpVersion>ipv4v6</IpVersion>
-        <Editable>no</Editable>
-        <EnableStatus>enable</EnableStatus>
-        <HiddenStatus>hidden</HiddenStatus>
-        <ProfileName>SK Telecom Tethering</ProfileName>
-        <Auth>none</Auth>
-        <Bearer>lte,5g</Bearer>
-        <Protocol>http</Protocol>
-        <MTUSize>1440</MTUSize>
-        <Skip464XLAT>disable</Skip464XLAT>
-        <PSparam>
-          <APN>tethering.sktelecom.com</APN>
-          <TrafficClass>subscribed</TrafficClass>
-        </PSparam>
-      </Profile>
-      <Profile>
         <NetworkName>SK Telecom Roaming</NetworkName>
-        <IpVersion>ipv4v6</IpVersion>
-        <RoamingIpVersion>ipv4v6</RoamingIpVersion>
         <Editable>no</Editable>
         <EnableStatus>disable</EnableStatus>
         <RoamingEnableStatus>enable</RoamingEnableStatus>
@@ -453,14 +431,12 @@
         <MTUSize>1440</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
         <PSparam>
-          <APN>5g.sktelecom.com</APN>
+          <APN>lte.sktelecom.com</APN>
           <TrafficClass>subscribed</TrafficClass>
         </PSparam>
       </Profile>
       <Profile>
         <NetworkName>SK Telecom Roaming</NetworkName>
-        <IpVersion>ipv4v6</IpVersion>
-        <RoamingIpVersion>ipv4v6</RoamingIpVersion>
         <Editable>no</Editable>
         <EnableStatus>disable</EnableStatus>
         <RoamingEnableStatus>enable</RoamingEnableStatus>
@@ -476,7 +452,7 @@
           <Port>9093</Port>
         </Proxy>
         <PSparam>
-          <APN>5g.sktelecom.com</APN>
+          <APN>lte.sktelecom.com</APN>
           <TrafficClass>subscribed</TrafficClass>
         </PSparam>
       </Profile>
@@ -490,31 +466,12 @@
         <RoamingEnableStatus>enable</RoamingEnableStatus>
         <ProfileName>SK Telecom Roaming IMS</ProfileName>
         <Auth>none</Auth>
-        <Bearer>lte,5g</Bearer>
+        <Bearer>lte</Bearer>
         <Protocol>http</Protocol>
         <MTUSize>1440</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
         <PSparam>
           <APN>ims</APN>
-          <TrafficClass>subscribed</TrafficClass>
-        </PSparam>
-      </Profile>
-      <Profile>
-        <NetworkName>SK Telecom Roaming</NetworkName>
-        <IpVersion>ipv4v6</IpVersion>
-        <RoamingIpVersion>ipv4v6</RoamingIpVersion>
-        <Editable>no</Editable>
-        <EnableStatus>disable</EnableStatus>
-        <HiddenStatus>hidden</HiddenStatus>
-        <RoamingEnableStatus>enable</RoamingEnableStatus>
-        <ProfileName>SK Telecom Roaming Tethering</ProfileName>
-        <Auth>none</Auth>
-        <Bearer>lte,5g</Bearer>
-        <Protocol>http</Protocol>
-        <MTUSize>1440</MTUSize>
-        <Skip464XLAT>disable</Skip464XLAT>
-        <PSparam>
-          <APN>tethering.sktelecom.com</APN>
           <TrafficClass>subscribed</TrafficClass>
         </PSparam>
       </Profile>
@@ -530,7 +487,7 @@
         <MTUSize>1450</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
         <PSparam>
-          <APN>internet</APN>
+          <APN>lte.ktfwing.com</APN>
           <TrafficClass>subscribed</TrafficClass>
         </PSparam>
       </Profile>
@@ -587,25 +544,7 @@
         </PSparam>
       </Profile>
       <Profile>
-        <NetworkName>KT</NetworkName>
-        <IpVersion>ipv4v6</IpVersion>
-        <Editable>no</Editable>
-        <EnableStatus>enable</EnableStatus>
-        <ProfileName>KT Tethering</ProfileName>
-        <Auth>none</Auth>
-        <Bearer>ps</Bearer>
-        <Protocol>http</Protocol>
-        <MTUSize>1450</MTUSize>
-        <Skip464XLAT>disable</Skip464XLAT>
-        <PSparam>
-          <APN>tethering</APN>
-          <TrafficClass>subscribed</TrafficClass>
-        </PSparam>
-      </Profile>
-      <Profile>
         <NetworkName>KT Roaming</NetworkName>
-        <IpVersion>ipv4v6</IpVersion>
-        <RoamingIpVersion>ipv4v6</RoamingIpVersion>
         <Editable>no</Editable>
         <EnableStatus>disable</EnableStatus>
         <RoamingEnableStatus>enable</RoamingEnableStatus>
@@ -616,14 +555,12 @@
         <MTUSize>1450</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
         <PSparam>
-          <APN>internet</APN>
+          <APN>lte.ktfwing.com</APN>
           <TrafficClass>subscribed</TrafficClass>
         </PSparam>
       </Profile>
       <Profile>
         <NetworkName>KT Roaming</NetworkName>
-        <IpVersion>ipv4v6</IpVersion>
-        <RoamingIpVersion>ipv4v6</RoamingIpVersion>
         <Editable>no</Editable>
         <EnableStatus>disable</EnableStatus>
         <RoamingEnableStatus>enable</RoamingEnableStatus>
@@ -635,7 +572,7 @@
         <MTUSize>1450</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
         <PSparam>
-          <APN>internet</APN>
+          <APN>lte.ktfwing.com</APN>
           <TrafficClass>subscribed</TrafficClass>
         </PSparam>
       </Profile>
@@ -649,7 +586,7 @@
         <RoamingEnableStatus>enable</RoamingEnableStatus>
         <ProfileName>KT Roaming IMS</ProfileName>
         <Auth>none</Auth>
-        <Bearer>lte,5g</Bearer>
+        <Bearer>lte</Bearer>
         <Protocol>http</Protocol>
         <MTUSize>1450</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
@@ -794,7 +731,7 @@
         <MTUSize>1428</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
         <PSparam>
-          <APN>tethering.lguplus.co.kr</APN>
+          <APN>internet.lguplus.co.kr</APN>
           <TrafficClass>subscribed</TrafficClass>
         </PSparam>
       </Profile>
@@ -808,7 +745,7 @@
         <RoamingEnableStatus>enable</RoamingEnableStatus>
         <ProfileName>LG U+ Roaming IMS</ProfileName>
         <Auth>none</Auth>
-        <Bearer>lte,5g</Bearer>
+        <Bearer>lte</Bearer>
         <Protocol>http</Protocol>
         <MTUSize>1428</MTUSize>
         <Skip464XLAT>disable</Skip464XLAT>
