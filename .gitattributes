@@ -24,6 +24,7 @@ unica/mods/paradigm/system/** binary
 unica/mods/prophide/system/bin/rezetprop binary
 
 # Platform-specific prebuilt blobs
+platform/exynos9820/csc/** binary
 platform/exynos9820/patches/vendor/vendor/** binary
 
 # Device-specific prebuilt blobs
