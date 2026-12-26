@@ -1,10 +1,13 @@
 # shellcheck shell=bash disable=SC2034
-# MinsOS b7c793d8, adapted to the UN1CA platform module loader.
+# MinsOS b7c793d8, adapted to the UN1CA module loader.
 # Problem report root helper: the kernel log, /data/adb and its modules, the system/vendor mount lines and
 # Android/data|obb|media ownership for Create problem report, plus this boot's and the previous boot's
 # first ten minutes of logcat and kernel log. Why in full: files/system/bin/minsos_reportlog.
-# Settings' half is io/mesalabs/unica/reports/BugReport (platform/sm8250/mods/settings).
+# Settings' half is io/mesalabs/unica/reports/BugReport (unica/mods/settings/bugreport).
 SKIPUNZIP=1
+
+# Settings only has the report from One UI 9 on
+[ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ] || return 0
 
 LOG_STEP_IN "- Problem report root helper (minsos_reportlog)"
 ADD_TO_WORK_DIR "$MODPATH/files" "system" "bin/minsos_reportlog" 0 0 755 "u:object_r:system_file:s0"
@@ -39,7 +42,7 @@ for _T in system_app system_data_file system_data_root_file adb_data_file media_
 done
 unset _T
 cat <<'EOF' >> "$_PLAT_CIL"
-; Added by platform/sm8250/patches/problem_report_root/customize.sh (MinsOS b7c793d8).
+; Added by unica/patches/problem_report_root/customize.sh (MinsOS b7c793d8).
 ; Domain for the problem report's root helper and the folder it hands its files to Settings through.
 (type minsos_reportlog)
 (roletype r minsos_reportlog)

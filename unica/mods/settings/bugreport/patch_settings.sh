@@ -10,7 +10,7 @@ page="$apk/res/xml/unica_top_settings.xml"
 package=io/mesalabs/unica/reports
 activity=io.mesalabs.unica.reports.BugReport
 theme=Theme.Settings.RoutineActionActivity
-fail() { echo "S20 problem report integration failed: $*" >&2; exit 1; }
+fail() { echo "Problem report integration failed: $*" >&2; exit 1; }
 
 if [ ! -f "$manifest" ] || [ ! -f "$page" ]; then
     fail "Missing Settings manifest or UN1CA page"

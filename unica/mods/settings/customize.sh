@@ -124,9 +124,10 @@ fi
 
 unset PATCH_INST CONTENT
 
-# Apply platform additions after the common Settings page has been installed.
-if [ -f "$SRC_DIR/platform/$TARGET_PLATFORM/mods/settings/customize.sh" ]; then
-    source "$SRC_DIR/platform/$TARGET_PLATFORM/mods/settings/customize.sh" || return 1
+# Add Create problem report to the page installed above, its root half is unica/patches/problem_report_root
+if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
+    LOG "- Adding the problem report collector to /system/system/priv-app/SecSettings.apk"
+    bash "$MODPATH/bugreport/patch_settings.sh" "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" || return 1
 fi
 
 LOG_STEP_OUT

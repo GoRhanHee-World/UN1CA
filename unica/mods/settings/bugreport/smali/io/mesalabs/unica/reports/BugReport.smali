@@ -2647,7 +2647,7 @@
 
 
 # MinsOS b7c793d8: the root half of the report. Settings runs as system_app, which may not read the kernel
-# log, /data/adb or other apps' folders; minsos_reportlog (platform/sm8250/patches/problem_report_root)
+# log, /data/adb or other apps' folders; minsos_reportlog (unica/patches/problem_report_root)
 # writes them to /data/misc/minsos_report when sys.minsos.report changes. Returns the token its now/done
 # must carry, or null if the property could not be set.
 .method private static askRoot()Ljava/lang/String;
