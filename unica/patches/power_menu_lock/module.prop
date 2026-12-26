@@ -1,6 +1,0 @@
-id=power_menu_lock
-name=Disable automatic power-menu lockdown
-version=v1
-versionCode=1
-author=GoRhanHee
-description=Keep the device unlocked when opening the power menu. Manual lockdown and the authentication for powering off remain available.

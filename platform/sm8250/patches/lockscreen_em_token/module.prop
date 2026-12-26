@@ -1,0 +1,6 @@
+id=lockscreen_em_token
+name=Skip the unavailable EM token query in lock settings
+version=v1
+versionCode=1
+author=GoRhanHee
+description=The S20 vendor lacks the donor's AIDL Engineering Mode service, and asking it for a token blocks the credential confirmation screen for five seconds.

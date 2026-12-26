@@ -10,3 +10,7 @@ APPLY_PATCH "system" "system/framework/framework.jar" \
     "$MODPATH/0002-Hide-automatic-lockdown-notice-in-power-menu.patch" || return 1
 APPLY_PATCH "system" "system/framework/framework.jar" \
     "$MODPATH/0003-Authenticate-power-off-without-automatic-lockdown.patch" || return 1
+APPLY_PATCH "system" "system/framework/framework.jar" \
+    "$MODPATH/0004-Remove-permanent-lock-attempt-warning-threshold.patch" || return 1
+APPLY_PATCH "system" "system/system_ext/priv-app/SystemUI/SystemUI.apk" \
+    "$MODPATH/0005-Disable-permanent-lock-in-both-keyguard-paths.patch" || return 1

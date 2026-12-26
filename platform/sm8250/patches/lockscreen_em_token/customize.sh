@@ -4,11 +4,6 @@ SKIPUNZIP=1
 
 [ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ] || return 0
 
-APPLY_PATCH "system" "system/framework/framework.jar" \
-    "$MODPATH/0001-Remove-permanent-lock-attempt-warning-threshold.patch" || return 1
-APPLY_PATCH "system" "system/system_ext/priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/0002-Disable-permanent-lock-in-both-keyguard-paths.patch" || return 1
-
 # The S20 vendor lacks the donor's AIDL Engineering Mode service. Querying
 # EM token 64 blocks the credential confirmation UI for five seconds.
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \

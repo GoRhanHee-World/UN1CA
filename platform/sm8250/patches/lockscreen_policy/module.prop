@@ -1,6 +1,0 @@
-id=lockscreen_policy
-name=Disable permanent screen lock
-version=v1
-versionCode=1
-author=GoRhanHee
-description=Disable SystemUI permanent lock after failed credential attempts. Retry timeouts and device-policy wipe remain available.
