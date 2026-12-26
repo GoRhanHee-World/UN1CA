@@ -1,0 +1,12 @@
+# shellcheck shell=bash
+# shellcheck disable=SC2034
+SKIPUNZIP=1
+
+[ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ] || return 0
+
+APPLY_PATCH "system" "system/framework/framework.jar" \
+    "$MODPATH/0001-Disable-automatic-power-menu-lockdown.patch" || return 1
+APPLY_PATCH "system" "system/framework/framework.jar" \
+    "$MODPATH/0002-Hide-automatic-lockdown-notice-in-power-menu.patch" || return 1
+APPLY_PATCH "system" "system/framework/framework.jar" \
+    "$MODPATH/0003-Authenticate-power-off-without-automatic-lockdown.patch" || return 1

@@ -19,7 +19,7 @@ Subject: [PATCH] Authenticate power off without waiting for automatic lockdown
 -    return v1
 -
 -    :cond_1
-+    # Automatic lockdown is disabled on SM8250. Ask for authentication here
++    # Automatic lockdown is disabled. Ask for authentication here
 +    # instead of waiting for a keyguard that opening the power menu never shows.
      iget-object v0, p0, Lcom/samsung/android/globalactions/features/PowerOffLockStrategy;->mConditionChecker:Lcom/samsung/android/globalactions/util/ConditionChecker;
  
