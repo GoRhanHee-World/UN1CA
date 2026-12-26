@@ -1,5 +1,10 @@
-# A26 Polarr SDK used by platform/exynos9820; populated by Update prebuilt blobs.
+# A26 blobs used by exynos9820 and FHD+ devices; populated by Update prebuilt blobs.
+# Polarr SDK
 system/etc/public.libraries-polarr.txt
 system/lib64/libBestComposition.polarr.so
 system/lib64/libFeature.polarr.so
 system/lib64/libTracking.polarr.so
+# Display stack of an FHD+ only Exynos device
+system/bin/surfaceflinger
+system/lib64/libgui.so
+system/lib64/libui.so
