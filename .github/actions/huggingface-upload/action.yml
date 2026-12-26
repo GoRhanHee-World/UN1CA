@@ -1,0 +1,58 @@
+name: Upload to Hugging Face
+description: Upload a ROM to the public un1ca-<platform> repository of the token owner and check the public link.
+inputs:
+  file:
+    description: ROM zip to upload
+    required: true
+  platform:
+    description: Device platform, such as sm8250
+    required: true
+  token:
+    description: Write token from https://huggingface.co/settings/tokens
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Upload ROM
+      shell: bash
+      env:
+        ZIP_FILE: ${{ inputs.file }}
+        PLATFORM: ${{ inputs.platform }}
+        HF_TOKEN: ${{ inputs.token }}
+      run: |
+        [ -f "$ZIP_FILE" ] || { echo "::error::ROM not found"; exit 1; }
+        [ -n "$PLATFORM" ] || { echo "::error::No platform given"; exit 1; }
+        [ -n "$HF_TOKEN" ] || { echo "::error::HF_TOKEN secret is required"; exit 1; }
+
+        # The answer holds account details, so only the user name is kept.
+        HF_USER="$(curl -sS --retry 5 --retry-all-errors --max-time 60 -H "Authorization: Bearer $HF_TOKEN" \
+          https://huggingface.co/api/whoami-v2 | jq -r '.name // empty')"
+        [ -n "$HF_USER" ] || { echo "::error::Hugging Face rejected the token"; exit 1; }
+        pipx install huggingface_hub
+
+        HF_REPO="$HF_USER/un1ca-$PLATFORM"
+        NAME="$(basename "$ZIP_FILE")"
+        URL="https://huggingface.co/$HF_REPO/resolve/main/$NAME"
+        SIZE="$(stat -c %s "$ZIP_FILE")"
+        SHA256="$(sha256sum "$ZIP_FILE" | cut -d ' ' -f 1)"
+
+        # Everything the OTA manifest entry needs.
+        echo "sha256=$SHA256"
+        echo "size=$SIZE"
+        unzip -p "$ZIP_FILE" build_info.txt
+
+        # Creates the repository when the platform does not have one yet.
+        for i in {1..5}; do
+          hf upload "$HF_REPO" "$ZIP_FILE" "$NAME" --commit-message "Add $NAME" && break
+          echo "Attempt $i/5 failed"
+          [ "$i" = "5" ] && { echo "::error::Could not upload $NAME"; exit 1; }
+          sleep 60
+        done
+
+        # Without the token, as the OTA app will see it.
+        HEADERS="$(curl -sI --retry 5 --retry-all-errors --max-time 60 "$URL" | tr -d '\r"')"
+        if ! grep -qix "x-linked-size: $SIZE" <<< "$HEADERS" || ! grep -qix "x-linked-etag: $SHA256" <<< "$HEADERS"; then
+          echo "::error::Sent, but $URL does not publicly serve the same file"
+          exit 1
+        fi
+        echo "Uploaded: $URL"

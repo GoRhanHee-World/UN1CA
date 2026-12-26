@@ -33,8 +33,8 @@ on:
         required: false
         default: true
         type: boolean
-      publish:
-        description: Upload the ROM to SourceForge (un1ca/files/sm8250)
+      huggingface:
+        description: Upload the ROM to Hugging Face
         required: false
         default: false
         type: boolean
@@ -260,7 +260,7 @@ jobs:
 
       # Upload steps never fail the build: the ROM is already kept as an artifact above, and one
       # mirror being down must not skip the other (y2q, run 46274975268: GoFile answered with a
-      # non-JSON error and the SourceForge upload never ran).
+      # non-JSON error and the next upload never ran).
       - name: Upload to GoFile
         if: inputs.gofile
         continue-on-error: true
@@ -286,35 +286,21 @@ jobs:
             exit 1
           fi
 
-      # Needs the SF_USER (SourceForge user name) and SF_SSH_KEY (private key whose public half is
-      # in SourceForge > Account Settings > SSH Settings) repository secrets.
-      - name: Upload to SourceForge
-        if: inputs.publish
+      - name: Find ROM
+        if: inputs.huggingface
+        id: rom
+        run: echo "file=$(find "$OUT_DIR" -maxdepth 1 -type f -name "UN1CA_*.zip" | head -n 1)" >> "$GITHUB_OUTPUT"
+
+      # Needs the HF_TOKEN secret, a write token from https://huggingface.co/settings/tokens.
+      # If it fails, the "Upload to Hugging Face" workflow can send the kept artifact again.
+      - name: Upload to Hugging Face
+        if: inputs.huggingface
         continue-on-error: true
-        env:
-          SF_USER: ${{ secrets.SF_USER }}
-          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
-          SF_DEST: /home/frs/project/un1ca/sm8250
-        run: |
-          if [ -z "$SF_USER" ] || [ -z "$SF_SSH_KEY" ]; then
-            echo "::error::SF_USER and SF_SSH_KEY secrets are required to publish"
-            exit 1
-          fi
-          ZIP_FILE=$(find "$OUT_DIR" -maxdepth 1 -type f -name "UN1CA_*.zip" | head -n 1)
-          [ -f "$ZIP_FILE" ] || { echo "::error::No UN1CA_*.zip in $OUT_DIR"; exit 1; }
-
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf_un1ca
-          chmod 600 ~/.ssh/sf_un1ca
-          ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2> /dev/null
-
-          SSH="ssh -i $HOME/.ssh/sf_un1ca -o BatchMode=yes"
-          rsync -e "$SSH" --partial --progress "$ZIP_FILE" \
-            "$SF_USER@frs.sourceforge.net:$SF_DEST/"
-          rm -f ~/.ssh/sf_un1ca
-
-          echo "Uploaded: https://sourceforge.net/projects/un1ca/files/sm8250/$(basename "$ZIP_FILE")/download"
+        uses: ./.github/actions/huggingface-upload
+        with:
+          file: ${{ steps.rom.outputs.file }}
+          platform: ${{ env.TARGET_PLATFORM }}
+          token: ${{ secrets.HF_TOKEN }}
 
       - name: Upload patch diagnostics
         if: failure()
