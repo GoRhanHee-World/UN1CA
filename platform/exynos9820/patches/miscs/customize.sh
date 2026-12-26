@@ -39,14 +39,19 @@ SET_PROP "vendor" "debug.sf.high_fps_late_sf_phase_offset_ns" "0"
 LOG_STEP_OUT
 
 # Stock boots at WQHD+ and lets the framework switch to FHD+, so ro.sf.lcd_density is the FHD+ one.
-# Without resolution switching the panel stays at WQHD+ and needs the WQHD+ density.
+# Without resolution switching the panel stays at its native size and needs the native density.
+# SurfaceFlinger reads the ro.sf.init one and falls back to 213 when it is unset.
 if ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
+    LOG_STEP_IN "- Setting the native display density"
     LCD_DENSITY="$(GET_PROP "vendor" "ro.sf.init.lcd_density")"
     if [ "$LCD_DENSITY" ]; then
-        LOG_STEP_IN "- Setting the native display density"
         SET_PROP "vendor" "ro.sf.lcd_density" "$LCD_DENSITY"
-        LOG_STEP_OUT
+    else
+        LCD_DENSITY="$(GET_PROP "vendor" "ro.sf.lcd_density")"
+        [ "$LCD_DENSITY" ] || ABORT "No display density in the vendor props"
+        SET_PROP "vendor" "ro.sf.init.lcd_density" "$LCD_DENSITY"
     fi
+    LOG_STEP_OUT
     unset LCD_DENSITY
 fi
 

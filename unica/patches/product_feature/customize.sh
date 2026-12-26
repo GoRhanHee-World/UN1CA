@@ -259,8 +259,30 @@ if ! $SOURCE_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
     fi
 else
     if ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
-        # TODO handle this condition
-        LOG_MISSING_PATCHES "SOURCE_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL" "TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL"
+        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL" "--delete"
+
+        # v3 is always 1 and v4 is always 0 at this point
+        for f in "FW_SUPPORT_MULTI_RESOLUTION" "FW_MULTI_RESOLUTION_POLICY"; do
+            SMALI_PATCH "system" "system/framework/framework.jar" \
+                "smali_classes6/com/samsung/android/rune/CoreRune.smali" "replace" \
+                "<clinit>()V" \
+                "sput-boolean v3, Lcom/samsung/android/rune/CoreRune;->$f:Z" \
+                "sput-boolean v4, Lcom/samsung/android/rune/CoreRune;->$f:Z"
+        done
+
+        # The menu does not check the floating feature. 3 is UNSUPPORTED_ON_DEVICE, as in FHD+ firmwares.
+        SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "smali_classes3/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali" "return" \
+            "getAvailabilityStatus()I" "3"
+        # "Reset all settings" and restored backups still set a resolution. Its width is only known when
+        # there are three modes, a negative one makes the method return without touching the density.
+        for f in "mHDWidth" "mFHDWidth" "mWQHDWidth"; do
+            SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+                "smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali" "replace" \
+                "setDisplayMode(Landroid/content/Context;Ljava/lang/String;Landroid/view/Display;)V" \
+                "sget v0, Lcom/samsung/android/settings/display/SecDisplayUtils;->$f:I" \
+                "const/4 v0, -0x1"
+        done
     fi
 fi
 
