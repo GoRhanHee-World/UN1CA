@@ -3,18 +3,27 @@ name: CI
 on:
   workflow_dispatch:
     inputs:
-      target:
-        description: Device to build
+      sm8250:
+        description: Galaxy S20 series (sm8250)
         required: true
-        default: all
+        default: none
         type: choice
         options:
+          - none
           - all
           - x1q
           - y2q
           - z3q
           - c1q
           - c2q
+      exynos9820:
+        description: Galaxy S10 series (exynos9820)
+        required: true
+        default: none
+        type: choice
+        options:
+          - none
+          - all
           - beyond0lte
           - beyond1lte
           - beyond2lte
@@ -70,13 +79,25 @@ jobs:
       - name: Generate CI matrix
         id: generate-matrix
         env:
-          SELECTED_TARGET: ${{ inputs.target || 'all' }}
+          SM8250: ${{ inputs.sm8250 || 'none' }}
+          EXYNOS9820: ${{ inputs.exynos9820 || 'none' }}
         run: |
-          if [[ "$SELECTED_TARGET" == "all" ]]; then
-            matrix='["x1q","y2q","z3q","c1q","c2q"]'
-          else
-            matrix="$(jq -cn --arg target "$SELECTED_TARGET" '[$target]')"
+          targets=()
+          case "$SM8250" in
+            none) ;;
+            all) targets+=(x1q y2q z3q c1q c2q) ;;
+            *) targets+=("$SM8250") ;;
+          esac
+          case "$EXYNOS9820" in
+            none) ;;
+            all) targets+=(beyond0lte beyond1lte beyond2lte beyondx) ;;
+            *) targets+=("$EXYNOS9820") ;;
+          esac
+          if [ "${#targets[@]}" -eq 0 ] && [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "::error::Select at least one device to build"
+            exit 1
           fi
+          matrix="$(jq -cn '$ARGS.positional' --args "${targets[@]}")"
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
