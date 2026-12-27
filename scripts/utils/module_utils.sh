@@ -54,6 +54,12 @@ DECODE_APK()
     _CHECK_NON_EMPTY_PARAM "PARTITION" "$1" || return 1
     _CHECK_NON_EMPTY_PARAM "FILE" "$2" || return 1
 
+    # It would be decoded and built twice, and one copy would overwrite the patches of the other
+    if [[ "$1" == "system" ]] && [[ "$2" =~ ^/*system/system_ext/ ]]; then
+        LOGE "Use the \"system_ext\" partition for /$2"
+        return 1
+    fi
+
     if [ ! -d "$APKTOOL_DIR/$1/${2//system\/}" ]; then
         "$SRC_DIR/scripts/apktool.sh" d "$1" "$2"
         return $?
