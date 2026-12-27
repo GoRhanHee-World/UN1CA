@@ -7,10 +7,10 @@ Physical Bixby key (scan code 0x2bf) is handled by the new BixbyKeyHandler
 from interceptKeyBeforeQueueing: single press, double press, no long press.
 The side key long press is always the power menu now.
 ---
- .../server/policy/BixbyKeyHandler.smali       | 720 ++++++++++++++++++
+ .../server/policy/BixbyKeyHandler.smali       | 738 ++++++++++++++++++
  .../policy/KeyCustomizationInfoManager.smali  |   3 +
  .../server/policy/PhoneWindowManager.smali    |  21 +
- 3 files changed, 744 insertions(+)
+ 3 files changed, 762 insertions(+)
  create mode 100644 smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
 
 diff --git a/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali b/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
@@ -18,7 +18,7 @@ new file mode 100644
 index 0000000..a250a3a
 --- /dev/null
 +++ b/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
-@@ -0,0 +1,720 @@
+@@ -0,0 +1,738 @@
 +# classes2.dex
 +.class public final Lcom/android/server/policy/BixbyKeyHandler;
 +.super Ljava/lang/Object;
@@ -700,6 +700,24 @@ index 0000000..a250a3a
 +
 +    move-result-object v0
 +
++    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v1
++
++    const-string v2, "com.samsung.android.bixby.agent"
++
++    invoke-virtual {v1, v2}, Landroid/content/pm/PackageManager;->isPackageAvailable(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_installed
++
++    # Bixby was uninstalled, use the default assistant instead
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->showAssistant()V
++
++    return-void
++
++    :cond_installed
 +    new-instance v1, Landroid/content/Intent;
 +
 +    const-string v2, "com.samsung.android.bixby.action.WAKEUP_LAUNCH_BIXBY"
