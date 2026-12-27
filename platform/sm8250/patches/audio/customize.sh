@@ -43,3 +43,26 @@ if [ -f "$STAGE_POLICY" ] && grep -q "STAGE_EFFECT_VOICE_BOOSTER" "$STAGE_POLICY
     LOG_STEP_OUT
 fi
 unset STAGE_POLICY
+
+# The source audio policy manager looks for playing tracks on the deep buffer
+# output when "Separate app sound" is turned on, without checking that there is
+# one. The SM8250 audio policy does not open it (music plays on the primary
+# output), so audioserver crashed on a null pointer, and again after every
+# restart since AudioService restores the setting. Use mPrimaryOutput instead
+# of mDeepBufferOutput there.
+AUDIO_POLICY="$WORK_DIR/vendor/etc/audio_policy_configuration_base.xml"
+if [ ! -f "$AUDIO_POLICY" ]; then
+    ABORT "File not found: ${AUDIO_POLICY//$WORK_DIR/}"
+    return 1
+elif ! grep -q "AUDIO_OUTPUT_FLAG_DEEP_BUFFER" "$AUDIO_POLICY"; then
+    LOG_STEP_IN "- Fixing the separate app sound crash"
+    AUDIO_POLICY_LIB="$WORK_DIR/system/system/lib64/libaudiopolicymanagerdefault.so"
+    # AudioPolicyManager::setMultiSoundEnabled(): [ldr xN, [x20, #0x478]] -> [ldr xN, [x20, #0x68]]
+    HEX_PATCH "$AUDIO_POLICY_LIB" "983e42f9e06d8fd2" "983640f9e06d8fd2" || return 1
+    HEX_PATCH "$AUDIO_POLICY_LIB" "953e42f9a0389cd2" "953640f9a0389cd2" || return 1
+    HEX_PATCH "$AUDIO_POLICY_LIB" "883e42f9004dbff2b70240f9" "883640f9004dbff2b70240f9" || return 1
+    # AudioPolicyManager::setLeakageProtectionEnabled()
+    HEX_PATCH "$AUDIO_POLICY_LIB" "883e42f9004dbff2750240f9" "883640f9004dbff2750240f9" || return 1
+    LOG_STEP_OUT
+fi
+unset AUDIO_POLICY AUDIO_POLICY_LIB
