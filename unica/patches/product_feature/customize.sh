@@ -402,11 +402,8 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
 
                 ADD_TO_WORK_DIR "a26xxx" "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" 0 0 644 "u:object_r:system_file:s0"
                 if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" != *"swipe_enroll"* ]]; then
-                    SMALI_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
-                        "smali/com/samsung/android/biometrics/app/setting/Utils\$Config.smali" "replace" \
-                        "<clinit>()V" \
-                        "sput-boolean v3, Lcom/samsung/android/biometrics/app/setting/Utils\$Config;->FP_FEATURE_SUPPORT_SWIPE_ENROLL:Z" \
-                        "sput-boolean v2, Lcom/samsung/android/biometrics/app/setting/Utils\$Config;->FP_FEATURE_SUPPORT_SWIPE_ENROLL:Z"
+                    APPLY_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
+                        "$MODPATH/fingerprint/side_fp/BiometricSetting.apk/0001-Fix-the-enrolment-on-touch-sensors.patch"
                 fi
 
                 SMALI_PATCH "system" "system/framework/framework.jar" \
