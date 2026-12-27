@@ -1,0 +1,69 @@
+name: Delete from Hugging Face
+
+# Deletes the ROMs of an old build from the public un1ca-<platform> repository of the account that
+# owns the HF_TOKEN secret. ROMs which ota/manifest.json still offers are never deleted.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Device platform
+        required: true
+        type: choice
+        options:
+          - sm8250
+          - exynos9820
+      build:
+        description: Commit in the ROM version, such as 9c5d91b
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    name: Delete (${{ inputs.platform }}, ${{ inputs.build }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: ota
+
+      - name: Delete ROMs
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          BUILD: ${{ inputs.build }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          [[ "$BUILD" =~ ^[0-9a-f]{7}$ ]] || { echo "::error::Not a build commit: $BUILD"; exit 1; }
+          HF_USER="$(curl -sS --retry 5 --retry-all-errors --max-time 60 -H "Authorization: Bearer $HF_TOKEN" \
+            https://huggingface.co/api/whoami-v2 | jq -r '.name // empty')"
+          [ -n "$HF_USER" ] || { echo "::error::Hugging Face rejected the token"; exit 1; }
+          API="https://huggingface.co/api/models/$HF_USER/un1ca-$PLATFORM"
+
+          LIST="$(curl -fsS --retry 5 --max-time 60 "$API/tree/main" | jq -r '.[].path')"
+          FILES="$(grep -E "^UN1CA_[0-9.]+-${BUILD}_[0-9]+_[a-z0-9]+-sign\.zip$" <<< "$LIST" || true)"
+          [ -n "$FILES" ] || { echo "::error::No ROM of $BUILD found"; exit 1; }
+          while IFS= read -r f; do
+            if grep -qF "$f" ota/manifest.json; then
+              echo "::error::The OTA manifest still offers $f"
+              exit 1
+            fi
+          done <<< "$FILES"
+
+          echo "Deleting:"
+          echo "$FILES"
+          {
+            jq -cn --arg s "Delete the $BUILD ROMs" '{key: "header", value: {summary: $s}}'
+            jq -cR '{key: "deletedFile", value: {path: .}}' <<< "$FILES"
+          } > commit.ndjson
+          curl -sS --fail-with-body --max-time 120 -H "Authorization: Bearer $HF_TOKEN" \
+            -H "Content-Type: application/x-ndjson" --data-binary @commit.ndjson "$API/commit/main" > /dev/null
+
+          LEFT="$(curl -fsS --retry 5 --max-time 60 "$API/tree/main" | jq -r '.[].path')"
+          echo "Left:"
+          echo "$LEFT"
+          [ "$LEFT" = "$(grep -vxF "$FILES" <<< "$LIST")" ] || { echo "::error::Unexpected files left"; exit 1; }
