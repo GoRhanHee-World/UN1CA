@@ -264,7 +264,19 @@ jobs:
       - name: Upload to GoFile
         if: inputs.gofile
         continue-on-error: true
+        env:
+          FOLDER_SM8250: ${{ secrets.GOFILE_FOLDER_ID }}
+          FOLDER_EXYNOS9820: ${{ secrets.GOFILE_FOLDER_ID_EXYNOS9820 }}
         run: |
+          case "$TARGET_PLATFORM" in
+            sm8250) FOLDER_ID="$FOLDER_SM8250" ;;
+            exynos9820) FOLDER_ID="$FOLDER_EXYNOS9820" ;;
+          esac
+          if [ -z "$FOLDER_ID" ]; then
+            echo "::warning::No GoFile folder is set for $TARGET_PLATFORM"
+            exit 1
+          fi
+
           ZIP_FILE=$(find out -maxdepth 1 -type f -name "*.zip" | head -n 1)
 
           echo "MD5:"
@@ -273,7 +285,7 @@ jobs:
           echo "SHA256:"
           sha256sum "$ZIP_FILE"
 
-          RESPONSE=$(curl -s -w '\n%{http_code}' -F "file=@$ZIP_FILE" -F "token=${{ secrets.GOFILE_TOKEN }}" -F "folderId=${{ secrets.GOFILE_FOLDER_ID }}" "https://upload-eu-par.gofile.io/uploadFile")
+          RESPONSE=$(curl -s -w '\n%{http_code}' -F "file=@$ZIP_FILE" -F "token=${{ secrets.GOFILE_TOKEN }}" -F "folderId=$FOLDER_ID" "https://upload-eu-par.gofile.io/uploadFile")
           HTTP_CODE=$(tail -n 1 <<< "$RESPONSE")
           RESPONSE=$(sed '$d' <<< "$RESPONSE")
 
