@@ -1,0 +1,219 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GoRhanHee <gorhanhee01@gmail.com>
+Date: Tue, 29 Dec 2026 01:30:00 +0900
+Subject: [PATCH] Switch the resolution with a forced display size
+
+The HWC only reports the WQHD+ mode. Keep the target/native ratio and apply the
+size together with the density. The new density is calculated from the forced
+size, so it must not be cleared first.
+
+"Reset all settings" goes back to FHD+ but uses the native (WQHD+) density.
+
+The initial size is always WQHD+ here, so use the current size where Settings
+expects it to follow the resolution.
+---
+diff --git a/smali/com/android/settings/DisplaySettings$4.smali b/smali/com/android/settings/DisplaySettings$4.smali
+index 5fd21dc..ade6c30 100644
+--- a/smali/com/android/settings/DisplaySettings$4.smali
++++ b/smali/com/android/settings/DisplaySettings$4.smali
+@@ -372,7 +372,7 @@
+ 
+     invoke-static {v0, v3, v4}, Lcom/samsung/android/settings/display/SecDisplayUtils;->setDisplayMode(Landroid/content/Context;Ljava/lang/String;Landroid/view/Display;)V
+ 
+-    invoke-static {v0, v2}, Lcom/samsung/android/settings/display/SecDisplayUtils;->applyForcedDisplayDensity(Landroid/content/Context;I)V
++    invoke-static {v2}, Lcom/samsung/android/settings/display/ForcedResolution;->applyNativeDensity(I)V
+ 
+     goto :goto_a
+ 
+diff --git a/smali_classes3/com/samsung/android/settings/display/ForcedResolution.smali b/smali_classes3/com/samsung/android/settings/display/ForcedResolution.smali
+new file mode 100644
+index 0000000..92ac00a
+--- /dev/null
++++ b/smali_classes3/com/samsung/android/settings/display/ForcedResolution.smali
+@@ -0,0 +1,111 @@
++.class public abstract Lcom/samsung/android/settings/display/ForcedResolution;
++.super Ljava/lang/Object;
++
++
++# direct methods
++.method public static apply(IF)V
++    .locals 8
++
++    :try_start_0
++    invoke-static {}, Landroid/view/WindowManagerGlobal;->getWindowManagerService()Landroid/view/IWindowManager;
++
++    move-result-object v0
++
++    new-instance v7, Landroid/graphics/Point;
++
++    invoke-direct {v7}, Landroid/graphics/Point;-><init>()V
++
++    const/4 v1, 0x0
++
++    invoke-interface {v0, v1, v7}, Landroid/view/IWindowManager;->getInitialDisplaySize(ILandroid/graphics/Point;)V
++
++    iget v2, v7, Landroid/graphics/Point;->x:I
++
++    int-to-float v2, v2
++
++    mul-float/2addr v2, p1
++
++    invoke-static {v2}, Ljava/lang/Math;->round(F)I
++
++    move-result v2
++
++    iget v3, v7, Landroid/graphics/Point;->y:I
++
++    int-to-float v3, v3
++
++    mul-float/2addr v3, p1
++
++    invoke-static {v3}, Ljava/lang/Math;->round(F)I
++
++    move-result v3
++
++    move v4, p0
++
++    const/4 v5, 0x1
++
++    const/4 v6, -0x1
++
++    invoke-interface/range {v0 .. v6}, Landroid/view/IWindowManager;->setForcedDisplaySizeDensity(IIIIZI)V
++    :try_end_0
++    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    const-string v1, "ForcedResolution"
++
++    const-string v2, "Failed to set the display size and density"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    return-void
++.end method
++
++.method public static applyNativeDensity(I)V
++    .locals 5
++
++    :try_start_0
++    invoke-static {}, Landroid/view/WindowManagerGlobal;->getWindowManagerService()Landroid/view/IWindowManager;
++
++    move-result-object v0
++
++    new-instance v1, Landroid/graphics/Point;
++
++    invoke-direct {v1}, Landroid/graphics/Point;-><init>()V
++
++    const/4 v2, 0x0
++
++    invoke-interface {v0, v2, v1}, Landroid/view/IWindowManager;->getBaseDisplaySize(ILandroid/graphics/Point;)V
++
++    iget v3, v1, Landroid/graphics/Point;->x:I
++
++    invoke-interface {v0, v2, v1}, Landroid/view/IWindowManager;->getInitialDisplaySize(ILandroid/graphics/Point;)V
++
++    iget v4, v1, Landroid/graphics/Point;->x:I
++
++    if-lez v4, :cond_0
++
++    mul-int/2addr p0, v3
++
++    div-int/2addr p0, v4
++
++    :cond_0
++    invoke-static {v2, p0}, Lcom/samsung/android/settings/display/SecDisplayUtils;->applyForcedDisplayDensity(II)V
++    :try_end_0
++    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    const-string v1, "ForcedResolution"
++
++    const-string v2, "Failed to set the display density"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    return-void
++.end method
+diff --git a/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali b/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
+index f5876fd..9f7d005 100644
+--- a/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
++++ b/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
+@@ -411,7 +411,7 @@
+ 
+     move-result-object v2
+ 
+-    invoke-interface {v2, v0, p1}, Landroid/view/IWindowManager;->getInitialDisplaySize(ILandroid/graphics/Point;)V
++    invoke-interface {v2, v0, p1}, Landroid/view/IWindowManager;->getBaseDisplaySize(ILandroid/graphics/Point;)V
+     :try_end_0
+     .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+ 
+diff --git a/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali b/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
+index 0268e35..92b8a6f 100644
+--- a/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
++++ b/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
+@@ -5890,7 +5890,7 @@
+     move-result-object v2
+ 
+     :try_start_0
+-    invoke-interface {v2, v3, v1}, Landroid/view/IWindowManager;->getInitialDisplaySize(ILandroid/graphics/Point;)V
++    invoke-interface {v2, v3, v1}, Landroid/view/IWindowManager;->getBaseDisplaySize(ILandroid/graphics/Point;)V
+     :try_end_0
+     .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_1
+ 
+@@ -6189,7 +6189,7 @@
+ 
+     move-result-object v8
+ 
+-    invoke-interface {v8, v5}, Landroid/view/IWindowManager;->clearForcedDisplaySize(I)V
++    nop
+     :try_end_1
+     .catch Landroid/os/RemoteException; {:try_start_1 .. :try_end_1} :catch_1
+     .catchall {:try_start_1 .. :try_end_1} :catchall_0
+@@ -6270,7 +6270,7 @@
+ 
+     invoke-static {v4, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    invoke-virtual {p2, v3}, Landroid/view/Display;->setUserPreferredDisplayMode(Landroid/view/Display$Mode;)V
++    nop
+     :try_end_3
+     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_2
+ 
+@@ -6612,6 +6612,8 @@
+ 
+     mul-float/2addr p2, p1
+ 
++    move v0, p1
++
+     float-to-int p1, p2
+ 
+     if-gtz p1, :cond_e
+@@ -6619,7 +6621,7 @@
+     goto :goto_a
+ 
+     :cond_e
+-    invoke-static {p0, p1}, Lcom/samsung/android/settings/display/SecDisplayUtils;->applyForcedDisplayDensity(Landroid/content/Context;I)V
++    invoke-static {p1, v0}, Lcom/samsung/android/settings/display/ForcedResolution;->apply(IF)V
+ 
+     goto :goto_a
+ 
+diff --git a/smali_classes3/com/samsung/android/settings/display/bixbyroutines/ScreenResolutionRoutineActivity.smali b/smali_classes3/com/samsung/android/settings/display/bixbyroutines/ScreenResolutionRoutineActivity.smali
+index f26bfc4..356d073 100644
+--- a/smali_classes3/com/samsung/android/settings/display/bixbyroutines/ScreenResolutionRoutineActivity.smali
++++ b/smali_classes3/com/samsung/android/settings/display/bixbyroutines/ScreenResolutionRoutineActivity.smali
+@@ -390,7 +390,7 @@
+ 
+     move-result-object v4
+ 
+-    invoke-interface {v4, v0, v1}, Landroid/view/IWindowManager;->getInitialDisplaySize(ILandroid/graphics/Point;)V
++    invoke-interface {v4, v0, v1}, Landroid/view/IWindowManager;->getBaseDisplaySize(ILandroid/graphics/Point;)V
+     :try_end_1
+     .catch Landroid/os/RemoteException; {:try_start_1 .. :try_end_1} :catch_1
+ 
