@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GoRhanHee <gorhanhee01@gmail.com>
+Date: Tue, 29 Dec 2026 01:30:00 +0900
+Subject: [PATCH] Tell the screenshot gesture that the screen is on
+
+The gesture is only accepted when the event says that the screen is on, but
+services fills that in only for devices with a side key.
+---
+diff --git a/smali/com/android/server/input/KeyGestureController.smali b/smali/com/android/server/input/KeyGestureController.smali
+index bc5064c..563b0d8 100644
+--- a/smali/com/android/server/input/KeyGestureController.smali
++++ b/smali/com/android/server/input/KeyGestureController.smali
+@@ -735,7 +735,7 @@
+     iput-object p8, v0, Landroid/hardware/input/AidlKeyGestureEvent;->eventTimes:[J
+ 
+     :cond_0
+-    sget-boolean p0, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_GLOBAL_ACTION:Z
++    sget-boolean p0, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z
+ 
+     if-eqz p0, :cond_1
+ 

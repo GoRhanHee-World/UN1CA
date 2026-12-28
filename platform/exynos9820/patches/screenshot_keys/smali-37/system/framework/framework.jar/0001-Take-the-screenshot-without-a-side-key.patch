@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GoRhanHee <gorhanhee01@gmail.com>
+Date: Tue, 29 Dec 2026 01:30:00 +0900
+Subject: [PATCH] Take the screenshot without a side key
+
+Without a side key the framework drops the volume down + power gesture and
+never takes the screenshot. v6 is always 1 at this point.
+---
+diff --git a/smali_classes6/com/samsung/android/rune/InputRune.smali b/smali_classes6/com/samsung/android/rune/InputRune.smali
+index 28b392b..e7c425f 100644
+--- a/smali_classes6/com/samsung/android/rune/InputRune.smali
++++ b/smali_classes6/com/samsung/android/rune/InputRune.smali
+@@ -637,7 +637,7 @@
+ 
+     sput-boolean v5, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_GLOBAL_ACTION:Z
+ 
+-    sput-boolean v5, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z
++    sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z
+ 
+     const-string/jumbo v7, "ro.csc.country_code"
+ 
