@@ -1,0 +1,8 @@
+• Switched the base firmware to the Galaxy S24+ global firmware (S926B/EUX)
+• Fixed dropped frames on the home screen with live blur
+• Fixed Samsung Camera crashes on HDR shots
+• Fixed the delay when stopping a hyperlapse
+• Fixed videos failing when they change surface
+• Fixed NFC turning itself back on after a restart
+• Added the touch sensitivity setting
+• (S10+) Fixed the front portrait mode crash
