@@ -1,18 +1,26 @@
-Subject: [PATCH] Use build OTA manifest for manual and scheduled checks
+Subject: [PATCH] Use build OTA manifest and release notes
 
 --- a/smali/pj.smali
 +++ b/smali/pj.smali
-@@ -4958,6 +4958,29 @@
+@@ -4958,6 +4958,54 @@
  .method public static p(J)Ljava/lang/String;
      .locals 11
  
 +    # Both manual and scheduled checks use this encrypted manifest URL key.
 +    const-wide v0, 0x5c18d66cd5d38297L
 +
++    cmp-long v2, p0, v0
++
++    if-eqz v2, :unica_ota_url
++
++    # "What's new" loads <version>.txt from this directory, use the one of the manifest.
++    const-wide v0, 0x5c18db24d5d38297L
++
 +    cmp-long v0, p0, v0
 +
 +    if-nez v0, :unica_original_string
 +
++    :unica_ota_url
 +    const-string v0, "ro.unica.ota_url"
 +
 +    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
@@ -25,6 +33,23 @@ Subject: [PATCH] Use build OTA manifest for manual and scheduled checks
 +
 +    if-nez v1, :unica_original_string
 +
++    if-eqz v2, :unica_return_url
++
++    const/16 v1, 0x2f
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->lastIndexOf(I)I
++
++    move-result v1
++
++    add-int/lit8 v1, v1, 0x1
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v2, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
++
++    move-result-object v0
++
++    :unica_return_url
 +    return-object v0
 +
 +    :unica_original_string
