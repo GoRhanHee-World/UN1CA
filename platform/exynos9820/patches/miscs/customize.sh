@@ -27,11 +27,6 @@ LOG_STEP_IN "- Disabling A2DP Offload"
 SET_PROP "system" persist.bluetooth.a2dp_offload.disabled "true"
 LOG_STEP_OUT
 
-# The GPU can't keep up with it at WQHD+. Only the default, a choice made in UN1CA Settings is kept.
-LOG_STEP_IN "- Disabling the live blur effect by default"
-SET_PROP "system" "persist.sys.unica.nativeblur" "false"
-LOG_STEP_OUT
-
 LOG_STEP_IN "- Bypassing Frp Locks"
 SET_PROP "vendor" "ro.frp.pst" ""
 SET_PROP "product" "ro.frp.pst" ""
