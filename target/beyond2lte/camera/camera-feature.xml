@@ -1,7 +1,7 @@
 <?xml version= "1.0" encoding= "UTF-8"?>
 <resources>
     <!-- Shootingmode -->
-    <local name="SHOOTING_MODE_LIVE_FOCUS" back="LIVE_FOCUS" front="LIVE_FOCUS" enable="true" more="false" order="1"/>
+    <local name="SHOOTING_MODE_LIVE_FOCUS" back="LIVE_FOCUS" front="SELFIE_FOCUS" enable="true" more="false" order="1"/>
     <local name="SHOOTING_MODE_PHOTO" back="PHOTO" front="PHOTO" enable="true" more="false" order="2"/>
     <local name="SHOOTING_MODE_VIDEO" back="VIDEO" front="VIDEO" enable="true" more="false" order="3"/>
 
@@ -110,7 +110,6 @@
 
     <!-- Multi-camera features -->
     <local name="SUPPORT_BACK_DUAL_PORTRAIT" value="true"/>
-    <local name="SUPPORT_FRONT_DUAL_PORTRAIT" value="true"/>
     <local name="SUPPORT_BACK_WIDE_NORMAL_DUAL_PORTRAIT" value="true"/>
     <local name="SUPPORT_SEAMLESS_ZOOM" value="true"/>
     <local name="SUPPORT_WIDE_LENS_CORRECTION" value="true"/>
@@ -136,6 +135,7 @@
     <local name="SUPPORT_LIVE_FOCUS_HDR_CAPTURE" value="true"/>
     <local name="SUPPORT_LIVE_FOCUS_LENS_TYPE_CHANGE" value="true"/>
     <local name="SUPPORT_DUAL_BOKEH_EFFECT" value="true"/>
+    <local name="SUPPORT_SINGLE_BOKEH_EFFECT" value="true"/>
     <local name="SUPPORT_BOKEH_FOCUSED_REGION" value="true"/>   
     <local name="SUPPORT_VIDEO_BOKEH_EFFECT" value="true"/>
     <local name="SUPPORT_LIVE_FOCUS_BIG_BOKEH_EFFECT" value="true"/>
