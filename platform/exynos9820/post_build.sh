@@ -27,6 +27,20 @@ CLASSES+="|com/android/internal/(os|policy|util|graphics|view|widget|jank|protol
 CLASSES+="|com/samsung/android/(view|widget|animation|rune)"
 # ]
 
+# The stock list names mfhdr/llhdr mpi v1, which the One UI 9 camera app does not know: HDR shots closed the
+# camera. Use the ArcSoft v1 nodes, patches/camera adds their libraries.
+LOG_STEP_IN true "Adjusting the camera HDR nodes"
+CAMERA_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
+CAMERA_LIB_INFO="${CAMERA_LIB_INFO//mfhdr.mpi.v1/mfhdr.arcsoft.v1}"
+CAMERA_LIB_INFO="${CAMERA_LIB_INFO//llhdr.mpi.v1/llhdr.arcsoft.v1}"
+if [[ "$CAMERA_LIB_INFO" != *"mfhdr.arcsoft.v1"* ]] || [[ "$CAMERA_LIB_INFO" != *"llhdr.arcsoft.v1"* ]]; then
+    LOGE "Unknown camera HDR nodes: $CAMERA_LIB_INFO"
+    exit 1
+fi
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" "$CAMERA_LIB_INFO" || exit 1
+unset CAMERA_LIB_INFO
+LOG_STEP_OUT
+
 if [ -d "$APKTOOL_DIR/$WALLPAPER_APK" ]; then
     LOG_STEP_IN true "Adjusting the default wallpapers"
     for APK in "$SPRITE_APK" "$WALLPAPER_APK"; do

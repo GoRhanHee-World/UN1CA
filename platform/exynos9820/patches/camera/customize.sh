@@ -17,3 +17,14 @@ ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libBestComposition.polarr.so" 0 
 ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libFeature.polarr.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libTracking.polarr.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
+
+# The One UI 9 camera only has ArcSoft nodes for HDR shots (see post_build.sh)
+LOG_STEP_IN "- Adding S21 Ultra (p3qxxx) HDR blobs"
+for f in "libhigh_dynamic_range.arcsoft.so" "liblow_light_hdr.arcsoft.so"; do
+    ADD_TO_WORK_DIR "p3qxxx" "system" "system/lib64/$f" 0 0 644 "u:object_r:system_lib_file:s0"
+    if ! grep -qxF "$f" "$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt"; then
+        EVAL "echo \"$f\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
+    fi
+done
+unset f
+LOG_STEP_OUT
