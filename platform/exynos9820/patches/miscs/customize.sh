@@ -134,3 +134,10 @@ HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c00716c000054" "1f8c00711
 # Android 17 SkiaRenderEngine: use skiaglthreaded on Mali-G76 and skip hole-punch shader priming
 SET_PROP "system" "debug.renderengine.backend" "skiaglthreaded"
 SET_PROP "system" "service.sf.prime_shader_cache" "0"
+
+# Android 17 Surface::disconnect() resets the generation number of the Surface but not the one of its
+# buffer queue. MediaCodec sets it right before a reconnect, so ACodec (OMX) can no longer attach its
+# buffers when an app moves a playing video to another surface: MediaCodec.setOutputSurface() fails.
+# [str wzr, [x19, #0x388]] -> [nop]
+LOG "- Patching libgui.so to keep the generation number of a Surface"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libgui.so" "7fa212397f8a03b968320e39" "7fa212391f2003d568320e39"
