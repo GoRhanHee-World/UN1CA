@@ -1,0 +1,4 @@
+id=swcodec_gralloc
+name=Software video codecs on the S10 graphics mapper
+author=GoRhanHee
+description=The swcodec APEX has its own libui.so, which blocks the graphics mapper 2.x of the S10 on Android 17, so every software video decoder crashes. Mounts a patched copy over it at boot, the APEX itself is not changed.

@@ -1,0 +1,3 @@
+# Runs after the post-fs-data actions of init.rc, which activate the APEX files, and before media.swcodec starts.
+on post-fs-data
+    mount none /system/lib64/libui.swcodec.so /apex/com.android.media.swcodec/lib64/libui.so bind

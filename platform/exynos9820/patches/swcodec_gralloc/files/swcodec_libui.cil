@@ -1,0 +1,2 @@
+;; UN1CA swcodec libui: init mounts the patched library over the one of the APEX.
+(allow init system_lib_file (file (mounton)))
