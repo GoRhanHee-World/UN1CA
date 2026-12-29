@@ -1,5 +1,5 @@
-KERNEL_TAG="x1q-20261221"
-KERNEL_ZIP="not-ksu-20261221-1a5698ad-x1q.zip"
+KERNEL_TAG="x1q-20261229"
+KERNEL_ZIP="not-ksu-20261229-9a41e4f9-x1q.zip"
 
 LOG_STEP_IN "- Repacking not_kernel ($KERNEL_TAG)"
 mkdir -p "$TMP_DIR" "$WORK_DIR/kernel"
