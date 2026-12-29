@@ -21,3 +21,6 @@ SEC_FLOATING_FEATURE_SAIV_CONFIG_MIDAS=UPSCALE,LOWLIGHT,HDR,DEBLUR,DENOISE_DEBLU
 
 # Show the touch sensitivity setting (the touchscreen driver supports glove_mode)
 SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_TOUCH_SENSTIVITY_MATERIAL=TRUE
+
+# Turn off the video search scanner. VideoScan needs an analyzer for newer chips and crashes with the one in the ROM.
+SEC_FLOATING_FEATURE_MMFW_VSS_SCANNER_INFO=NONE
