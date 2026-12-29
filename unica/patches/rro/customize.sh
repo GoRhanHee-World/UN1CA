@@ -1,9 +1,11 @@
-SOURCE_PRODUCT_NAME="$(GET_PROP "system" "ro.product.system.name")"
+SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
+# Platform patches may have already replaced this prop in the work dir
+SOURCE_PRODUCT_NAME="$(GET_PROP "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/build.prop" "ro.product.system.name")"
 TARGET_PRODUCT_NAME="$(GET_PROP "vendor" "ro.product.vendor.name")"
 
 if [[ "$SOURCE_PRODUCT_NAME" == "$TARGET_PRODUCT_NAME" ]]; then
     LOG "\033[0;33m! Nothing to do\033[0m"
-    unset SOURCE_PRODUCT_NAME TARGET_PRODUCT_NAME
+    unset SOURCE_FIRMWARE_PATH SOURCE_PRODUCT_NAME TARGET_PRODUCT_NAME
     return 0
 fi
 
@@ -54,5 +56,5 @@ while IFS= read -r f; do
     LOG_STEP_OUT
 done < <(find "$WORK_DIR/product/overlay" -maxdepth 1 -type f -name "*$SOURCE_PRODUCT_NAME*.apk")
 
-unset SOURCE_PRODUCT_NAME TARGET_PRODUCT_NAME
+unset SOURCE_FIRMWARE_PATH SOURCE_PRODUCT_NAME TARGET_PRODUCT_NAME
 unset -f _LOG
