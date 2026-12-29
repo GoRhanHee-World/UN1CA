@@ -1,2 +1,5 @@
 ;; UN1CA suspend bridge: both processes use the system_suspend domain.
 (allow system_suspend self (binder (call transfer)))
+;; The vendor lets the audio HAL call the service but not look it up.
+(optional unica_audio_suspend
+    (allow hal_audio_default system_suspend_hwservice (hwservice_manager (find))))
