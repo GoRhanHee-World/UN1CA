@@ -1,0 +1,96 @@
+name: Upload to GoFile
+
+# Uploads the ROMs an earlier CI run already built (kept as artifacts for 7 days) to the GoFile
+# folder of their platform, the same folders the CI workflow uses.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: ID of the CI run that built the ROMs
+        required: true
+        type: string
+      target:
+        description: Device to upload, or a platform for all of its devices
+        required: true
+        default: sm8250
+        type: choice
+        options:
+          - sm8250
+          - x1q
+          - y2q
+          - z3q
+          - c1q
+          - c2q
+          - exynos9820
+          - beyond0lte
+          - beyond1lte
+          - beyond2lte
+          - beyondx
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Upload (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    strategy:
+      fail-fast: false
+      matrix:
+        target: >-
+          ${{ fromJSON(
+            inputs.target == 'sm8250' && '["x1q","y2q","z3q","c1q","c2q"]' ||
+            inputs.target == 'exynos9820' && '["beyond0lte","beyond1lte","beyond2lte","beyondx"]' ||
+            format('["{0}"]', inputs.target)) }}
+
+    steps:
+      - name: Download ROM
+        uses: actions/download-artifact@v8
+        with:
+          pattern: UN1CA-${{ matrix.target }}-*
+          merge-multiple: true
+          path: rom
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Upload to GoFile
+        env:
+          TARGET: ${{ matrix.target }}
+          FOLDER_ID: ${{ startsWith(matrix.target, 'beyond') && secrets.GOFILE_FOLDER_ID_EXYNOS9820 || secrets.GOFILE_FOLDER_ID }}
+          GOFILE_TOKEN: ${{ secrets.GOFILE_TOKEN }}
+        run: |
+          ZIP_FILE="$(find rom -type f -name "UN1CA_*_$TARGET-sign.zip" | head -n 1)"
+          [ -f "$ZIP_FILE" ] || { echo "::error::No $TARGET ROM in that run"; exit 1; }
+          [ -n "$FOLDER_ID" ] && [ -n "$GOFILE_TOKEN" ] || { echo "::error::The GoFile secrets are required"; exit 1; }
+
+          MD5="$(md5sum "$ZIP_FILE" | cut -d ' ' -f 1)"
+          echo "file=$(basename "$ZIP_FILE")"
+          echo "size=$(stat -c %s "$ZIP_FILE")"
+          echo "md5=$MD5"
+          echo "sha256=$(sha256sum "$ZIP_FILE" | cut -d ' ' -f 1)"
+
+          for i in {1..3}; do
+            RESPONSE="$(curl -sS -w '\n%{http_code}' -F "file=@$ZIP_FILE" --form-string "token=$GOFILE_TOKEN" \
+              --form-string "folderId=$FOLDER_ID" "https://upload-eu-par.gofile.io/uploadFile")" || true
+            HTTP_CODE="$(tail -n 1 <<< "$RESPONSE")"
+            RESPONSE="$(sed '$d' <<< "$RESPONSE")"
+            if LINK="$(jq -er 'select(.status == "ok") | .data.downloadPage' <<< "$RESPONSE" 2> /dev/null)"; then
+              SENT="$(jq -r '.data.md5 // empty' <<< "$RESPONSE")"
+              echo "gofile_md5=$SENT"
+              [ -z "$SENT" ] || [ "$SENT" = "$MD5" ] || { echo "::error::GoFile received a different file"; exit 1; }
+              echo "Uploaded: $LINK"
+              exit 0
+            fi
+            echo "Attempt $i/3 failed (HTTP $HTTP_CODE)"
+            head -c 500 <<< "$RESPONSE"
+            [ "$i" = "3" ] || sleep 60
+          done
+          echo "::error::Could not upload $(basename "$ZIP_FILE")"
+          exit 1
