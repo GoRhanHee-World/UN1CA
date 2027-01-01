@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GoRhanHee <gorhanhee01@gmail.com>
+Date: Fri, 01 Jan 2027 19:15:13 +0900
+Subject: [PATCH] Support PASS without file encryption
+
+diff --git a/smali/com/android/server/StorageManagerService.smali b/smali/com/android/server/StorageManagerService.smali
+index 1d6ce47..b64b9e6 100644
+--- a/smali/com/android/server/StorageManagerService.smali
++++ b/smali/com/android/server/StorageManagerService.smali
+@@ -9360,15 +9360,6 @@
+ 
+     const-string/jumbo v2, "StorageManagerService"
+ 
+-    if-nez v0, :cond_0
+-
+-    const-string/jumbo p0, "isPassSupport - FBE is not enabled"
+-
+-    invoke-static {v2, p0}, Landroid/util/sysfwutil/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    return v1
+-
+-    :cond_0
+     invoke-static {}, Landroid/os/Binder;->getCallingUid()I
+ 
+     move-result v0
