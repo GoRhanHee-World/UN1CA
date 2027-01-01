@@ -1,0 +1,8 @@
+• Fixed moving photos to the private album in Gallery
+• (S10) Added face unlock
+• (S10) Fixed dropped frames with edge lighting
+• (S10) Fixed videos that need a software decoder, such as AV1
+• (S10) Fixed the VideoScan crash while charging
+• (S20/Note20) Fixed lost Bluetooth connections
+• (S20/Note20) Fixed the audio crash with Separate app sound
+• (S20/Note20) Fixed the screen corner radius and the status bar height
