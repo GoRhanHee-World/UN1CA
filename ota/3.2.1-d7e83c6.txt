@@ -1,8 +1,22 @@
 • Fixed moving photos to the private album in Gallery
+• Fixed What's new not loading in the update app
 • (S10) Added face unlock
 • (S10) Fixed dropped frames with edge lighting
 • (S10) Fixed videos that need a software decoder, such as AV1
 • (S10) Fixed the VideoScan crash while charging
+• (S10) Fixed the audio service failing to take its wake lock
+• (S10) Fixed wakeup sources missing from the battery stats
+• (S10) Fixed an error when saving app restrictions
+• (S20/Note20) Updated the kernel to 20261229
 • (S20/Note20) Fixed lost Bluetooth connections
+• (S20/Note20) Fixed USB dropping when file transfer starts late after boot
 • (S20/Note20) Fixed the audio crash with Separate app sound
 • (S20/Note20) Fixed the screen corner radius and the status bar height
+• (S20/Note20) Fixed the SIM manager offering an eSIM on phones without one
+• (S20/Note20) Restored the face and text recognition models of Gallery
+• (S20/Note20) Precompiled more of the system framework
+• (S20/Note20) Added Restart System UI to the reboot menu
+• (S20/Note20) Added support for keyboxes with only one key
+• (S20/Note20) Updated the default Play Integrity fingerprint
+• (S20/Note20) Updated the BakaSU manager to 35350
+• (Note20) Switched brightness and display values to the stock ones
