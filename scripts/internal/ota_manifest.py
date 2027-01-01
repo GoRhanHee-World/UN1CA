@@ -41,8 +41,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("base_url", help="direct HTTPS download directory, e.g. a release's download/tag URL")
-    parser.add_argument("output", type=Path, nargs="?",
-                        default=Path(__file__).resolve().parents[2] / "ota/manifest.json")
+    parser.add_argument("output", type=Path, help="updates/manifest.json in a checkout of static_resources")
     args = parser.parse_args()
     try:
         manifest = generate(args.directory, args.base_url)

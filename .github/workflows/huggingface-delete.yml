@@ -1,7 +1,8 @@
 name: Delete from Hugging Face
 
 # Deletes the ROMs of an old build from the public un1ca-<platform> repository of the account that
-# owns the HF_TOKEN secret. ROMs which ota/manifest.json still offers are never deleted.
+# owns the HF_TOKEN secret. ROMs which an OTA manifest still offers are never deleted: the one in
+# static_resources, or ota/manifest.json, which the ROMs released before the move still read.
 on:
   workflow_dispatch:
     inputs:
@@ -47,8 +48,10 @@ jobs:
           LIST="$(curl -fsS --retry 5 --max-time 60 "$API/tree/main" | jq -r '.[].path')"
           FILES="$(grep -E "^UN1CA_[0-9.]+-${BUILD}_[0-9]+_[a-z0-9]+-sign\.zip$" <<< "$LIST" || true)"
           [ -n "$FILES" ] || { echo "::error::No ROM of $BUILD found"; exit 1; }
+          curl -fsS --retry 5 --max-time 60 -o manifest.json \
+            https://raw.githubusercontent.com/GoRhanHee-World/static_resources/refs/heads/seventeen/updates/manifest.json
           while IFS= read -r f; do
-            if grep -qF "$f" ota/manifest.json; then
+            if grep -qF "$f" manifest.json ota/manifest.json; then
               echo "::error::The OTA manifest still offers $f"
               exit 1
             fi

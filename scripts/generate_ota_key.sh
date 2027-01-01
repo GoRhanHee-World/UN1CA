@@ -11,9 +11,10 @@ Back up security/unica_ota.{pk8,x509.pem} securely; both are ignored by Git.
 CI secrets OTA_KEY_PK8 and OTA_KEY_PEM require base64 of these files.
 ROM_OTA_ENABLED defaults to true; ROM_OTA_URL overrides the update manifest.
 First install an OTA-enabled ROM through recovery, then publish signed packages:
-  scripts/generate_ota_manifest.sh ZIP_DIRECTORY HTTPS_DOWNLOAD_BASE_URL [OUTPUT]
-The default manifest output is ota/manifest.json. Upload zips first, then publish
-the manifest on the seventeen branch. GoFile landing pages are not direct zip URLs.
+  scripts/generate_ota_manifest.sh ZIP_DIRECTORY HTTPS_DOWNLOAD_BASE_URL OUTPUT
+OUTPUT is updates/manifest.json in a checkout of GoRhanHee-World/static_resources.
+Upload zips first, then publish the manifest and updates/<version>.txt (release notes)
+on its seventeen branch. GoFile landing pages are not direct zip URLs.
 EOF
     exit 0
 fi
