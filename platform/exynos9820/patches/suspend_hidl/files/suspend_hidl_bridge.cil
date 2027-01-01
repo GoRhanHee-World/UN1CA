@@ -3,3 +3,8 @@
 ;; The vendor lets the audio HAL call the service but not look it up.
 (optional unica_audio_suspend
     (allow hal_audio_default system_suspend_hwservice (hwservice_manager (find))))
+;; Some wakeup sources of the S10 don't have the sysfs_wakeup label. Let the
+;; suspend service read them instead of changing the label for everyone.
+(allow system_suspend sysfs (file (read getattr open)))
+(optional unica_abox_suspend
+    (allow system_suspend abox_sysfs (file (read getattr open))))
