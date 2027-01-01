@@ -1,0 +1,4 @@
+id=fsverity
+name=Legacy fs-verity ioctl permissions
+author=GoRhanHee
+description=Allows system_server to protect package restrictions on the legacy kernel. Taken from platform/sm8250.
